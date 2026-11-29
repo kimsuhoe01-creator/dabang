@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-11-29 02:15:53",
-    "finished_at": "2026-11-29 02:16:02",
+    "started_at": "2026-11-29 10:26:43",
+    "finished_at": "2026-11-29 10:26:51",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -881,7 +881,7 @@
       "sourceName": "반마리치킨|Half Chicken |半只鸡|Nửa con gà (뼈 순살)",
       "names": {
         "ko": "반마리 치킨 (뼈/순살)",
-        "vi": "Nửa con gà (có xương/không xương)",
+        "vi": "Nửa con gà (có xương/phi lê)",
         "zh": "半只鸡（有骨/无骨）",
         "en": "Half Chicken (Bone-in/Boneless)"
       },
@@ -1092,7 +1092,7 @@
       "sourceName": "후라이드  Fried Chicken  无骨炸鸡腿 Má đùi rút xương",
       "names": {
         "ko": "후라이드 치킨",
-        "vi": "Gà chiên giòn",
+        "vi": "Gà rán",
         "zh": "炸鸡",
         "en": "Fried Chicken"
       },
@@ -1116,7 +1116,7 @@
         "ko": "양념 치킨",
         "vi": "Gà sốt ngọt cay Hàn Quốc",
         "zh": "韩式甜辣酱炸鸡",
-        "en": "Korean Sweet & Spicy Chicken"
+        "en": "Sweet & Spicy Chicken"
       },
       "price": 399600,
       "available": true,
@@ -1138,7 +1138,7 @@
         "ko": "매운 양념 치킨",
         "vi": "Gà sốt cay Hàn Quốc",
         "zh": "韩式辣酱炸鸡",
-        "en": "Korean Hot & Spicy Chicken"
+        "en": "Hot & Spicy Chicken"
       },
       "price": 399600,
       "available": true,
@@ -2888,7 +2888,7 @@
         "ko": "선양 오크",
         "vi": "Soju Sunyang Oak",
         "zh": "鲜洋橡木烧酒",
-        "en": "Sunyang Oak Soju"
+        "en": "Sunyang Soju Oak"
       },
       "price": 174900,
       "available": true,
@@ -7494,6 +7494,6 @@
     "cacheHits": 414,
     "translated": 16,
     "pendingCount": 0,
-    "updatedAt": "2026-11-29T02:16:19.332Z"
+    "updatedAt": "2026-11-29T10:27:07.518Z"
   }
 }
