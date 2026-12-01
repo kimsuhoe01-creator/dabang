@@ -100,7 +100,7 @@ html[lang="zh"] body,html[lang="zh"] button,html[lang="zh"] input{font-family:"M
  }
 .option-dialog .option-group[hidden]{display:none}
 </style>
-<link rel="stylesheet" href="assets/year-end-campaign.css?v=20261126">
+<link rel="stylesheet" href="assets/year-end-campaign.css?v=20261201">
 </head>
 <body>
 <div class="preview-mode-badge" id="previewModeBadge" role="status" hidden>미리보기 · POS 전송 안 됨</div>
@@ -512,7 +512,7 @@ function render({preserveScroll=true}={}){
  ensureStateOptions();
  document.documentElement.lang=lang;
  document.documentElement.classList.toggle('year-end',Boolean(window.DABANG_YEAR_END?.activeAt()));
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',window.DABANG_YEAR_END?.activeAt()?'#173c30':'#171717');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',window.DABANG_YEAR_END?.activeAt()?'#171315':'#171717');
  const previewBadge=document.getElementById('previewModeBadge');previewBadge.hidden=!PREVIEW_MODE;previewBadge.textContent=words[lang].previewBadge;
  renderLangs();
  document.getElementById('resetText').textContent=STAFF_COPY.reset;
@@ -584,9 +584,19 @@ function optionRuleText(group){
  const selection=limits.min>0&&limits.min===limits.max?words[lang].exactSelect.replace('{n}',limits.max):limits.min>0?words[lang].rangeSelect.replace('{min}',limits.min).replace('{max}',limits.max):words[lang].maxSelect.replace('{n}',limits.max);
  return (limits.min>0?words[lang].required:words[lang].optional)+' · '+selection;
 }
+const ROAST_HALF_CODES=new Set(['Original Roast','Crispy Spicy Roast']);
+const ROAST_FULL_COPY={
+ ko:{group:'한 마리로 주문',value:'같은 맛 반마리 추가',hint:'순살 변경을 선택하면 추가하는 반마리에도 적용됩니다.'},
+ vi:{group:'Gọi nguyên con',value:'Thêm nửa con cùng vị',hint:'Nếu đổi sang không xương, cả hai nửa con đều được áp dụng.'},
+ zh:{group:'点整只鸡',value:'加半只同口味鸡',hint:'如选择换无骨，两份半只鸡均适用。'},
+ en:{group:'Order a whole chicken',value:'Add another half, same flavor',hint:'The boneless upgrade applies to both halves.'}
+};
+const ROAST_FULL_GROUP_NAMES=Object.fromEntries(Object.entries(ROAST_FULL_COPY).map(([code,copy])=>[code,copy.group]));
+const ROAST_FULL_VALUE_NAMES=Object.fromEntries(Object.entries(ROAST_FULL_COPY).map(([code,copy])=>[code,copy.value]));
+function roastFullMenu(menu){return ROAST_HALF_CODES.has(String(menu?.cukcukCode||''))}
 function openOptionModal(menu,groups,opener){
  const preparedGroups=groups.map(group=>({...group,_values:visibleOptionValues(group)}));
- optionDraft={menu,groups:preparedGroups,selections:preparedGroups.map(()=>[]),quantities:preparedGroups.map(group=>group._values.map(()=>0))};
+ optionDraft={menu,groups:preparedGroups,selections:preparedGroups.map(()=>[]),quantities:preparedGroups.map(group=>group._values.map(()=>0)),roastFull:false};
  document.getElementById('optionKicker').textContent=words[lang].options;
  document.getElementById('optionMenuName').textContent=menu.n?.[lang]||menu.n?.ko||menu.sourceName||'';
  const basePriceNode=document.getElementById('optionBasePrice'),subtitle=localizedNames(menu.subtitles),original=comboOriginalPrice(menu);
@@ -602,7 +612,7 @@ function openOptionModal(menu,groups,opener){
    return `<label class="option-value"><input type="${singleRequired?'radio':'checkbox'}" name="option-group-${groupIndex}" onchange="updateOptionSelection(${groupIndex},${valueIndex},this)"><span class="option-value-copy"><span class="option-value-name">${escapeHtml(valueName)}</span>${priceMarkup}</span><span class="option-check" aria-hidden="true">✓</span></label>`;
   }).join('');
  return `<section class="option-group" data-group-index="${groupIndex}"><div class="option-group-head"><h3>${escapeHtml(localizedNames(group.names))}</h3><span class="option-rule ${required?'required':''}" data-option-rule="${groupIndex}">${escapeHtml(optionRuleText(group))}</span></div><div class="option-values">${values}</div></section>`;
- }).join('');
+ }).join('')+(roastFullMenu(menu)?`<section class="option-group roast-full-group"><div class="option-group-head"><h3>${escapeHtml(ROAST_FULL_COPY[lang].group)}</h3><span class="option-rule">${escapeHtml(words[lang].optional)}</span></div><div class="option-values"><label class="option-value"><input type="checkbox" onchange="updateRoastFull(this.checked)"><span class="option-value-copy"><span class="option-value-name">${escapeHtml(ROAST_FULL_COPY[lang].value)}</span><span class="option-value-price" id="roastFullPrice">+${money(displayMenuPrice(menu))}</span></span><span class="option-check" aria-hidden="true">✓</span></label></div><p class="roast-full-hint">${escapeHtml(ROAST_FULL_COPY[lang].hint)}</p></section>`:'');
  document.getElementById('optionGroups').scrollTop=0;
  updateOptionSummary();
  activateDialogLayer(document.getElementById('optionModal'),opener);
@@ -619,6 +629,7 @@ function updateOptionSelection(groupIndex,valueIndex,input){
  if(group.comboRole==='type')optionDraft.groups.forEach((other,index)=>{if(other.comboRole==='normal'||other.comboRole==='wings'){optionDraft.selections[index]=[];document.querySelectorAll(`#optionGroups input[name="option-group-${index}"]`).forEach(box=>{box.checked=false})}});
  updateOptionSummary();
 }
+function updateRoastFull(checked){if(!optionDraft||!roastFullMenu(optionDraft.menu))return;optionDraft.roastFull=Boolean(checked);updateOptionSummary()}
 function changeOptionQuantity(groupIndex,valueIndex,delta){
  if(!optionDraft)return;
  const group=optionDraft.groups[groupIndex],quantities=optionDraft.quantities?.[groupIndex];
@@ -630,12 +641,17 @@ function changeOptionQuantity(groupIndex,valueIndex,delta){
 }
 function selectedOptionRows(){
  if(!optionDraft)return[];
- return optionDraft.groups.flatMap((group,index)=>{
+ const rows=optionDraft.groups.flatMap((group,index)=>{
   if(!optionGroupActive(group))return[];
   if(quantitySelectionMode(group))return group._values.flatMap((value,valueIndex)=>{const quantity=Number(optionDraft.quantities?.[index]?.[valueIndex])||0;return quantity>0?[{templateId:String(group.id),groupNames:group.names||{},valueId:String(value.id),valueNames:value.names||{},additionalPrice:Number(value.additionalPrice)||0,quantity,quantityMode:true}]:[]});
   const selected=new Set(optionDraft.selections[index]);
   return group._values.filter(value=>selected.has(value.id)&&!value.virtual).map(value=>({templateId:String(value.sourceTemplateId||group.id),groupNames:group.names||{},valueId:String(value.id),valueNames:value.names||{},additionalPrice:Number(value.additionalPrice)||0}));
  });
+ if(optionDraft.roastFull&&roastFullMenu(optionDraft.menu)){
+  const extra=rows.reduce((sum,row)=>sum+row.additionalPrice,0);
+  rows.push({templateId:'tablet-roast-full',groupNames:ROAST_FULL_GROUP_NAMES,valueId:'same-flavor-extra-half',valueNames:ROAST_FULL_VALUE_NAMES,additionalPrice:displayMenuPrice(optionDraft.menu)+extra,virtual:true});
+ }
+ return rows;
 }
 function optionDraftValid(){
  if(!optionDraft)return false;
@@ -648,6 +664,7 @@ function updateOptionSummary(){
  const base=hasQuantityMode?rows.reduce((sum,row)=>sum+displayMenuPrice(optionDraft.menu)*row.quantity,0):displayMenuPrice(optionDraft.menu);
  document.getElementById('optionExtraPrice').textContent=words[lang].extra+' · '+(extra?'+'+money(extra):money(0));
  document.getElementById('optionTotalPrice').textContent=money(base+extra);
+ const roastPrice=document.getElementById('roastFullPrice');if(roastPrice)roastPrice.textContent='+'+money(displayMenuPrice(optionDraft.menu)+rows.filter(row=>!row.virtual).reduce((sum,row)=>sum+row.additionalPrice,0));
  optionDraft.groups.forEach((group,index)=>{
   const limits=optionLimits(group),selected=selectedGroupCount(group,index),rule=document.querySelector(`[data-option-rule="${index}"]`),section=document.querySelector(`.option-group[data-group-index="${index}"]`);
   if(section)section.hidden=!optionGroupActive(group);
@@ -695,9 +712,9 @@ function animateMenuToCart(menuId){
  const done=()=>{flyer.remove();pulseCart()};flyer.addEventListener('transitionend',done,{once:true});setTimeout(done,760);
 }
 function addConfiguredItem(menu,selections,quantity=1,notify=true,animate=true){
- const addQuantity=Math.max(1,Math.min(99,Math.floor(Number(quantity)||1))),extra=selections.reduce((sum,row)=>sum+row.additionalPrice,0),key=cartKey(menu,selections),existing=cartItems.find(line=>line.key===key);
- if(existing)existing.quantity=Math.min(99,existing.quantity+addQuantity);
- else cartItems.push({lineId:++cartLineSequence,key,menuId:String(menu.id),basePrice:displayMenuPrice(menu),unitPrice:displayMenuPrice(menu)+extra,selections:selections.map(row=>({...row})),quantity:addQuantity});
+ const roastFull=selections.some(row=>row.virtual&&row.templateId==='tablet-roast-full'),limit=roastFull?49:99,addQuantity=Math.max(1,Math.min(limit,Math.floor(Number(quantity)||1))),extra=selections.reduce((sum,row)=>sum+row.additionalPrice,0),key=cartKey(menu,selections),existing=cartItems.find(line=>line.key===key);
+ if(existing)existing.quantity=Math.min(limit,existing.quantity+addQuantity);
+ else cartItems.push({lineId:++cartLineSequence,key,menuId:String(menu.id),basePrice:displayMenuPrice(menu),unitPrice:displayMenuPrice(menu)+extra,selections:selections.map(row=>({...row})),roastFull,quantity:addQuantity});
  syncMondayPromoCart();
  recalculateCart();
  if(animate)animateMenuToCart(menu.id);
@@ -795,15 +812,15 @@ function renderCartItems(){
   const menu=state.menus.find(item=>String(item.id)===line.menuId),name=menu?.n?.[lang]||menu?.n?.ko||menu?.sourceName||'',image=displayMenuImage(line.menuId);
   const photo=image?`<img src="${image}" alt="${escapeHtml(name)}" onerror="this.style.display='none'">`:`<div class="placeholder"><span class="photo-icon" aria-hidden="true">▧</span></div>`;
   const options=line.selections.length?`<div class="cart-line-options">${cartLineOptions(line)}</div>`:'';
-  return `<article class="cart-line"><div class="cart-line-photo">${photo}</div><div><div class="cart-line-name">${escapeHtml(name)}</div>${options}<div class="cart-line-price">${money(line.unitPrice*line.quantity)}</div></div><div class="cart-line-actions"><div class="qty-control"><button type="button" data-line-id="${line.lineId}" data-action="decrease" aria-label="${escapeHtml(words[lang].decrease)}" onclick="changeCartQuantity(${line.lineId},-1,'decrease')">−</button><span>${line.quantity}</span><button type="button" data-line-id="${line.lineId}" data-action="increase" aria-label="${escapeHtml(words[lang].increase)}" onclick="changeCartQuantity(${line.lineId},1,'increase')" ${line.quantity>=99?'disabled':''}>＋</button></div><button class="remove-cart-line" type="button" data-line-id="${line.lineId}" data-action="remove" onclick="removeCartLine(${line.lineId})">${escapeHtml(words[lang].removeItem)}</button></div></article>`;
+  return `<article class="cart-line"><div class="cart-line-photo">${photo}</div><div><div class="cart-line-name">${escapeHtml(name)}</div>${options}<div class="cart-line-price">${money(line.unitPrice*line.quantity)}</div></div><div class="cart-line-actions"><div class="qty-control"><button type="button" data-line-id="${line.lineId}" data-action="decrease" aria-label="${escapeHtml(words[lang].decrease)}" onclick="changeCartQuantity(${line.lineId},-1,'decrease')">−</button><span>${line.quantity}</span><button type="button" data-line-id="${line.lineId}" data-action="increase" aria-label="${escapeHtml(words[lang].increase)}" onclick="changeCartQuantity(${line.lineId},1,'increase')" ${line.quantity>=(line.roastFull?49:99)?'disabled':''}>＋</button></div><button class="remove-cart-line" type="button" data-line-id="${line.lineId}" data-action="remove" onclick="removeCartLine(${line.lineId})">${escapeHtml(words[lang].removeItem)}</button></div></article>`;
  }).join('');
 }
 function changeCartQuantity(lineId,delta,action){
  if(orderSending)return;
  const line=cartItems.find(item=>item.lineId===lineId);
  if(!line)return;
- if(delta>0&&line.quantity>=99)return;
- line.quantity=Math.min(99,line.quantity+delta);
+ const limit=line.roastFull?49:99;if(delta>0&&line.quantity>=limit)return;
+ line.quantity=Math.min(limit,line.quantity+delta);
  if(line.quantity<=0)cartItems=cartItems.filter(item=>item.lineId!==lineId);
  recalculateCart();
  requestAnimationFrame(()=>{const next=document.querySelector(`#cartItems [data-line-id="${lineId}"][data-action="${action}"]`)||document.querySelector('#cartModal .dialog-close');next?.focus()});
@@ -823,7 +840,7 @@ function handleCartSecondary(){closeCart()}
 
 function orderPayload(){
  if(pendingOrderPayload)return pendingOrderPayload;
- pendingOrderPayload={clientOrderId:((typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')?crypto.randomUUID():('order-'+Date.now()+'-'+Math.random().toString(16).slice(2))),orderedAt:new Date().toISOString(),catalogRevision:String(state.catalogRevision||''),transport:(new URL(location.href).searchParams.get('transport')==='graph'?'graph':'cukcuk-self-order'),table:selectedTable?{id:selectedTable.id,name:selectedTable.name,area:selectedTable.area||''}:null,language:lang,total:cartTotal,items:cartItems.map(line=>{const menu=state.menus.find(item=>String(item.id)===line.menuId);return{menuId:line.menuId,name:menu?.n?.ko||menu?.sourceName||line.menuId,quantity:line.quantity,basePrice:line.basePrice,unitPrice:line.unitPrice,options:line.selections.map(row=>({templateId:row.templateId,valueId:row.valueId,name:localizedNames(row.valueNames),additionalPrice:row.additionalPrice}))}})};
+ pendingOrderPayload={clientOrderId:((typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')?crypto.randomUUID():('order-'+Date.now()+'-'+Math.random().toString(16).slice(2))),orderedAt:new Date().toISOString(),catalogRevision:String(state.catalogRevision||''),transport:(new URL(location.href).searchParams.get('transport')==='graph'?'graph':'cukcuk-self-order'),table:selectedTable?{id:selectedTable.id,name:selectedTable.name,area:selectedTable.area||''}:null,language:lang,total:cartTotal,items:cartItems.map(line=>{const menu=state.menus.find(item=>String(item.id)===line.menuId);return{menuId:line.menuId,name:menu?.n?.ko||menu?.sourceName||line.menuId,quantity:line.quantity*(line.roastFull?2:1),basePrice:line.basePrice,unitPrice:line.roastFull?line.unitPrice/2:line.unitPrice,options:line.selections.filter(row=>!row.virtual).map(row=>({templateId:row.templateId,valueId:row.valueId,name:localizedNames(row.valueNames),additionalPrice:row.additionalPrice}))}})};
  return pendingOrderPayload;
 }
 function setOrderNotice(message,tone=''){const note=document.getElementById('orderNote');note.textContent=message;note.classList.toggle('error',tone==='error');note.classList.toggle('uncertain',tone==='uncertain')}
