@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'dabang-tablet-v69';
+const CACHE_VERSION = 'dabang-tablet-v70';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const APP_SHELL = [
