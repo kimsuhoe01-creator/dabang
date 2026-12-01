@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-11-30 22:23:06",
-    "finished_at": "2026-11-30 22:23:12",
+    "started_at": "2026-12-01 10:58:58",
+    "finished_at": "2026-12-01 10:59:04",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -882,7 +882,7 @@
       "names": {
         "ko": "반마리 치킨 (뼈/순살)",
         "vi": "Nửa con gà (có xương/không xương)",
-        "zh": "半只鸡（有骨/无骨）",
+        "zh": "半只炸鸡（带骨/无骨）",
         "en": "Half Chicken (Bone-in/Boneless)"
       },
       "price": 216000,
@@ -1092,7 +1092,7 @@
       "sourceName": "후라이드  Fried Chicken  无骨炸鸡腿 Má đùi rút xương",
       "names": {
         "ko": "후라이드 치킨",
-        "vi": "Gà rán",
+        "vi": "Gà chiên giòn",
         "zh": "炸鸡",
         "en": "Fried Chicken"
       },
@@ -1115,7 +1115,7 @@
       "names": {
         "ko": "양념 치킨",
         "vi": "Gà sốt ngọt cay Hàn Quốc",
-        "zh": "韩式甜辣酱炸鸡",
+        "zh": "韩式甜辣炸鸡",
         "en": "Sweet & Spicy Chicken"
       },
       "price": 399600,
@@ -1182,7 +1182,7 @@
         "ko": "고추마늘간장 치킨",
         "vi": "Gà sốt xì dầu tỏi ớt",
         "zh": "辣椒蒜香酱油鸡",
-        "en": "Chili Garlic Soy Chicken"
+        "en": "Garlic Soy Chicken"
       },
       "price": 399600,
       "available": true,
@@ -1203,7 +1203,7 @@
       "names": {
         "ko": "스리라차 어니언 치킨",
         "vi": "Gà sốt kem hành Sriracha",
-        "zh": "是拉差洋葱奶油鸡",
+        "zh": "是拉差洋葱奶油炸鸡",
         "en": "Sriracha Onion Chicken"
       },
       "price": 399600,
@@ -7494,6 +7494,6 @@
     "cacheHits": 414,
     "translated": 16,
     "pendingCount": 0,
-    "updatedAt": "2026-11-30T22:23:30.467Z"
+    "updatedAt": "2026-12-01T10:59:23.286Z"
   }
 }
