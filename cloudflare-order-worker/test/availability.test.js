@@ -55,12 +55,16 @@ test("Sapporo 1+1 closes at 19:00 Asia/Ho_Chi_Minh", () => {
   assert.match(after.unavailableNotices[SAPPORO_ONE_PLUS_ONE_ID].message.en, /19:00/);
 });
 
-test("Pepsi Zero Lime 1.5L stays sold out while the smaller Pepsi Zero remains unaffected", () => {
-  const snapshot = buildAvailabilitySnapshot([], new Date("2026-10-20T05:00:00.000Z"));
-  assert.equal(snapshot.scheduledUnavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), true);
-  assert.equal(snapshot.unavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), true);
+test("Pepsi Zero Lime 1.5L has no fixed schedule block and can be manually held and resumed", () => {
+  const now = new Date("2026-12-01T05:00:00.000Z");
+  const snapshot = buildAvailabilitySnapshot([], now);
+  assert.equal(snapshot.scheduledUnavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), false);
+  assert.equal(snapshot.unavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), false);
   assert.equal(snapshot.unavailableMenuIds.includes(PEPSI_ZERO_390ML_ID), false);
   assert.equal(snapshot.unavailableNotices[PEPSI_ZERO_LIME_15L_ID], undefined);
+  const held = buildAvailabilitySnapshot([PEPSI_ZERO_LIME_15L_ID], now);
+  assert.equal(held.manualUnavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), true);
+  assert.equal(held.unavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), true);
 });
 
 test("Sunyang Oak is sold out while the original Sunyang Soju remains available", () => {
