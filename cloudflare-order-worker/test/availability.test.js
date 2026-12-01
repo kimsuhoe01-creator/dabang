@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, readAvailabilityStorage, writeAvailabilityStorage, writeVisibilityStorage } from "../src/availability.js";
+import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeVisibilityStorage } from "../src/availability.js";
 
 const SAPPORO_ONE_PLUS_ONE_ID = "db070dd6-bb0e-4e00-bfe4-5e99cd796884";
 const LEGACY_SAPPORO_ONE_PLUS_ONE_ID = "52c29562-ac31-42c7-9f24-956d348de02a";
@@ -67,11 +67,53 @@ test("Pepsi Zero Lime 1.5L has no fixed schedule block and can be manually held 
   assert.equal(held.unavailableMenuIds.includes(PEPSI_ZERO_LIME_15L_ID), true);
 });
 
-test("Sunyang Oak is sold out while the original Sunyang Soju remains available", () => {
+test("Sunyang Oak has no permanent schedule block and remains independently controllable", () => {
   const snapshot = buildAvailabilitySnapshot([], new Date("2026-11-03T05:00:00.000Z"));
-  assert.equal(snapshot.unavailableMenuIds.includes(SUNYANG_OAK_ID), true);
+  assert.equal(snapshot.unavailableMenuIds.includes(SUNYANG_OAK_ID), false);
   assert.equal(snapshot.unavailableMenuIds.includes(SUNYANG_ORIGINAL_ID), false);
   assert.equal(snapshot.hiddenMenuIds.includes(SUNYANG_OAK_ID), false);
+  const beforePromoCutoff = buildAvailabilitySnapshot([], new Date("2026-12-01T11:59:59.000Z"));
+  const afterPromoCutoff = buildAvailabilitySnapshot([], new Date("2026-12-01T12:00:00.000Z"));
+  assert.deepEqual(beforePromoCutoff.scheduledUnavailableMenuIds, []);
+  assert.deepEqual(afterPromoCutoff.scheduledUnavailableMenuIds.sort(), [SAPPORO_ONE_PLUS_ONE_ID, LEGACY_SAPPORO_ONE_PLUS_ONE_ID].sort());
+});
+
+test("legacy Sunyang Oak sold-out state migrates once and a manager resume stays effective", async () => {
+  const values = new Map();
+  const storage = {
+    get: key => values.get(key),
+    put: async (key, value) => values.set(key, value),
+  };
+  const now = new Date("2026-12-01T05:00:00.000Z");
+  await migrateLegacySoldOutMenuAvailability(storage, now);
+  let state = await readAvailabilityStorage(storage, now);
+  assert.deepEqual(state.manualUnavailableMenuIds, [SUNYANG_OAK_ID]);
+  assert.equal(state.manualEntries[0].reason, "기존 태블릿 품절 상태 이관");
+  assert.deepEqual(buildAvailabilitySnapshot(state, now).scheduledUnavailableMenuIds, []);
+  await migrateLegacySoldOutMenuAvailability(storage, now);
+  assert.equal((await readAvailabilityStorage(storage, now)).auditLog.length, 1);
+
+  state = await writeAvailabilityStorage(storage, SUNYANG_OAK_ID, true, {
+    menuName: "선양 오크", actor: "store-gpt", requestId: "resume-sunyang-oak-1",
+  }, now);
+  assert.equal(state.manualUnavailableMenuIds.includes(SUNYANG_OAK_ID), false);
+  await migrateLegacySoldOutMenuAvailability(storage, now);
+  assert.equal((await readAvailabilityStorage(storage, now)).manualUnavailableMenuIds.includes(SUNYANG_OAK_ID), false);
+});
+
+test("legacy migration respects a prior manager operation", async () => {
+  const values = new Map([["menuAvailability", {
+    manualEntries: [],
+    auditLog: [{ menuId: SUNYANG_OAK_ID, operationType: "availability", available: true, changedAt: "2026-11-30T05:00:00.000Z" }],
+  }]]);
+  const storage = {
+    get: key => values.get(key),
+    put: async (key, value) => values.set(key, value),
+  };
+  await migrateLegacySoldOutMenuAvailability(storage, new Date("2026-12-01T05:00:00.000Z"));
+  const state = await readAvailabilityStorage(storage);
+  assert.equal(state.manualUnavailableMenuIds.includes(SUNYANG_OAK_ID), false);
+  assert.equal(state.auditLog.length, 1);
 });
 
 test("six kitchen-staff shortage menus close today and reopen tomorrow morning", () => {

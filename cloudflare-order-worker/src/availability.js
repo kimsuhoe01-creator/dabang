@@ -37,9 +37,8 @@ const CHICKEN_PIZZA_SET_IDS = [
   "e1cf1187-b643-4b90-9f6f-9a7458eaf037",
   "1ffd639e-dd8f-4185-9ab9-4b187835b21c",
 ];
-const CURRENT_SOLD_OUT_MENU_IDS = [
-  "5e6c1f83-2f15-432a-b497-6d4747393196", // 선양 오크 소주
-];
+const LEGACY_SUNYANG_OAK_ID = "5e6c1f83-2f15-432a-b497-6d4747393196";
+const LEGACY_SOLD_OUT_MIGRATION_KEY = "legacySoldOutMigratedV1";
 const KITCHEN_STAFF_SHORTAGE_MENU_IDS = [
   "1644c776-3499-42d0-a911-ab8152608195", // 수박
   "df258d2e-d7f9-4752-a4a0-f43578ecb965", // 폴드 치킨 퀘사디아
@@ -121,6 +120,39 @@ export async function getManualAvailabilityState(env, now = new Date()) {
   return readManualAvailability(env, now);
 }
 
+// Move the last code-only sold-out menu into the same persistent state used by
+// tablet admins and store GPT. The marker prevents a later resume from being
+// silently reversed on the next request.
+export async function migrateLegacySoldOutMenuAvailability(storage, now = new Date()) {
+  if (await storage.get(LEGACY_SOLD_OUT_MIGRATION_KEY)) return;
+  const raw = await storage.get("menuAvailability");
+  const state = normalizeState(raw, now);
+  const existing = state.manualEntries.find(entry => entry.menuId === LEGACY_SUNYANG_OAK_ID);
+  const latestAvailabilityChange = state.auditLog.filter(event => event.menuId === LEGACY_SUNYANG_OAK_ID && event.operationType === "availability").at(-1);
+  if (existing?.held !== true && latestAvailabilityChange?.available !== true) {
+    const changedAt = now.toISOString();
+    const operation = {
+      operationType: "availability", requestId: null, menuId: LEGACY_SUNYANG_OAK_ID,
+      menuName: "선양 오크", available: false, visible: null, expiresAt: null,
+      reason: "기존 태블릿 품절 상태 이관", actor: "migration", changedAt,
+    };
+    await storage.put("menuAvailability", {
+      manualEntries: existing
+        ? state.manualEntries.map(entry => entry.menuId === LEGACY_SUNYANG_OAK_ID
+          ? { ...entry, held: true, expiresAt: null, reason: operation.reason, actor: operation.actor, changedAt }
+          : entry)
+        : [...state.manualEntries, {
+          menuId: LEGACY_SUNYANG_OAK_ID, menuName: operation.menuName,
+          held: true, hidden: false, expiresAt: null, reason: operation.reason,
+          actor: operation.actor, changedAt,
+        }],
+      auditLog: [...state.auditLog, operation].slice(-MAX_AUDIT_EVENTS),
+      updatedAt: changedAt,
+    });
+  }
+  await storage.put(LEGACY_SOLD_OUT_MIGRATION_KEY, true);
+}
+
 export async function setManualAvailability(env, menuId, available, options = {}) {
   if (!env.TABLE_ORDERS?.getByName) throw new Error("availability storage unavailable");
   const coordinator = env.TABLE_ORDERS.getByName(AVAILABILITY_OBJECT_NAME);
@@ -164,7 +196,6 @@ export function buildAvailabilitySnapshot(manualStateOrIds = [], now = new Date(
   const schedule = scheduleAt(now);
   const kitchenStaffShortage = kitchenStaffShortageAt(now);
   const scheduled = [
-    ...CURRENT_SOLD_OUT_MENU_IDS,
     ...(schedule.closed ? SAPPORO_ONE_PLUS_ONE_IDS : []),
     ...(kitchenStaffShortage.active ? KITCHEN_STAFF_SHORTAGE_MENU_IDS : []),
   ];

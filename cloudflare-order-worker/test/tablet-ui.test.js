@@ -213,10 +213,10 @@ test('today-only Space Pizza closure replaces sold-out cards with one localized 
   assert.match(selectionSource, /!menuIsAvailable\(menu\)/);
 });
 
-test('Pepsi Zero Lime 1.5L is not held by the offline tablet fallback', () => {
-  assert.match(html, /const CURRENT_SOLD_OUT_MENU_IDS=\['5e6c1f83-2f15-432a-b497-6d4747393196'\]/);
-  assert.doesNotMatch(html, /const CURRENT_SOLD_OUT_MENU_IDS=\[[^\]]*45a0262c-d9f7-4b8b-a937-542d81c32e95/);
-  assert.match(html, /unavailableMenuIds:\[\.\.\.CURRENT_SOLD_OUT_MENU_IDS,\.\.\.\(active\?SPACE_PIZZA_DAY_OFF_IDS:\[\]\)\]/);
+test('tablet needs live availability and has no hard-coded temporary sold-out menu', () => {
+  assert.doesNotMatch(html, /CURRENT_SOLD_OUT_MENU_IDS/);
+  assert.match(html, /unavailableMenuIds:active\?SPACE_PIZZA_DAY_OFF_IDS:\[\]/);
+  assert.match(html, /function menuIsAvailable\(menu\)\{return availabilityLoaded&&/);
 });
 
 test('Sapporo 1+1 shows an event-ended notice instead of generic sold-out copy after 19:00', () => {
