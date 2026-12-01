@@ -1,5 +1,12 @@
 # 매장 노트북 인계 — 다방 테이블오더
 
+## 2026-12-01 펩시 제로 라임 1.5L 주문 차단 해제
+
+- 메뉴 UUID `45a0262c-d9f7-4b8b-a937-542d81c32e95`, CUKCUK 코드 `수량확인15`, 가격 77,000동. 10월 20일 임시 품절 때 서버와 태블릿 오프라인 대체 목록에 넣은 고정 차단 ID가 남아 있었다. 서버는 이 목록을 `scheduledUnavailableMenuIds`에 합쳐 GPT API에서 `blockedBy: ["schedule"]`로 보여 줬으므로 수동 `resumeDabangMenu`로는 해제할 수 없었다. 별도의 판매 시간·요일 제한이 원인이 아니었다.
+- 두 고정 목록에서 이 ID만 제거했다. 선양 오크의 기존 품절은 유지했다. CUKCUK 공개 카탈로그에서 해당 메뉴는 77,000동, `available: true`로 확인했고, 이 가용성 경로에 별도 Google 메뉴 데이터는 사용하지 않는다. 설치형 태블릿 캐시 `dabang-tablet-v70`.
+- [PR #39](https://github.com/kimsuhoe01-creator/dabang/pull/39) 병합 `be5e7ab`. [주문 Worker 배포](https://github.com/kimsuhoe01-creator/dabang/actions/runs/46655142622)와 [GitHub Pages 배포](https://github.com/kimsuhoe01-creator/dabang/actions/runs/46655139808) 성공. 테스트 117개, 이미지 감사 118메뉴(누락·고아 0), 변경 공백 검사 통과.
+- 배포 후 실제 가용성 API에서 해당 ID는 수동·숨김·카테고리·스케줄 차단과 주문 불가 목록에 모두 없었다. 선양 오크 품절은 유지됐다. [공개 안전 미리보기](https://kimsuhoe01-creator.github.io/dabang/tablet-preview.html?preview=1&deploy=be5e7ab) 시크릿 브라우저에서 한국어 메뉴명·77,000동·주문 버튼 활성화·장바구니 77,000동·브라우저 오류 0개 확인. 실제 POS 주문은 제출하지 않았다.
+
 ## 2026-12-01 로스트 한 마리 선택과 연말 검정·빨강 화면
 
 - 오리지널 로스트 반 마리(`Original Roast`, 183,600동)와 고추바사삭 로스트 반 마리(`Crispy Spicy Roast`, 237,600동)의 태블릿 옵션창에 `같은 맛 반마리 추가`를 넣었다. 한 마리 선택 시 태블릿 장바구니에는 1개로 보이고 CUKCUK 주문에는 기존 반마리 품목 수량 2개로 전송한다. 별도의 가상 옵션 ID는 전송하지 않는다. 순살 변경을 고르면 두 반마리 모두에 순살 추가금 43,200동씩 적용한다.
