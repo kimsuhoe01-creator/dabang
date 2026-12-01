@@ -42,6 +42,27 @@ test("takeaway tables cannot submit either dine-in year-end combo", () => {
   }
 });
 
+test("a whole roast order reaches CUKCUK as two half-roast portions with matching boneless additions", () => {
+  const catalog = JSON.parse(fs.readFileSync(new URL('../../data/cukcuk-menu.json', import.meta.url), 'utf8'));
+  const bonelessTemplateId = 'f035ccfc-db83-4ba0-ac18-bd38af8b0437';
+  const bonelessValueId = '20ad5505-cce4-42d3-a086-7616f38f5b05';
+  for (const [code, price] of [['Original Roast', 183600], ['Crispy Spicy Roast', 237600]]) {
+    const menu = catalog.menus.find(item => item.cukcukCode === code);
+    const order = validateAndBuildOrder({
+      clientOrderId: `roast-full-${code.replaceAll(' ', '-')}`,
+      table: { id: 'table-1', name: 'A-1' },
+      items: [{ menuId: menu.id, quantity: 2, basePrice: price, unitPrice: price + 43200,
+        options: [{ templateId: bonelessTemplateId, valueId: bonelessValueId }] }]
+    }, catalog, 'branch-1');
+    assert.equal(order.OrderDetails[0].ItemId, menu.id);
+    assert.equal(order.OrderDetails[0].Quantity, 2);
+    assert.equal(order.OrderDetails[0].Price, price);
+    assert.equal(order.OrderDetails[1].AdditionId, bonelessValueId);
+    assert.equal(order.OrderDetails[1].Quantity, 2);
+    assert.equal(order.OrderDetails[1].Price, 43200);
+  }
+});
+
 test("enforces an exact two-choice rule for half-and-half menus", () => {
   assert.doesNotThrow(() => buildConstrainedOrder("exact-2", ["value-1", "value-2"], 2, 2));
   assert.throws(() => buildConstrainedOrder("exact-2", ["value-1"], 2, 2), /선택 개수/);

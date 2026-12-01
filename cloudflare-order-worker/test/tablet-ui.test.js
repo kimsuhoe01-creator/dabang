@@ -186,7 +186,7 @@ test('Sapporo draft sizes use independent quantity counters and cart lines', () 
 
   const cartSource = sourceSlice('function cartKey', 'function recalculateCart');
   assert.match(cartSource, /key=cartKey\(menu,selections\)/);
-  assert.match(cartSource, /existing\.quantity=Math\.min\(99,existing\.quantity\+addQuantity\)/);
+  assert.match(cartSource, /existing\.quantity=Math\.min\(limit,existing\.quantity\+addQuantity\)/);
   assert.match(cartSource, /quantity:addQuantity/);
 });
 
