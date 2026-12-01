@@ -1,5 +1,13 @@
 # 매장 노트북 인계 — 다방 테이블오더
 
+## 2026-12-01 매니저 GPT의 모든 임시 품절 재개 가능
+
+- 코드에 고정되어 있던 마지막 임시 품절 `선양 오크`(UUID `5e6c1f83-2f15-432a-b497-6d4747393196`)를 첫 서버 요청 때 관리 저장소로 한 번 이관한다. 기존 품절을 유지하면서 매니저 GPT의 `resumeDabangMenu`나 태블릿 관리자로 해제할 수 있다. 이관 완료 표시를 저장하므로 해제 후 다시 품절로 돌아가지 않는다. 펩시 제로 라임처럼 임시 품절 메뉴를 코드 목록에 추가하지 않는다.
+- 태블릿은 판매상태 API를 읽기 전에는 메뉴를 주문 가능으로 표시하지 않는다. API를 읽지 못하면 네 언어로 상태 확인/연결 안내를 보여 준다. 설치형 캐시 `dabang-tablet-v71`.
+- [PR #41](https://github.com/kimsuhoe01-creator/dabang/pull/41) 병합 `04afca9`. [주문 Worker 배포](https://github.com/kimsuhoe01-creator/dabang/actions/runs/46657444696)와 [GitHub Pages 배포](https://github.com/kimsuhoe01-creator/dabang/actions/runs/46657442899) 성공. 테스트 119개, 이미지 감사 118메뉴(누락·고아 0), 변경 공백 검사 통과.
+- 배포 후 공개 가용성 API에서 선양 오크 `manual=true`, `scheduled=false`, `unavailable=true`; 펩시 제로 라임 1.5L `manual=false`, `scheduled=false`, `unavailable=false`를 확인했다. [공개 안전 미리보기](https://kimsuhoe01-creator.github.io/dabang/tablet-preview.html?preview=1&deploy=04afca9) 새 브라우저에서 118메뉴, 같은 두 상태, 브라우저 오류 0개를 확인했다. 실제 POS 주문은 보내지 않았다.
+- 매장 GPT의 기존 메뉴 검색·품절·판매 재개 Actions를 그대로 사용한다. 모든 게시 메뉴의 수동 품절을 바꿀 수 있지만 CUKCUK 원본 품절과 삿포로 1+1의 19시 행사 종료 같은 실제 일정 차단은 별도다. `effectiveAvailable`과 `blockedBy`로 최종 상태를 확인한다.
+
 ## 2026-12-01 펩시 제로 라임 1.5L 주문 차단 해제
 
 - 메뉴 UUID `45a0262c-d9f7-4b8b-a937-542d81c32e95`, CUKCUK 코드 `수량확인15`, 가격 77,000동. 10월 20일 임시 품절 때 서버와 태블릿 오프라인 대체 목록에 넣은 고정 차단 ID가 남아 있었다. 서버는 이 목록을 `scheduledUnavailableMenuIds`에 합쳐 GPT API에서 `blockedBy: ["schedule"]`로 보여 줬으므로 수동 `resumeDabangMenu`로는 해제할 수 없었다. 별도의 판매 시간·요일 제한이 원인이 아니었다.
