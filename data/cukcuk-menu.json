@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-07 07:59:25",
-    "finished_at": "2026-12-07 07:59:34",
+    "started_at": "2026-12-07 21:26:59",
+    "finished_at": "2026-12-07 21:27:07",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -882,7 +882,7 @@
       "names": {
         "ko": "반마리 치킨 (뼈/순살)",
         "vi": "Nửa con gà (có xương/không xương)",
-        "zh": "半只鸡（有骨/无骨）",
+        "zh": "半只炸鸡（有骨/无骨）",
         "en": "Half Chicken (Bone-in/Boneless)"
       },
       "price": 216000,
@@ -1093,7 +1093,7 @@
       "names": {
         "ko": "후라이드 치킨",
         "vi": "Gà chiên giòn",
-        "zh": "炸鸡",
+        "zh": "无骨炸鸡腿",
         "en": "Fried Chicken"
       },
       "price": 399600,
@@ -2886,7 +2886,7 @@
       "sourceName": "선양오크 | Sunyang Soju Oak | 鲜洋橡木烧酒",
       "names": {
         "ko": "선양 오크",
-        "vi": "Soju Sunyang Oak",
+        "vi": "Rượu soju Sunyang Oak",
         "zh": "鲜洋橡木烧酒",
         "en": "Sunyang Soju Oak"
       },
@@ -7494,6 +7494,6 @@
     "cacheHits": 414,
     "translated": 16,
     "pendingCount": 0,
-    "updatedAt": "2026-12-07T07:59:52.124Z"
+    "updatedAt": "2026-12-07T21:27:30.871Z"
   }
 }
