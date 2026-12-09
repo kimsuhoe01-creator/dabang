@@ -1,32 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleStoreApi, resolveResumeAt, searchMenus } from "../src/gpt-api.js";
-import { readAvailabilityStorage, writeAvailabilityStorage, writeVisibilityStorage } from "../src/availability.js";
+import { readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
 
 const SECRET = "store-gpt-test-secret";
 const NOW = new Date("2026-09-04T01:00:00.000Z");
 const NACHO_ID = "a1681f58-51f1-48eb-b38b-5d7189e4b236";
 const CHIPI_M_ID = "e1cf1187-b643-4b90-9f6f-9a7458eaf037";
 const CHIPI_L_ID = "1ffd639e-dd8f-4185-9ab9-4b187835b21c";
+const PIZZA_ID = "c0f16b37-ff76-4d8e-a5a8-3ead5fd7b0a5";
 
 const menuData = {
   menus: [
     { id: NACHO_ID, cukcukCode: "M04", categoryName: "안주", names: { ko: "딥치즈 & 나초칩", vi: "Bánh nacho" }, price: 194400, available: true, sortOrder: 1 },
     { id: CHIPI_M_ID, cukcukCode: "SET-M", categoryName: "세트", names: { ko: "치피 세트 (M)" }, price: 500000, available: true, sortOrder: 2 },
     { id: CHIPI_L_ID, cukcukCode: "SET-L", categoryName: "세트", names: { ko: "치피 세트 (L)" }, price: 700000, available: true, sortOrder: 3 },
+    { id: PIZZA_ID, cukcukCode: "SPACE111", categoryName: "스페이스 피자", names: { ko: "일반도우 반반피자" }, price: 324000, available: true, sortOrder: 4 },
   ],
 };
 
 test("store GPT OpenAPI publishes authenticated menu management actions", async () => {
   const response = await handleStoreApi(new Request("https://example.test/openapi.json"), {});
   const schema = await response.json();
-  assert.equal(schema.info.version, "2.1.0");
+  assert.equal(schema.info.version, "2.2.0");
   assert.ok(schema.paths["/api/store/menus"].get);
+  assert.ok(schema.paths["/api/store/categories"].get);
   assert.ok(schema.paths["/api/store/menu-availability"].get);
   assert.equal(schema.paths["/api/store/menu-hold"].post["x-openai-isConsequential"], true);
   assert.equal(schema.paths["/api/store/menu-resume"].post["x-openai-isConsequential"], true);
   assert.equal(schema.paths["/api/store/menu-hide"].post["x-openai-isConsequential"], true);
   assert.equal(schema.paths["/api/store/menu-show"].post["x-openai-isConsequential"], true);
+  assert.equal(schema.paths["/api/store/category-hide"].post["x-openai-isConsequential"], true);
+  assert.equal(schema.paths["/api/store/category-show"].post["x-openai-isConsequential"], true);
   assert.equal(schema.paths["/api/store/menu-audit"].get["x-openai-isConsequential"], false);
   assert.equal(schema.paths["/api/store/menus"].get["x-openai-isConsequential"], false);
   assert.equal(schema.components.securitySchemes.bearerAuth.scheme, "bearer");
@@ -155,6 +160,30 @@ test("authenticated GPT can hide, verify, show, and audit an exact tablet menu",
   assert.equal(shown.menu.effectiveAvailable, true);
 });
 
+test("store GPT can hide and restore a complete category without changing source menus", async () => {
+  const fixture = await apiFixture();
+  const categories = await callApi(fixture, "/api/store/categories");
+  assert.ok((await categories.json()).categories.some(category => category.name === "스페이스 피자" && category.menuCount === 1));
+  const body = { categoryName: "스페이스 피자", reason: "현재 피자 판매 중단", requestId: "hide-space-pizza-1" };
+  const hide = await callApi(fixture, "/api/store/category-hide", { method: "POST", body: JSON.stringify(body) });
+  assert.equal(hide.status, 200);
+  assert.equal((await hide.json()).category.hiddenFromTablet, true);
+  const menuStatus = await callApi(fixture, `/api/store/menu-availability?menuId=${PIZZA_ID}`);
+  assert.deepEqual((await menuStatus.json()).menus[0].blockedBy, ["category_hidden"]);
+  const menuShow = await callApi(fixture, "/api/store/menu-show", { method: "POST", body: JSON.stringify({
+    menuId: PIZZA_ID, expectedName: "일반도우 반반피자", requestId: "show-one-pizza-1",
+  }) });
+  assert.equal((await menuShow.json()).menu.effectiveAvailable, false);
+  const show = await callApi(fixture, "/api/store/category-show", { method: "POST", body: JSON.stringify({
+    categoryName: "스페이스 피자", requestId: "show-space-pizza-1",
+  }) });
+  assert.equal((await show.json()).category.hiddenFromTablet, false);
+  const available = await callApi(fixture, `/api/store/menu-availability?menuId=${PIZZA_ID}`);
+  assert.equal((await available.json()).menus[0].effectiveAvailable, true);
+  const audit = await callApi(fixture, "/api/store/menu-audit");
+  assert.equal((await audit.json()).events[0].categoryName, "스페이스 피자");
+});
+
 test("showing a hidden menu does not clear a separate manual hold", async () => {
   const fixture = await apiFixture();
   const base = { menuId: NACHO_ID, expectedName: "딥치즈 & 나초칩" };
@@ -190,9 +219,11 @@ async function apiFixture() {
       const method = init.method || "GET";
       if (method === "GET") return Response.json(await readAvailabilityStorage(storage, NOW));
       const payload = JSON.parse(init.body);
-      return Response.json(typeof payload.visible === "boolean" && typeof payload.available !== "boolean"
-        ? await writeVisibilityStorage(storage, payload.menuId, payload.visible, payload, NOW)
-        : await writeAvailabilityStorage(storage, payload.menuId, payload.available, payload, NOW));
+      return Response.json(typeof payload.categoryVisible === "boolean"
+        ? await writeCategoryVisibilityStorage(storage, payload.categoryName, payload.categoryVisible, payload, NOW)
+        : typeof payload.visible === "boolean" && typeof payload.available !== "boolean"
+          ? await writeVisibilityStorage(storage, payload.menuId, payload.visible, payload, NOW)
+          : await writeAvailabilityStorage(storage, payload.menuId, payload.available, payload, NOW));
     },
   };
   return {

@@ -128,5 +128,6 @@ test("serializes concurrent availability writes so neither menu hold is lost", a
   assert.deepEqual(responses.map(response => response.status), [200, 200]);
   const state = await readAvailabilityStorage(storage);
   assert.deepEqual(state.manualUnavailableMenuIds.sort(), [...ids, "5e6c1f83-2f15-432a-b497-6d4747393196"].sort());
-  assert.equal(state.auditLog.filter(event => event.actor === "migration").length, 1);
+  assert.equal(state.auditLog.filter(event => event.actor === "migration").length, 2);
+  assert.deepEqual(state.manualHiddenCategoryNames, ["스페이스 피자"]);
 });

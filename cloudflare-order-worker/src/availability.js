@@ -39,6 +39,7 @@ const CHICKEN_PIZZA_SET_IDS = [
 ];
 const LEGACY_SUNYANG_OAK_ID = "5e6c1f83-2f15-432a-b497-6d4747393196";
 const LEGACY_SOLD_OUT_MIGRATION_KEY = "legacySoldOutMigratedV1";
+const SPACE_PIZZA_HIDE_MIGRATION_KEY = "spacePizzaCategoryHiddenV1";
 const KITCHEN_STAFF_SHORTAGE_MENU_IDS = [
   "1644c776-3499-42d0-a911-ab8152608195", // 수박
   "df258d2e-d7f9-4752-a4a0-f43578ecb965", // 폴드 치킨 퀘사디아
@@ -76,6 +77,7 @@ const INTERNAL_URL = "https://availability.internal/state";
 const MAX_AUDIT_EVENTS = 100;
 const MAX_MANUAL_HOLD_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_MANUAL_ENTRIES = 200;
+const MAX_HIDDEN_CATEGORIES = 30;
 
 export async function handleAvailabilityApi(request, env, allowedOrigins) {
   const url = new URL(request.url);
@@ -137,6 +139,7 @@ export async function migrateLegacySoldOutMenuAvailability(storage, now = new Da
       reason: "기존 태블릿 품절 상태 이관", actor: "migration", changedAt,
     };
     await storage.put("menuAvailability", {
+      manualHiddenCategoryNames: state.manualHiddenCategoryNames,
       manualEntries: existing
         ? state.manualEntries.map(entry => entry.menuId === LEGACY_SUNYANG_OAK_ID
           ? { ...entry, held: true, expiresAt: null, reason: operation.reason, actor: operation.actor, changedAt }
@@ -151,6 +154,28 @@ export async function migrateLegacySoldOutMenuAvailability(storage, now = new Da
     });
   }
   await storage.put(LEGACY_SOLD_OUT_MIGRATION_KEY, true);
+}
+
+// Record the owner's category hide once in the manager-controlled state. A
+// subsequent explicit show must remain effective across future deployments.
+export async function migrateInitialCategoryVisibility(storage, now = new Date()) {
+  if (await storage.get(SPACE_PIZZA_HIDE_MIGRATION_KEY)) return;
+  const state = await readAvailabilityStorage(storage, now);
+  const latestChange = state.auditLog.filter(event => event.operationType === "category_visibility" && event.categoryName === SPACE_PIZZA_CATEGORY).at(-1);
+  if (!state.manualHiddenCategoryNames.includes(SPACE_PIZZA_CATEGORY) && latestChange?.visible !== true) {
+    const changedAt = now.toISOString();
+    await storage.put("menuAvailability", {
+      manualEntries: state.manualEntries,
+      manualHiddenCategoryNames: [...state.manualHiddenCategoryNames, SPACE_PIZZA_CATEGORY],
+      auditLog: [...state.auditLog, {
+        operationType: "category_visibility", requestId: null, menuId: null,
+        categoryName: SPACE_PIZZA_CATEGORY, available: null, visible: false,
+        expiresAt: null, reason: "매장 요청으로 카테고리 숨김", actor: "migration", changedAt,
+      }].slice(-MAX_AUDIT_EVENTS),
+      updatedAt: changedAt,
+    });
+  }
+  await storage.put(SPACE_PIZZA_HIDE_MIGRATION_KEY, true);
 }
 
 export async function setManualAvailability(env, menuId, available, options = {}) {
@@ -184,6 +209,24 @@ export async function setManualVisibility(env, menuId, visible, options = {}) {
     const error = new Error(result?.message || "visibility storage update failed");
     error.status = response.status;
     error.code = result?.code || "VISIBILITY_UPDATE_FAILED";
+    throw error;
+  }
+  return response.json();
+}
+
+export async function setCategoryVisibility(env, categoryName, visible, options = {}) {
+  if (!env.TABLE_ORDERS?.getByName) throw new Error("availability storage unavailable");
+  const coordinator = env.TABLE_ORDERS.getByName(AVAILABILITY_OBJECT_NAME);
+  const response = await coordinator.fetch(INTERNAL_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ categoryName, categoryVisible: visible, ...options }),
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    const error = new Error(result?.message || "category visibility update failed");
+    error.status = response.status;
+    error.code = result?.code || "CATEGORY_VISIBILITY_UPDATE_FAILED";
     throw error;
   }
   return response.json();
@@ -229,6 +272,7 @@ export function buildAvailabilitySnapshot(manualStateOrIds = [], now = new Date(
     generatedAt: now.toISOString(),
     manualUnavailableMenuIds: manual,
     manualHiddenMenuIds: manualHidden,
+    hiddenCategoryNames: state.manualHiddenCategoryNames,
     scheduledUnavailableMenuIds: scheduled,
     closureUnavailableMenuIds: closureUnavailable,
     unavailableMenuIds: [...new Set([...manual, ...scheduled, ...closureUnavailable])],
@@ -253,11 +297,12 @@ export function buildAvailabilitySnapshot(manualStateOrIds = [], now = new Date(
 
 export function applyAvailabilityToMenuData(menuData, snapshot) {
   const unavailable = new Set(snapshot?.unavailableMenuIds || []);
+  const hiddenCategories = new Set(snapshot?.hiddenCategoryNames || []);
   return {
     ...menuData,
     menus: (menuData?.menus || []).map(menu => ({
       ...menu,
-      available: menu.available !== false && !unavailable.has(String(menu.id)),
+      available: menu.available !== false && !unavailable.has(String(menu.id)) && !hiddenCategories.has(String(menu.categoryName || "")),
     })),
   };
 }
@@ -305,6 +350,7 @@ export async function writeAvailabilityStorage(storage, menuIdValue, available, 
   const operation = { operationType: "availability", requestId: requestId || null, menuId, menuName, available, visible: null, expiresAt, reason, actor, changedAt };
   const next = {
     manualEntries: [...entries.values()],
+    manualHiddenCategoryNames: state.manualHiddenCategoryNames,
     auditLog: [...state.auditLog, operation].slice(-MAX_AUDIT_EVENTS),
     updatedAt: changedAt,
   };
@@ -349,6 +395,44 @@ export async function writeVisibilityStorage(storage, menuIdValue, visible, opti
   const operation = { operationType: "visibility", requestId: requestId || null, menuId, menuName, available: null, visible, expiresAt: null, reason, actor, changedAt };
   const next = {
     manualEntries: [...entries.values()],
+    manualHiddenCategoryNames: state.manualHiddenCategoryNames,
+    auditLog: [...state.auditLog, operation].slice(-MAX_AUDIT_EVENTS),
+    updatedAt: changedAt,
+  };
+  await storage.put("menuAvailability", next);
+  return { ...normalizeState(next, now), replayed: false, operation };
+}
+
+export async function writeCategoryVisibilityStorage(storage, categoryNameValue, visible, options = {}, now = new Date()) {
+  const categoryName = cleanLimitedText(categoryNameValue, 160);
+  if (!categoryName || typeof visible !== "boolean") throw new Error("invalid category visibility state");
+  const state = await readAvailabilityStorage(storage, now);
+  const requestId = cleanLimitedText(options?.requestId, 100);
+  if (requestId && !/^[A-Za-z0-9_-]{8,100}$/.test(requestId)) throw new Error("invalid request id");
+  const replay = requestId ? state.auditLog.find(event => event.requestId === requestId) : null;
+  if (replay) {
+    if (replay.operationType !== "category_visibility" || replay.categoryName !== categoryName || replay.visible !== visible) {
+      throw new Error("request id was already used for another menu control operation");
+    }
+    return { ...state, replayed: true, operation: replay };
+  }
+
+  const hiddenCategories = new Set(state.manualHiddenCategoryNames);
+  if (!visible && !hiddenCategories.has(categoryName) && hiddenCategories.size >= MAX_HIDDEN_CATEGORIES) {
+    throw new Error("too many hidden categories");
+  }
+  if (visible) hiddenCategories.delete(categoryName);
+  else hiddenCategories.add(categoryName);
+  const changedAt = now.toISOString();
+  const operation = {
+    operationType: "category_visibility", requestId: requestId || null,
+    menuId: null, categoryName, menuName: "", available: null, visible,
+    expiresAt: null, reason: cleanLimitedText(options?.reason, 200),
+    actor: cleanLimitedText(options?.actor, 80) || "unknown", changedAt,
+  };
+  const next = {
+    manualEntries: state.manualEntries,
+    manualHiddenCategoryNames: [...hiddenCategories],
     auditLog: [...state.auditLog, operation].slice(-MAX_AUDIT_EVENTS),
     updatedAt: changedAt,
   };
@@ -470,9 +554,10 @@ function normalizeState(value, now = new Date()) {
     });
   }
   const auditLog = (Array.isArray(value?.auditLog) ? value.auditLog : []).slice(-MAX_AUDIT_EVENTS).map(event => ({
-    operationType: event?.operationType === "visibility" ? "visibility" : "availability",
+    operationType: event?.operationType === "category_visibility" ? "category_visibility" : event?.operationType === "visibility" ? "visibility" : "availability",
     requestId: cleanLimitedText(event?.requestId, 100) || null,
     menuId: cleanGuid(event?.menuId),
+    categoryName: cleanLimitedText(event?.categoryName, 160),
     menuName: cleanLimitedText(event?.menuName, 160),
     available: typeof event?.available === "boolean" ? event.available : null,
     visible: typeof event?.visible === "boolean" ? event.visible : null,
@@ -480,11 +565,14 @@ function normalizeState(value, now = new Date()) {
     reason: cleanLimitedText(event?.reason, 200),
     actor: cleanLimitedText(event?.actor, 80) || "unknown",
     changedAt: normalizeIso(event?.changedAt),
-  })).filter(event => event.menuId);
+  })).filter(event => event.menuId || event.categoryName);
+  const manualHiddenCategoryNames = [...new Set((Array.isArray(value?.manualHiddenCategoryNames) ? value.manualHiddenCategoryNames : [])
+    .map(name => cleanLimitedText(name, 160)).filter(Boolean))].slice(0, MAX_HIDDEN_CATEGORIES);
   return {
     manualUnavailableMenuIds: [...entries.values()].filter(entry => entry.held || entry.hidden).map(entry => entry.menuId),
     manualHiddenMenuIds: [...entries.values()].filter(entry => entry.hidden).map(entry => entry.menuId),
     manualEntries: [...entries.values()],
+    manualHiddenCategoryNames,
     auditLog,
     updatedAt: typeof value?.updatedAt === "string" ? value.updatedAt : null,
   };

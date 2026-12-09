@@ -1,18 +1,21 @@
 import { login } from "./order.js";
 import { buildStoreReport, verifyStoreToken } from "./sales.js";
-import { buildAvailabilitySnapshot, getManualAvailabilityState, setManualAvailability, setManualVisibility } from "./availability.js";
+import { buildAvailabilitySnapshot, getManualAvailabilityState, setCategoryVisibility, setManualAvailability, setManualVisibility } from "./availability.js";
 
 const STORE_TIME_ZONE = "Asia/Ho_Chi_Minh";
 const MAX_MENU_RESULTS = 12;
 const PROTECTED_ROUTES = new Set([
   "GET /api/store/report",
   "GET /api/store/menus",
+  "GET /api/store/categories",
   "GET /api/store/menu-availability",
   "GET /api/store/menu-audit",
   "POST /api/store/menu-hold",
   "POST /api/store/menu-resume",
   "POST /api/store/menu-hide",
   "POST /api/store/menu-show",
+  "POST /api/store/category-hide",
+  "POST /api/store/category-show",
 ]);
 
 export async function handleStoreApi(request, env, dependencies = {}) {
@@ -47,6 +50,21 @@ export async function handleStoreApi(request, env, dependencies = {}) {
       const matches = searchMenus(context.menuData, url.searchParams.get("query"), context.snapshot, context.state);
       return json({ ok: true, query: String(url.searchParams.get("query") || "").trim(), count: matches.length, menus: matches, generatedAt: now.toISOString() });
     }
+    if (route === "GET /api/store/categories") {
+      const context = await loadAvailabilityContext(env, fetcher, now);
+      const counts = new Map();
+      for (const menu of context.menuData.menus) {
+        const name = String(menu.categoryName || "").trim();
+        if (name) counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      return json({
+        ok: true,
+        categories: [...counts].map(([name, menuCount]) => ({
+          name, menuCount, hiddenFromTablet: context.snapshot.hiddenCategoryNames.includes(name),
+        })),
+        generatedAt: now.toISOString(),
+      });
+    }
     if (route === "GET /api/store/menu-availability") {
       const context = await loadAvailabilityContext(env, fetcher, now);
       const menuId = cleanGuid(url.searchParams.get("menuId"));
@@ -62,6 +80,7 @@ export async function handleStoreApi(request, env, dependencies = {}) {
       const events = state.auditLog.slice(-limit).reverse().map(event => ({
         operation: event.operationType,
         menuId: event.menuId,
+        categoryName: event.categoryName,
         menuName: event.menuName,
         available: event.available,
         visible: event.visible,
@@ -74,8 +93,26 @@ export async function handleStoreApi(request, env, dependencies = {}) {
     }
 
     const payload = await readJson(request);
-    const menuId = cleanGuid(payload?.menuId);
     const requestId = validateRequestId(payload?.requestId);
+    if (route === "POST /api/store/category-hide" || route === "POST /api/store/category-show") {
+      const categoryName = cleanText(payload?.categoryName, 160);
+      const menuData = await loadMenuData(env, fetcher);
+      const categoryMenus = menuData.menus.filter(menu => menu.categoryName === categoryName);
+      if (!categoryName || !categoryMenus.length) throw new StoreApiError("현재 공개 메뉴에서 해당 카테고리를 찾지 못했습니다.", 404, "CATEGORY_NOT_FOUND");
+      const visible = route === "POST /api/store/category-show";
+      const state = await setCategoryVisibility(env, categoryName, visible, {
+        actor: "store-gpt", reason: cleanText(payload?.reason, 200), requestId,
+      });
+      return json({
+        ok: true, replayed: state.replayed === true,
+        category: { name: categoryName, menuCount: categoryMenus.length, hiddenFromTablet: state.manualHiddenCategoryNames.includes(categoryName) },
+        message: visible
+          ? `${categoryName} 카테고리를 태블릿에 다시 표시했습니다. 각 메뉴의 별도 품절 상태는 유지됩니다.`
+          : `${categoryName} 카테고리와 소속 메뉴를 태블릿에서 숨기고 주문을 차단했습니다. CUKCUK 원본은 변경하지 않았습니다.`,
+        generatedAt: now.toISOString(),
+      });
+    }
+    const menuId = cleanGuid(payload?.menuId);
     if (!menuId) throw new StoreApiError("정확한 menuId를 보내 주세요.", 400, "INVALID_AVAILABILITY_REQUEST");
     const menuData = await loadMenuData(env, fetcher);
     const menu = menuData.menus.find(item => String(item.id) === menuId);
@@ -175,10 +212,12 @@ function describeMenuAvailability(menu, snapshot, state) {
   const manualEntry = (Array.isArray(state?.manualEntries) ? state.manualEntries : []).find(entry => entry.menuId === menuId) || null;
   const sourceUnavailable = menu?.available === false;
   const manualHeld = manualEntry?.held === true;
-  const hiddenFromTablet = (snapshot?.manualHiddenMenuIds || []).includes(menuId);
+  const menuHidden = (snapshot?.manualHiddenMenuIds || []).includes(menuId);
+  const categoryHidden = (snapshot?.hiddenCategoryNames || []).includes(String(menu?.categoryName || ""));
+  const hiddenFromTablet = menuHidden || categoryHidden;
   const scheduledUnavailable = (snapshot?.scheduledUnavailableMenuIds || []).includes(menuId);
   const closureUnavailable = (snapshot?.closureUnavailableMenuIds || []).includes(menuId);
-  const blockedBy = [sourceUnavailable && "cukcuk_source", manualHeld && "manual", hiddenFromTablet && "tablet_hidden", scheduledUnavailable && "schedule", closureUnavailable && "category_closure"].filter(Boolean);
+  const blockedBy = [sourceUnavailable && "cukcuk_source", manualHeld && "manual", menuHidden && "tablet_hidden", categoryHidden && "category_hidden", scheduledUnavailable && "schedule", closureUnavailable && "category_closure"].filter(Boolean);
   return {
     id: menuId,
     code: String(menu?.cukcukCode || ""),
@@ -267,12 +306,28 @@ function openApiSchema(origin) {
     "401": { description: "인증 실패" },
     "404": { description: "메뉴 없음" },
   };
+  const categoryRequestBody = {
+    required: true,
+    content: {
+      "application/json": {
+        schema: {
+          type: "object", additionalProperties: false,
+          required: ["categoryName", "requestId"],
+          properties: {
+            categoryName: { type: "string", maxLength: 160, description: "listDabangCategories에서 확인한 정확한 카테고리 이름" },
+            reason: { type: "string", maxLength: 200, description: "변경 사유" },
+            requestId: { type: "string", maxLength: 100, description: "이 변경 요청의 고유 UUID. 재시도할 때 같은 값을 사용" },
+          },
+        },
+      },
+    },
+  };
   return {
     openapi: "3.1.0",
     info: {
       title: "DABANG CHICKEN Store Management API",
-      version: "2.1.0",
-      description: "다방치킨 박닌본점 CUKCUK 매출 조회와 태블릿 메뉴 품절·판매 재개·숨김·표시 관리 API",
+      version: "2.2.0",
+      description: "다방치킨 박닌본점 CUKCUK 매출 조회와 태블릿 메뉴·카테고리 판매상태 관리 API",
     },
     servers: [{ url: origin }],
     paths: {
@@ -299,6 +354,15 @@ function openApiSchema(origin) {
             { name: "query", in: "query", required: true, schema: { type: "string", minLength: 1, maxLength: 80 }, description: "한국어·베트남어·영어·중국어 메뉴명 또는 CUKCUK 코드의 일부" },
           ],
           responses: { "200": { description: "최대 12개의 메뉴 후보" }, ...errorResponses },
+          security: [{ bearerAuth: [] }],
+          "x-openai-isConsequential": false,
+        },
+      },
+      "/api/store/categories": {
+        get: {
+          operationId: "listDabangCategories",
+          summary: "태블릿 메뉴 카테고리와 현재 숨김 상태를 조회합니다.",
+          responses: { "200": { description: "카테고리 이름, 메뉴 수, 숨김 상태" }, ...errorResponses },
           security: [{ bearerAuth: [] }],
           "x-openai-isConsequential": false,
         },
@@ -438,6 +502,28 @@ function openApiSchema(origin) {
             },
           },
           responses: { "200": { description: "태블릿 다시 표시 후 서버에서 다시 확인한 상태" }, ...errorResponses, "409": { description: "메뉴명 불일치" } },
+          security: [{ bearerAuth: [] }],
+        },
+      },
+      "/api/store/category-hide": {
+        post: {
+          operationId: "hideDabangCategoryFromTablet",
+          summary: "카테고리 전체를 태블릿에서 숨기고 소속 메뉴 주문을 차단합니다.",
+          description: "listDabangCategories의 정확한 카테고리 이름을 사용합니다. CUKCUK 원본 메뉴와 설정은 변경하지 않습니다.",
+          "x-openai-isConsequential": true,
+          requestBody: categoryRequestBody,
+          responses: { "200": { description: "카테고리 숨김 상태" }, ...errorResponses },
+          security: [{ bearerAuth: [] }],
+        },
+      },
+      "/api/store/category-show": {
+        post: {
+          operationId: "showDabangCategoryOnTablet",
+          summary: "숨긴 카테고리를 태블릿에 다시 표시합니다.",
+          description: "카테고리 숨김만 해제합니다. 소속 메뉴의 개별 품절·숨김은 유지합니다.",
+          "x-openai-isConsequential": true,
+          requestBody: categoryRequestBody,
+          responses: { "200": { description: "카테고리 표시 상태" }, ...errorResponses },
           security: [{ bearerAuth: [] }],
         },
       },
