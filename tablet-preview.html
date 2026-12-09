@@ -198,7 +198,7 @@ function displayMenuImage(id){
 function money(v){return new Intl.NumberFormat('vi-VN').format(v)+' ₫'}
 function renderLangs(){document.getElementById('langs').innerHTML=[['ko','KO'],['vi','VI'],['zh','ZH'],['en','EN']].map(([v,t])=>`<button type="button" class="${v===lang?'active':''}" aria-pressed="${v===lang}" onclick="setLang('${v}')">${t}</button>`).join('')}
 function categoryLabel(category){return category?.names?.[lang]||category?.names?.ko||category?.name||''}
-function visibleCategories(){const visible=state.categories.filter(c=>c.visible&&state.menus.some(m=>m.cat===c.name));const dakgalbi=state.menus.find(isDakgalbiMenu),featuredIndex=dakgalbi?visible.findIndex(category=>category.name===dakgalbi.cat):-1;if(featuredIndex>0)visible.unshift(...visible.splice(featuredIndex,1));return visible}
+function visibleCategories(){const visible=state.categories.filter(c=>c.visible&&!tabletAvailability.hiddenCategoryNames.includes(c.name)&&state.menus.some(m=>m.cat===c.name));const dakgalbi=state.menus.find(isDakgalbiMenu),featuredIndex=dakgalbi?visible.findIndex(category=>category.name===dakgalbi.cat):-1;if(featuredIndex>0)visible.unshift(...visible.splice(featuredIndex,1));return visible}
 function compactCount(value,suffix){return ['ko','zh'].includes(lang)?value+suffix:value+' '+suffix}
 function placeholderMarkup(){return `<span class="placeholder"><span class="photo-icon" aria-hidden="true">▧</span><span>${escapeHtml(words[lang].photoSoon)}</span></span>`}
 const FORCE_COVER_IMAGE_IDS=new Set([
@@ -315,19 +315,20 @@ function fallbackTabletAvailability(){
  const storeDate=storeDateToday();
  const active=SPACE_PIZZA_DAY_OFF_DATES.includes(storeDate);
  const categoryClosures=active?[{key:'space-pizza-day-off-'+storeDate,categoryName:'스페이스 피자',menuIds:SPACE_PIZZA_DAY_OFF_IDS,hiddenMenuIds:SPACE_PIZZA_DAY_OFF_IDS,title:{ko:'스페이스피자 금일 휴무',vi:'Space Pizza hôm nay nghỉ',zh:'Space Pizza 今日休息',en:'Space Pizza is closed today'},message:{ko:'오늘은 스페이스피자 휴무로 피자 메뉴를 주문하실 수 없습니다.',vi:'Hôm nay Space Pizza nghỉ nên không thể gọi các món pizza.',zh:'因 Space Pizza 今日休息，暂时无法订购披萨类菜单。',en:'Space Pizza is closed today, so pizza items are unavailable to order.'}}]:[];
- return{unavailableMenuIds:active?SPACE_PIZZA_DAY_OFF_IDS:[],hiddenMenuIds:[],unavailableNotices:{},categoryClosures};
+ return{unavailableMenuIds:active?SPACE_PIZZA_DAY_OFF_IDS:[],hiddenMenuIds:[],hiddenCategoryNames:[],unavailableNotices:{},categoryClosures};
 }
 function normalizedTabletAvailability(value){
  const unavailableMenuIds=Array.isArray(value?.unavailableMenuIds)?value.unavailableMenuIds.map(String):[];
  const hiddenMenuIds=Array.isArray(value?.hiddenMenuIds)?value.hiddenMenuIds.map(String):[];
+ const hiddenCategoryNames=Array.isArray(value?.hiddenCategoryNames)?value.hiddenCategoryNames.map(String):[];
  const unavailableNotices=value?.unavailableNotices&&typeof value.unavailableNotices==='object'&&!Array.isArray(value.unavailableNotices)?value.unavailableNotices:{};
  const categoryClosures=Array.isArray(value?.categoryClosures)?value.categoryClosures.filter(closure=>closure&&typeof closure.categoryName==='string').map(closure=>({...closure,menuIds:Array.isArray(closure.menuIds)?closure.menuIds.map(String):[],hiddenMenuIds:Array.isArray(closure.hiddenMenuIds)?closure.hiddenMenuIds.map(String):[]})):[];
- return{...value,unavailableMenuIds,hiddenMenuIds,unavailableNotices,categoryClosures};
+ return{...value,unavailableMenuIds,hiddenMenuIds,hiddenCategoryNames,unavailableNotices,categoryClosures};
 }
 function activeCategoryClosure(categoryName){return tabletAvailability.categoryClosures.find(closure=>closure.categoryName===categoryName)||null}
 function hiddenByCategoryClosure(menu){return tabletAvailability.categoryClosures.some(closure=>(closure.hiddenMenuIds||closure.menuIds||[]).includes(String(menu.id)))}
-function menuIsHidden(menu){return tabletAvailability.hiddenMenuIds.includes(String(menu?.id||''))}
-function menuIsAvailable(menu){return availabilityLoaded&&menu?.available!==false&&!tabletAvailability.unavailableMenuIds.includes(String(menu?.id||''))}
+function menuIsHidden(menu){return tabletAvailability.hiddenMenuIds.includes(String(menu?.id||''))||tabletAvailability.hiddenCategoryNames.includes(String(menu?.sourceCategoryName||menu?.cat||''))}
+function menuIsAvailable(menu){return availabilityLoaded&&menu?.available!==false&&!menuIsHidden(menu)&&!tabletAvailability.unavailableMenuIds.includes(String(menu?.id||''))}
 function menuUnavailableNotice(menu){return availabilityLoaded?tabletAvailability.unavailableNotices?.[String(menu?.id||'')]||null:{title:{ko:'메뉴 상태 확인 중',vi:'Đang kiểm tra thực đơn',zh:'正在确认菜单状态',en:'Checking menu status'},message:{ko:'인터넷 연결을 확인해 주세요.',vi:'Vui lòng kiểm tra kết nối mạng.',zh:'请检查网络连接。',en:'Please check the connection.'}}}
 function closureStatusLabel(){return{ko:'오늘 휴무',vi:'Nghỉ hôm nay',zh:'今日休息',en:'Closed today'}[lang]}
 function categoryClosureMarkup(closure){const title=localizedNames(closure.title),message=localizedNames(closure.message);return`<article class="category-closure" role="status"><span class="category-closure-mark">SPACE PIZZA</span><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p></article>`}
@@ -336,7 +337,7 @@ async function refreshTabletAvailability(){
   const response=await fetch(AVAILABILITY_ENDPOINT,{cache:'no-store'});if(!response.ok)throw new Error('availability unavailable');
   const result=await response.json();if(!result?.ok)throw new Error('availability invalid');tabletAvailability=normalizedTabletAvailability(result);availabilityLoaded=true;
  }catch(error){if(!availabilityLoaded)tabletAvailability=fallbackTabletAvailability()}
- const hiddenIds=new Set(tabletAvailability.hiddenMenuIds);const before=cartItems.length;cartItems=cartItems.filter(item=>!hiddenIds.has(String(item.menuId)));
+ const hiddenIds=new Set([...tabletAvailability.hiddenMenuIds,...state.menus.filter(menu=>menuIsHidden(menu)).map(menu=>String(menu.id))]);const before=cartItems.length;cartItems=cartItems.filter(item=>!hiddenIds.has(String(item.menuId)));
  if(optionDraft&&hiddenIds.has(String(optionDraft.menu?.id))){closeOptionModal();optionDraft=null}
  if(cartItems.length!==before){recalculateCart();showToast(words[lang].hiddenRemoved)}
  if(syncMondayPromoCart()){recalculateCart();showToast(MONDAY_POCHA_COPY[lang].changed)}
@@ -944,7 +945,7 @@ async function loadPublishedMenu(){
     if(!saved.templateIds.length)optionTemplateIds=[];
     else{const candidates=saved.templateIds.map(ref=>typeof ref==='number'?storedRows[ref]?.[6]:ref).filter(Boolean).map(String),resolved=candidates.filter(id=>availableTemplateIds.has(id));optionTemplateIds=resolved.length?resolved:publishedTemplateIds}
    }
-   return{id:item.id,cukcukCode:item.cukcukCode,sourceName:item.sourceName,cat:savedCategory||categoryNames.get(item.categoryId)||item.categoryName||'',price:Number(item.price)||0,available:preserveStructure&&saved?.availabilityEdited?saved.available:item.available!==false,recommended:preserveStructure?(saved?.recommended??false):false,n:mergeLocalizedNames((saved?.nameEdited||saved?.languageOrganized)?saved.n:null,publishedNames(item)),subtitles:item.subtitle?.names||item.subtitles||{},subtitleTone:item.subtitle?.tone||item.subtitleTone||'',statusMessages:item.statusMessages||{},optionRules:item.optionRules||{},optionGroups:Number(item.optionGroups)||optionTemplateIds.length,optionTemplateIds};
+   return{id:item.id,cukcukCode:item.cukcukCode,sourceName:item.sourceName,sourceCategoryName:item.categoryName||'',cat:savedCategory||categoryNames.get(item.categoryId)||item.categoryName||'',price:Number(item.price)||0,available:preserveStructure&&saved?.availabilityEdited?saved.available:item.available!==false,recommended:preserveStructure?(saved?.recommended??false):false,n:mergeLocalizedNames((saved?.nameEdited||saved?.languageOrganized)?saved.n:null,publishedNames(item)),subtitles:item.subtitle?.names||item.subtitles||{},subtitleTone:item.subtitle?.tone||item.subtitleTone||'',statusMessages:item.statusMessages||{},optionRules:item.optionRules||{},optionGroups:Number(item.optionGroups)||optionTemplateIds.length,optionTemplateIds};
   });
   for(const menu of menus)if(String(menu.cukcukCode)==='COMBOFAMILY599')menu.n.ko='패밀리 콤보';
   if(preserveStructure)menus.sort((left,right)=>(savedMenuOrder.get(left.id)??9999)-(savedMenuOrder.get(right.id)??9999));

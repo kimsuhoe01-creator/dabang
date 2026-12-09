@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeVisibilityStorage } from "../src/availability.js";
+import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateInitialCategoryVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
 
 const SAPPORO_ONE_PLUS_ONE_ID = "db070dd6-bb0e-4e00-bfe4-5e99cd796884";
 const LEGACY_SAPPORO_ONE_PLUS_ONE_ID = "52c29562-ac31-42c7-9f24-956d348de02a";
@@ -114,6 +114,33 @@ test("legacy migration respects a prior manager operation", async () => {
   const state = await readAvailabilityStorage(storage);
   assert.equal(state.manualUnavailableMenuIds.includes(SUNYANG_OAK_ID), false);
   assert.equal(state.auditLog.length, 1);
+});
+
+test("Space Pizza category hide blocks existing and future catalog items until explicitly shown", async () => {
+  const values = new Map();
+  const storage = {
+    get: key => values.get(key),
+    put: async (key, value) => values.set(key, value),
+  };
+  const now = new Date("2026-12-09T06:00:00.000Z");
+  await migrateInitialCategoryVisibility(storage, now);
+  let state = await readAvailabilityStorage(storage, now);
+  assert.deepEqual(state.manualHiddenCategoryNames, ["스페이스 피자"]);
+  const catalog = { menus: [
+    { id: PIZZA_ID, categoryName: "스페이스 피자", available: true },
+    { id: "new-pizza", categoryName: "스페이스 피자", available: true },
+    { id: "other", categoryName: "안주", available: true },
+  ] };
+  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, false, true]);
+
+  state = await writeAvailabilityStorage(storage, PIZZA_ID, false, { requestId: "pizza-manual-hold-1" }, now);
+  assert.deepEqual(state.manualHiddenCategoryNames, ["스페이스 피자"]);
+  state = await writeCategoryVisibilityStorage(storage, "스페이스 피자", true, { requestId: "show-space-pizza-1" }, now);
+  assert.deepEqual(state.manualHiddenCategoryNames, []);
+  await migrateInitialCategoryVisibility(storage, now);
+  state = await readAvailabilityStorage(storage, now);
+  assert.deepEqual(state.manualHiddenCategoryNames, []);
+  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, true, true]);
 });
 
 test("six kitchen-staff shortage menus close today and reopen tomorrow morning", () => {
