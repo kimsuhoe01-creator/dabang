@@ -5,6 +5,8 @@
 - `세트` 카테고리의 `치피 세트 (M)` (`SPACE35`, `e1cf1187-b643-4b90-9f6f-9a7458eaf037`)과 `치피 세트 (L)` (`SPACE36`, `1ffd639e-dd8f-4185-9ab9-4b187835b21c`)만 태블릿에서 숨긴다. 다른 세트 메뉴와 앞서 숨긴 `스페이스 피자` 카테고리는 유지한다. CUKCUK 원본은 변경하지 않는다.
 - 첫 요청에서 서버의 메뉴별 숨김 상태에 한 번 기록한다. 태블릿 목록에서 제외되고 주문 서버도 두 메뉴를 차단한다. 매니저 GPT의 메뉴 다시 표시로 개별 복구할 수 있다.
 - 공개 미리보기에서 이전 `table-layout.js`가 캐시되어 `isTakeawayTable is not a function` 화면 오류를 확인했다. 스크립트 URL을 버전 지정하고 설치형 캐시를 `dabang-tablet-v73`으로 올려 새 레이아웃 스크립트를 받도록 했다.
+- [메뉴 숨김 PR #45](https://github.com/kimsuhoe01-creator/dabang/pull/45)는 `d8d2cbe`, [화면 캐시 수정 PR #47](https://github.com/kimsuhoe01-creator/dabang/pull/47)은 `04c499b`로 배포했다. Worker 테스트 122개, 메뉴 이미지 감사 118개(누락·고아 0), 변경 공백 검사 통과. [Worker 배포](https://github.com/kimsuhoe01-creator/dabang/actions/runs/48767929458) 성공.
+- 공개 판매상태 API에서 M·L 두 UUID가 모두 `hiddenMenuIds`와 `unavailableMenuIds`에 포함되고 `스페이스 피자` 카테고리 숨김도 유지된 것을 확인했다. [공개 안전 미리보기](https://kimsuhoe01-creator.github.io/dabang/tablet-preview.html?preview=1&deploy=04c499b) 새 브라우저에서 M·L 카드 없음, 다른 세트 메뉴 표시, 테이블 화면 정상, 브라우저 오류 0건을 확인했다. 실제 POS 주문은 제출하지 않았다.
 
 ## 2026-12-09 스페이스 피자 카테고리 태블릿 숨김
 
