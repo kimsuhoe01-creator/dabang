@@ -1,10 +1,10 @@
-const CACHE_VERSION = 'dabang-tablet-v72';
+const CACHE_VERSION = 'dabang-tablet-v73';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const APP_SHELL = [
   './tablet-preview.html',
   './manifest.webmanifest',
-  './assets/table-layout.js',
+  './assets/table-layout.js?v=20261211-takeaway-layout',
   './assets/option-order.js',
   './assets/combo-options.js?v=20261126',
   './assets/year-end-campaign.js?v=20261126',
