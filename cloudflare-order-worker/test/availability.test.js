@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateInitialCategoryVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
+import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateInitialCategoryVisibility, migrateInitialChickenPizzaSetVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
 
 const SAPPORO_ONE_PLUS_ONE_ID = "db070dd6-bb0e-4e00-bfe4-5e99cd796884";
 const LEGACY_SAPPORO_ONE_PLUS_ONE_ID = "52c29562-ac31-42c7-9f24-956d348de02a";
 const PIZZA_ID = "c0f16b37-ff76-4d8e-a5a8-3ead5fd7b0a5";
 const CHICKEN_PIZZA_SET_ID = "e1cf1187-b643-4b90-9f6f-9a7458eaf037";
+const CHICKEN_PIZZA_SET_L_ID = "1ffd639e-dd8f-4185-9ab9-4b187835b21c";
 const DIZINDA_CHALLENGE_ID = "9af79e36-a7aa-4c21-8349-1e61555866e4";
 const PEPSI_ZERO_LIME_15L_ID = "45a0262c-d9f7-4b8b-a937-542d81c32e95";
 const PEPSI_ZERO_390ML_ID = "e9e75a8d-cb9d-442b-8f57-08c06421f56f";
@@ -141,6 +142,28 @@ test("Space Pizza category hide blocks existing and future catalog items until e
   state = await readAvailabilityStorage(storage, now);
   assert.deepEqual(state.manualHiddenCategoryNames, []);
   assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, true, true]);
+});
+
+test("chicken-pizza sets hide once while other sets and manager restore stay available", async () => {
+  const values = new Map();
+  const storage = { get: key => values.get(key), put: async (key, value) => values.set(key, value) };
+  const now = new Date("2026-12-11T06:00:00.000Z");
+  await migrateInitialCategoryVisibility(storage, now);
+  await migrateInitialChickenPizzaSetVisibility(storage, now);
+  let state = await readAvailabilityStorage(storage, now);
+  assert.deepEqual(state.manualHiddenCategoryNames, ["스페이스 피자"]);
+  assert.deepEqual(state.manualHiddenMenuIds.sort(), [CHICKEN_PIZZA_SET_ID, CHICKEN_PIZZA_SET_L_ID].sort());
+  const catalog = { menus: [
+    { id: CHICKEN_PIZZA_SET_ID, categoryName: "세트", available: true },
+    { id: CHICKEN_PIZZA_SET_L_ID, categoryName: "세트", available: true },
+    { id: "other-set", categoryName: "세트", available: true },
+  ] };
+  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, false, true]);
+  state = await writeVisibilityStorage(storage, CHICKEN_PIZZA_SET_ID, true, { actor: "store-gpt" }, now);
+  await migrateInitialChickenPizzaSetVisibility(storage, now);
+  state = await readAvailabilityStorage(storage, now);
+  assert.deepEqual(state.manualHiddenMenuIds, [CHICKEN_PIZZA_SET_L_ID]);
+  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [true, false, true]);
 });
 
 test("six kitchen-staff shortage menus close today and reopen tomorrow morning", () => {
