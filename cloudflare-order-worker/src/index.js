@@ -3,7 +3,7 @@ import { fetchCukCukTableOrder, submitCukCukSelfOrder } from "./self-order.js";
 import { fetchCukCukPosTableOrder } from "./table-order.js";
 import { expandMenuImage } from "./image-edit.js";
 import { handleStoreApi } from "./gpt-api.js";
-import { applyAvailabilityToMenuData, getAvailabilitySnapshot, handleAvailabilityApi, migrateInitialCategoryVisibility, migrateChickenPizzaSetVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "./availability.js";
+import { applyAvailabilityToMenuData, getAvailabilitySnapshot, handleAvailabilityApi, migrateRestorePizzaMenuVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "./availability.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://kimsuhoe01-creator.github.io",
@@ -176,8 +176,7 @@ export class TableOrderCoordinator {
     if (url.pathname === "/state" && request.method === "GET") {
       const task = this.queue.then(async () => {
         await migrateLegacySoldOutMenuAvailability(this.ctx.storage);
-        await migrateInitialCategoryVisibility(this.ctx.storage);
-        await migrateChickenPizzaSetVisibility(this.ctx.storage);
+        await migrateRestorePizzaMenuVisibility(this.ctx.storage);
         return json(await readAvailabilityStorage(this.ctx.storage));
       });
       this.queue = task.catch(() => undefined);
@@ -203,8 +202,7 @@ export class TableOrderCoordinator {
   async updateAvailability(payload) {
     try {
       await migrateLegacySoldOutMenuAvailability(this.ctx.storage);
-      await migrateInitialCategoryVisibility(this.ctx.storage);
-      await migrateChickenPizzaSetVisibility(this.ctx.storage);
+      await migrateRestorePizzaMenuVisibility(this.ctx.storage);
       const options = {
         expiresAt: payload?.expiresAt,
         reason: payload?.reason,
