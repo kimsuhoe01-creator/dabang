@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateInitialCategoryVisibility, migrateRestoreChickenPizzaSetVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
+import { applyAvailabilityToMenuData, buildAvailabilitySnapshot, migrateInitialCategoryVisibility, migrateChickenPizzaSetVisibility, migrateLegacySoldOutMenuAvailability, readAvailabilityStorage, writeAvailabilityStorage, writeCategoryVisibilityStorage, writeVisibilityStorage } from "../src/availability.js";
 
 const SAPPORO_ONE_PLUS_ONE_ID = "db070dd6-bb0e-4e00-bfe4-5e99cd796884";
 const LEGACY_SAPPORO_ONE_PLUS_ONE_ID = "52c29562-ac31-42c7-9f24-956d348de02a";
@@ -144,26 +144,25 @@ test("Space Pizza category hide blocks existing and future catalog items until e
   assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, true, true]);
 });
 
-test("chicken-pizza sets restore once and later manager hiding stays effective", async () => {
+test("chicken-pizza sets hide once while other sets and manager restore stay available", async () => {
   const values = new Map();
   const storage = { get: key => values.get(key), put: async (key, value) => values.set(key, value) };
-  const now = new Date("2026-12-11T06:00:00.000Z");
+  const now = new Date("2026-12-12T06:00:00.000Z");
+  values.set("chickenPizzaSetsHiddenV1", true);
+  values.set("chickenPizzaSetsShownV1", true);
   await migrateInitialCategoryVisibility(storage, now);
-  for (const id of [CHICKEN_PIZZA_SET_ID, CHICKEN_PIZZA_SET_L_ID]) {
-    await writeVisibilityStorage(storage, id, false, {}, now);
-  }
-  await migrateRestoreChickenPizzaSetVisibility(storage, now);
+  await migrateChickenPizzaSetVisibility(storage, now);
   let state = await readAvailabilityStorage(storage, now);
   assert.deepEqual(state.manualHiddenCategoryNames, ["스페이스 피자"]);
-  assert.deepEqual(state.manualHiddenMenuIds, []);
+  assert.deepEqual(state.manualHiddenMenuIds.sort(), [CHICKEN_PIZZA_SET_ID, CHICKEN_PIZZA_SET_L_ID].sort());
   const catalog = { menus: [
     { id: CHICKEN_PIZZA_SET_ID, categoryName: "세트", available: true },
     { id: CHICKEN_PIZZA_SET_L_ID, categoryName: "세트", available: true },
     { id: "other-set", categoryName: "세트", available: true },
   ] };
-  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [true, true, true]);
-  await writeVisibilityStorage(storage, CHICKEN_PIZZA_SET_L_ID, false, { actor: "store-gpt" }, now);
-  await migrateRestoreChickenPizzaSetVisibility(storage, now);
+  assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [false, false, true]);
+  state = await writeVisibilityStorage(storage, CHICKEN_PIZZA_SET_ID, true, { actor: "store-gpt" }, now);
+  await migrateChickenPizzaSetVisibility(storage, now);
   state = await readAvailabilityStorage(storage, now);
   assert.deepEqual(state.manualHiddenMenuIds, [CHICKEN_PIZZA_SET_L_ID]);
   assert.deepEqual(applyAvailabilityToMenuData(catalog, buildAvailabilitySnapshot(state, now)).menus.map(menu => menu.available), [true, false, true]);
