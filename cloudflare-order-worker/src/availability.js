@@ -40,7 +40,7 @@ const CHICKEN_PIZZA_SET_IDS = [
 const LEGACY_SUNYANG_OAK_ID = "5e6c1f83-2f15-432a-b497-6d4747393196";
 const LEGACY_SOLD_OUT_MIGRATION_KEY = "legacySoldOutMigratedV1";
 const SPACE_PIZZA_HIDE_MIGRATION_KEY = "spacePizzaCategoryHiddenV1";
-const CHICKEN_PIZZA_SET_HIDE_MIGRATION_KEY = "chickenPizzaSetsHiddenV1";
+const CHICKEN_PIZZA_SET_RESTORE_MIGRATION_KEY = "chickenPizzaSetsShownV1";
 const KITCHEN_STAFF_SHORTAGE_MENU_IDS = [
   "1644c776-3499-42d0-a911-ab8152608195", // 수박
   "df258d2e-d7f9-4752-a4a0-f43578ecb965", // 폴드 치킨 퀘사디아
@@ -179,21 +179,20 @@ export async function migrateInitialCategoryVisibility(storage, now = new Date()
   await storage.put(SPACE_PIZZA_HIDE_MIGRATION_KEY, true);
 }
 
-// Hide the two chicken-pizza sets once through the same state used by store GPT.
-// A later manager show remains effective because the marker stops reseeding.
-export async function migrateInitialChickenPizzaSetVisibility(storage, now = new Date()) {
-  if (await storage.get(CHICKEN_PIZZA_SET_HIDE_MIGRATION_KEY)) return;
+// Restore the owner's two sets once so later manager changes remain in effect.
+export async function migrateRestoreChickenPizzaSetVisibility(storage, now = new Date()) {
+  if (await storage.get(CHICKEN_PIZZA_SET_RESTORE_MIGRATION_KEY)) return;
   const names = ["치피 세트 (M)", "치피 세트 (L)"];
   for (const [index, menuId] of CHICKEN_PIZZA_SET_IDS.entries()) {
     const state = await readAvailabilityStorage(storage, now);
-    if (state.manualEntries.some(entry => entry.menuId === menuId && entry.hidden)) continue;
-    await writeVisibilityStorage(storage, menuId, false, {
+    if (!state.manualEntries.some(entry => entry.menuId === menuId && entry.hidden)) continue;
+    await writeVisibilityStorage(storage, menuId, true, {
       menuName: names[index],
       actor: "migration",
-      reason: "매장 요청으로 치피 세트 태블릿 숨김",
+      reason: "매장 요청으로 치피 세트 태블릿 다시 표시",
     }, now);
   }
-  await storage.put(CHICKEN_PIZZA_SET_HIDE_MIGRATION_KEY, true);
+  await storage.put(CHICKEN_PIZZA_SET_RESTORE_MIGRATION_KEY, true);
 }
 
 export async function setManualAvailability(env, menuId, available, options = {}) {
