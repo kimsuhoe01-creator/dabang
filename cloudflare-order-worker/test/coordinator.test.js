@@ -127,8 +127,32 @@ test("serializes concurrent availability writes so neither menu hold is lost", a
   const responses = await Promise.all(ids.map(id => coordinator.fetch(request(id))));
   assert.deepEqual(responses.map(response => response.status), [200, 200]);
   const state = await readAvailabilityStorage(storage);
-  assert.deepEqual(state.manualUnavailableMenuIds.sort(), [...ids, "5e6c1f83-2f15-432a-b497-6d4747393196"].sort());
-  assert.equal(state.auditLog.filter(event => event.actor === "migration").length, 1);
+  const roastIds = [
+    "7724d42e-f568-4346-909a-848a1a1599e9",
+    "c92bb30f-12ac-4c63-84cd-5040166c3833",
+    "b7a6075c-130d-42ea-a474-386dc480ae3a",
+  ];
+  assert.deepEqual(state.manualUnavailableMenuIds.sort(), [...ids, "5e6c1f83-2f15-432a-b497-6d4747393196", ...roastIds].sort());
+  for (const id of roastIds) {
+    const entry = state.manualEntries.find(item => item.menuId === id);
+    assert.equal(entry.held, true);
+    assert.equal(entry.expiresAt, null);
+  }
   assert.deepEqual(state.manualHiddenCategoryNames, []);
   assert.deepEqual(state.manualHiddenMenuIds, []);
+});
+
+test("a manager can resume a roast menu after the initial store hold", async () => {
+  const storage = memoryStorage();
+  const coordinator = new TableOrderCoordinator({ storage }, {});
+  const url = "https://availability.internal/state";
+  const menuId = "7724d42e-f568-4346-909a-848a1a1599e9";
+  assert.ok((await (await coordinator.fetch(new Request(url))).json()).manualUnavailableMenuIds.includes(menuId));
+  const resumed = await coordinator.fetch(new Request(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ menuId, available: true, actor: "store-gpt" }),
+  }));
+  assert.equal(resumed.status, 200);
+  assert.ok(!(await (await coordinator.fetch(new Request(url))).json()).manualUnavailableMenuIds.includes(menuId));
 });

@@ -172,6 +172,25 @@ export async function migrateRestorePizzaMenuVisibility(storage, now = new Date(
   await storage.put(PIZZA_MENU_RESTORE_MIGRATION_KEY, true);
 }
 
+// Record the owner's no-expiry holds once, then allow normal manager resumes.
+export async function migrateStoreRoastMenuHolds(storage, now = new Date()) {
+  const marker = "storeRoastMenuHolds20261213";
+  if (await storage.get(marker)) return;
+  const targets = [
+    ["7724d42e-f568-4346-909a-848a1a1599e9", "화덕통닭"],
+    ["c92bb30f-12ac-4c63-84cd-5040166c3833", "오리지널 로스트 반 마리"],
+    ["b7a6075c-130d-42ea-a474-386dc480ae3a", "고추바사삭 로스트 반 마리"],
+  ];
+  const state = await readAvailabilityStorage(storage, now);
+  for (const [menuId, menuName] of targets) {
+    if (state.manualEntries.some(entry => entry.menuId === menuId && entry.held && !entry.expiresAt)) continue;
+    await writeAvailabilityStorage(storage, menuId, false, {
+      actor: "migration", reason: "매장 요청으로 재개 안내 전까지 판매 중지", menuName,
+    }, now);
+  }
+  await storage.put(marker, true);
+}
+
 export async function setManualAvailability(env, menuId, available, options = {}) {
   if (!env.TABLE_ORDERS?.getByName) throw new Error("availability storage unavailable");
   const coordinator = env.TABLE_ORDERS.getByName(AVAILABILITY_OBJECT_NAME);
