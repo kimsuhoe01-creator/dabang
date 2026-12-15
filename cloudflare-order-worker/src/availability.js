@@ -172,9 +172,9 @@ export async function migrateRestorePizzaMenuVisibility(storage, now = new Date(
   await storage.put(PIZZA_MENU_RESTORE_MIGRATION_KEY, true);
 }
 
-// Record the owner's no-expiry holds once, then allow normal manager resumes.
-export async function migrateStoreRoastMenuHolds(storage, now = new Date()) {
-  const marker = "storeRoastMenuHolds20261213";
+// Clear the previous roast holds once so later manager changes stay in effect.
+export async function migrateStoreRoastMenuResumes(storage, now = new Date()) {
+  const marker = "storeRoastMenuResumes20261215";
   if (await storage.get(marker)) return;
   const targets = [
     ["7724d42e-f568-4346-909a-848a1a1599e9", "화덕통닭"],
@@ -183,9 +183,9 @@ export async function migrateStoreRoastMenuHolds(storage, now = new Date()) {
   ];
   const state = await readAvailabilityStorage(storage, now);
   for (const [menuId, menuName] of targets) {
-    if (state.manualEntries.some(entry => entry.menuId === menuId && entry.held && !entry.expiresAt)) continue;
-    await writeAvailabilityStorage(storage, menuId, false, {
-      actor: "migration", reason: "매장 요청으로 재개 안내 전까지 판매 중지", menuName,
+    if (!state.manualUnavailableMenuIds.includes(menuId)) continue;
+    await writeAvailabilityStorage(storage, menuId, true, {
+      actor: "migration", reason: "매장 요청으로 로스트 메뉴 판매 재개", menuName,
     }, now);
   }
   await storage.put(marker, true);
