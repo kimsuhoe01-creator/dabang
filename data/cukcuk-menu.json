@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-16 05:57:44",
-    "finished_at": "2026-12-16 05:57:54",
+    "started_at": "2026-12-16 16:37:48",
+    "finished_at": "2026-12-16 16:37:55",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -881,8 +881,8 @@
       "sourceName": "반마리치킨|Half Chicken |半只鸡|Nửa con gà (뼈 순살)",
       "names": {
         "ko": "반마리 치킨 (뼈/순살)",
-        "vi": "Nửa con gà (có xương/không xương)",
-        "zh": "半只鸡（有骨/无骨）",
+        "vi": "Nửa con gà (có xương/phi lê)",
+        "zh": "半只炸鸡（带骨/无骨）",
         "en": "Half Chicken (Bone-in/Boneless)"
       },
       "price": 216000,
@@ -1092,9 +1092,9 @@
       "sourceName": "후라이드  Fried Chicken  无骨炸鸡腿 Má đùi rút xương",
       "names": {
         "ko": "후라이드 치킨",
-        "vi": "Gà chiên không xương",
-        "zh": "无骨炸鸡腿",
-        "en": "Boneless Fried Chicken"
+        "vi": "Gà rán",
+        "zh": "原味炸鸡",
+        "en": "Fried Chicken"
       },
       "price": 399600,
       "available": true,
@@ -1115,7 +1115,7 @@
       "names": {
         "ko": "양념 치킨",
         "vi": "Gà sốt ngọt cay Hàn Quốc",
-        "zh": "韩式甜辣酱炸鸡",
+        "zh": "韩式甜辣炸鸡",
         "en": "Sweet & Spicy Chicken"
       },
       "price": 399600,
@@ -2888,7 +2888,7 @@
         "ko": "선양 오크",
         "vi": "Soju Sunyang Oak",
         "zh": "鲜洋橡木烧酒",
-        "en": "Sunyang Oak Soju"
+        "en": "Sunyang Soju Oak"
       },
       "price": 174900,
       "available": true,
@@ -5058,21 +5058,38 @@
       "revision": 1,
       "values": [
         {
-          "id": "eb14789e-3dfe-40b9-bc3c-f58e897128f1",
-          "sourceName": "Rosé Spicy BBQ|로제짭코바",
+          "id": "6edb778c-e1bf-4bbd-ab5f-338b0b8bd41a",
+          "sourceName": "모짜렐라 치즈 추가 | Thêm phô mai mozzarella",
           "names": {
-            "ko": "로제 짭코바",
-            "vi": "Jjap Koba sốt rosé cay",
-            "zh": "辣味玫瑰Jjap Koba",
-            "en": "Rosé Spicy Jjap Koba"
+            "ko": "모짜렐라 치즈 추가",
+            "vi": "Thêm phô mai mozzarella",
+            "zh": "加马苏里拉奶酪",
+            "en": "Add Mozzarella Cheese"
           },
           "receiptNames": {
-            "ko": "로제짭코바",
-            "vi": "Rosé Spicy BBQ"
+            "ko": "모짜렐라 치즈 추가",
+            "vi": "Thêm phô mai mozzarella"
           },
-          "additionalPrice": 21600,
+          "additionalPrice": 54000,
           "visible": true,
           "sortOrder": 0
+        },
+        {
+          "id": "4a2a7a67-d229-4d97-b89b-40d5136a9b61",
+          "sourceName": "짭코바 우동|bbq udon",
+          "names": {
+            "ko": "짭코바 우동",
+            "vi": "Udon Jjap Koba",
+            "zh": "Jjap Koba乌冬面",
+            "en": "Jjap Koba Udon"
+          },
+          "receiptNames": {
+            "ko": "짭코바 우동",
+            "vi": "bbq udon"
+          },
+          "additionalPrice": 64800,
+          "visible": true,
+          "sortOrder": 1
         },
         {
           "id": "c790a8cf-a7e7-4b67-9c7b-f09ce819bcf5",
@@ -5089,39 +5106,22 @@
           },
           "additionalPrice": 32400,
           "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "6edb778c-e1bf-4bbd-ab5f-338b0b8bd41a",
-          "sourceName": "모짜렐라 치즈 추가 | Thêm phô mai mozzarella",
-          "names": {
-            "ko": "모짜렐라 치즈 추가",
-            "vi": "Thêm phô mai mozzarella",
-            "zh": "加马苏里拉奶酪",
-            "en": "Add Mozzarella Cheese"
-          },
-          "receiptNames": {
-            "ko": "모짜렐라 치즈 추가",
-            "vi": "Thêm phô mai mozzarella"
-          },
-          "additionalPrice": 54000,
-          "visible": true,
           "sortOrder": 2
         },
         {
-          "id": "4a2a7a67-d229-4d97-b89b-40d5136a9b61",
-          "sourceName": "짭코바 우동|bbq udon",
+          "id": "eb14789e-3dfe-40b9-bc3c-f58e897128f1",
+          "sourceName": "Rosé Spicy BBQ|로제짭코바",
           "names": {
-            "ko": "짭코바 우동",
-            "vi": "Udon Jjap Koba",
-            "zh": "Jjap Koba乌冬面",
-            "en": "Jjap Koba Udon"
+            "ko": "로제 짭코바",
+            "vi": "Jjap Koba sốt rosé cay",
+            "zh": "辣味玫瑰Jjap Koba",
+            "en": "Rosé Spicy Jjap Koba"
           },
           "receiptNames": {
-            "ko": "짭코바 우동",
-            "vi": "bbq udon"
+            "ko": "로제짭코바",
+            "vi": "Rosé Spicy BBQ"
           },
-          "additionalPrice": 64800,
+          "additionalPrice": 21600,
           "visible": true,
           "sortOrder": 3
         }
@@ -7494,6 +7494,6 @@
     "cacheHits": 414,
     "translated": 16,
     "pendingCount": 0,
-    "updatedAt": "2026-12-16T05:58:12.874Z"
+    "updatedAt": "2026-12-16T16:38:17.268Z"
   }
 }
