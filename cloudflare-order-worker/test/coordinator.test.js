@@ -153,3 +153,22 @@ test("releases all previous roast holds once and preserves a later manager hold"
   assert.equal(held.status, 200);
   assert.ok((await (await coordinator.fetch(new Request(url))).json()).manualUnavailableMenuIds.includes(ids[0]));
 });
+
+test("resumes nachos and quesadilla once and preserves a later hold and unrelated sold-out item", async () => {
+  const storage = memoryStorage();
+  const ids = ["0d312c45-2769-4afa-8510-c3c941aab57d", "df258d2e-d7f9-4752-a4a0-f43578ecb965"];
+  const mango = "4283f6a7-e57f-42d5-b377-5ab73413146e";
+  for (const id of [...ids, mango]) await writeAvailabilityStorage(storage, id, false);
+  const coordinator = new TableOrderCoordinator({ storage }, {});
+  const url = "https://availability.internal/state";
+  const restored = await (await coordinator.fetch(new Request(url))).json();
+  assert.ok(ids.every(id => !restored.manualUnavailableMenuIds.includes(id)));
+  assert.ok(restored.manualUnavailableMenuIds.includes(mango));
+  const held = await coordinator.fetch(new Request(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ menuId: ids[0], available: false, actor: "store-gpt" }),
+  }));
+  assert.equal(held.status, 200);
+  assert.ok((await (await coordinator.fetch(new Request(url))).json()).manualUnavailableMenuIds.includes(ids[0]));
+});
