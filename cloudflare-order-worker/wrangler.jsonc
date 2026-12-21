@@ -24,6 +24,7 @@
     "CUKCUK_BRANCH_ID": "430a00af-29db-4f30-b8f8-e87bdb793ab0",
     "MENU_DATA_URL": "https://raw.githubusercontent.com/kimsuhoe01-creator/dabang/main/data/cukcuk-menu.json",
     "STORE_GPT_TOKEN_SHA256": "a81925acb4dc89be3d0c402df21cc27cd6dac63406b62ec16e16eadf46164888",
-    "STORE_GPT_MENU_TOKEN_SHA256": "d5ffd1acabd1b3cdc879d4ff224210985f10b4e91ca0d84c19ec8d4d80a71371"
+    "STORE_GPT_MENU_TOKEN_SHA256": "d5ffd1acabd1b3cdc879d4ff224210985f10b4e91ca0d84c19ec8d4d80a71371",
+    "STORE_PLUGIN_TOKEN_SHA256": "cf109515187af2f223b109554b814298956325c912181f721740e4a52f1fbf81"
   }
 }
