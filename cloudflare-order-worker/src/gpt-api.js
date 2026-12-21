@@ -154,7 +154,7 @@ export async function handleStoreApi(request, env, dependencies = {}) {
 }
 
 async function verifyStoreApiToken(request, env) {
-  const hashes = [...new Set([env.STORE_GPT_TOKEN_SHA256, env.STORE_GPT_MENU_TOKEN_SHA256].filter(Boolean))];
+  const hashes = [...new Set([env.STORE_GPT_TOKEN_SHA256, env.STORE_GPT_MENU_TOKEN_SHA256, env.STORE_PLUGIN_TOKEN_SHA256].filter(Boolean))];
   if (!hashes.length) return false;
   return (await Promise.all(hashes.map(hash => verifyStoreToken(request, hash)))).some(Boolean);
 }

@@ -38,6 +38,15 @@ test("store GPT OpenAPI publishes authenticated menu management actions", async 
   assert.deepEqual(schema.components.schemas, {});
 });
 
+test("the replacement store plugin credential can authenticate existing menu tools", async () => {
+  const fixture = await apiFixture();
+  fixture.env.STORE_GPT_TOKEN_SHA256 = undefined;
+  fixture.env.STORE_GPT_MENU_TOKEN_SHA256 = undefined;
+  fixture.env.STORE_PLUGIN_TOKEN_SHA256 = await sha256(SECRET);
+  const response = await callApi(fixture, "/api/store/menu-availability");
+  assert.equal(response.status, 200);
+});
+
 test("menu search returns exact candidates and never collapses ambiguous sizes", () => {
   const snapshot = { manualUnavailableMenuIds: [], scheduledUnavailableMenuIds: [], closureUnavailableMenuIds: [] };
   assert.deepEqual(searchMenus(menuData, "딥치즈", snapshot).map(menu => menu.id), [NACHO_ID]);
