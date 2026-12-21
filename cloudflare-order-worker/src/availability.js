@@ -191,6 +191,25 @@ export async function migrateStoreRoastMenuResumes(storage, now = new Date()) {
   await storage.put(marker, true);
 }
 
+// Apply the latest owner request once; subsequent manual holds remain effective.
+export async function migrateStoreSnackMenuResumes(storage, now = new Date()) {
+  const marker = "storeSnackMenuResumes20261221";
+  if (await storage.get(marker)) return;
+  const targets = [
+    ["0d312c45-2769-4afa-8510-c3c941aab57d", "치킨 나초"],
+    ["df258d2e-d7f9-4752-a4a0-f43578ecb965", "폴드 치킨 퀘사디아"],
+  ];
+  const state = await readAvailabilityStorage(storage, now);
+  for (const [menuId, menuName] of targets) {
+    const entry = state.manualEntries.find(item => item.menuId === menuId);
+    if (!entry?.held) continue;
+    await writeAvailabilityStorage(storage, menuId, true, {
+      actor: "migration", reason: "매장 요청으로 나초 및 퀘사디아 판매 재개", menuName,
+    }, now);
+  }
+  await storage.put(marker, true);
+}
+
 export async function setManualAvailability(env, menuId, available, options = {}) {
   if (!env.TABLE_ORDERS?.getByName) throw new Error("availability storage unavailable");
   const coordinator = env.TABLE_ORDERS.getByName(AVAILABILITY_OBJECT_NAME);
