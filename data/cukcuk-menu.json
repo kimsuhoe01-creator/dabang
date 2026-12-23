@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-23 12:44:44",
-    "finished_at": "2026-12-23 12:44:53",
+    "started_at": "2026-12-23 15:16:23",
+    "finished_at": "2026-12-23 15:16:33",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -1440,7 +1440,7 @@
       "sourceName": "마니치 |Gà MANICHI|蒜香MANICHI炸鸡|MANICHI Garlic Chicken",
       "names": {
         "ko": "마니치",
-        "vi": "Gà MANICHI",
+        "vi": "Gà MANICHI sốt tỏi",
         "zh": "蒜香MANICHI炸鸡",
         "en": "MANICHI Garlic Chicken"
       },
@@ -1536,9 +1536,9 @@
       "sourceName": "반반윙봉 | Gà cánh & đùi half-half | 半半鸡翅棒 | Half & half wing & drumstick",
       "names": {
         "ko": "반반 윙봉",
-        "vi": "Cánh và đùi gà half-half",
-        "zh": "半半鸡翅翅根",
-        "en": "Half & Half Wings & Drumettes"
+        "vi": "Cánh và đùi gà nửa nửa",
+        "zh": "双拼鸡翅翅根",
+        "en": "Half-and-Half Wings & Drumettes"
       },
       "price": 399600,
       "available": true,
@@ -1625,7 +1625,7 @@
       "sourceName": "레드 윙봉 Spicy Red Wings 辣鸡翅Cánh gà cay",
       "names": {
         "ko": "레드 윙봉",
-        "vi": "Cánh và đùi gà cay Red",
+        "vi": "Cánh và đùi gà sốt cay Red",
         "zh": "香辣鸡翅翅根",
         "en": "Spicy Red Wings & Drumettes"
       },
@@ -1682,7 +1682,7 @@
       "names": {
         "ko": "가래떡 떡볶이",
         "vi": "Tokbokki bánh gạo to",
-        "zh": "粗条年糕炒年糕",
+        "zh": "粗条炒年糕",
         "en": "Garaetteok Tteokbokki"
       },
       "price": 172800,
@@ -1723,7 +1723,7 @@
       "sourceName": "로제떡볶이  Rosé Tteokbokki 奶油辣酱年糕（Rosé酱） Tokbokki sốt kem cay (Rosé)",
       "names": {
         "ko": "로제 떡볶이",
-        "vi": "Tokbokki sốt Rosé",
+        "vi": "Tokbokki sốt rosé",
         "zh": "奶油辣酱炒年糕",
         "en": "Rosé Tteokbokki"
       },
@@ -2236,7 +2236,7 @@
       "names": {
         "ko": "리치골드 반반 피자",
         "vi": "Pizza nửa nửa viền Rich Gold",
-        "zh": "Rich Gold边双拼披萨",
+        "zh": "Rich Gold双拼披萨",
         "en": "Rich Gold Half-and-Half Pizza"
       },
       "price": 475200,
@@ -2324,8 +2324,8 @@
       "sourceName": "딥치즈&나쵸칩Deep Cheese & Nacho Chips 芝士酱蘸玉米片Bánh nacho chấm phô mai đậm đà",
       "names": {
         "ko": "딥치즈 & 나초칩",
-        "vi": "Bánh nacho chấm phô mai",
-        "zh": "芝士酱蘸玉米片",
+        "vi": "Nacho chấm phô mai đậm đà",
+        "zh": "浓郁芝士酱蘸玉米片",
         "en": "Deep Cheese & Nacho Chips"
       },
       "price": 194400,
@@ -2366,7 +2366,7 @@
       "names": {
         "ko": "폴드 치킨 퀘사디아",
         "vi": "Quesadilla gà gấp",
-        "zh": "墨西哥鸡肉芝士饼",
+        "zh": "折叠鸡肉墨西哥芝士饼",
         "en": "Folded Chicken Quesadilla"
       },
       "price": 205200,
@@ -2766,7 +2766,7 @@
       "sourceName": "망고 에이드 | Nước xoài | 芒果汽水 | Mango Ade",
       "names": {
         "ko": "망고 에이드",
-        "vi": "Nước Xoài",
+        "vi": "Nước xoài",
         "zh": "芒果汽水",
         "en": "Mango Ade"
       },
@@ -2903,7 +2903,7 @@
       "sourceName": "사포로 생맥주 Sapporo Draft Beer 三宝乐生啤酒  Bia tươi Sapporo",
       "names": {
         "ko": "사포로 생맥주",
-        "vi": "Bia Tươi Sapporo",
+        "vi": "Bia tươi Sapporo",
         "zh": "三宝乐生啤酒",
         "en": "Sapporo Draft Beer"
       },
@@ -2934,7 +2934,7 @@
       "sourceName": "사포로 블랙 생맥주/Sapporo Black Draft Beer 三宝乐黑啤 Bia đen tươi Sapporo",
       "names": {
         "ko": "사포로 블랙 생맥주",
-        "vi": "Bia Đen Tươi Sapporo",
+        "vi": "Bia đen tươi Sapporo",
         "zh": "三宝乐黑生啤酒",
         "en": "Sapporo Black Draft Beer"
       },
@@ -2994,7 +2994,7 @@
       "sourceName": "진로 Jinro Soju 真露（淡口） Rượu soju Jinro",
       "names": {
         "ko": "진로 소주",
-        "vi": "Rượu Soju Jinro",
+        "vi": "Rượu soju Jinro",
         "zh": "真露淡口烧酒",
         "en": "Jinro Soju"
       },
@@ -3014,7 +3014,7 @@
       "sourceName": "처음처럼  Chum Churum Soju 初饮初乐  Rượu soju Chum Churum",
       "names": {
         "ko": "처음처럼 소주",
-        "vi": "Rượu Soju Chum Churum",
+        "vi": "Rượu soju Chum Churum",
         "zh": "初饮初乐烧酒",
         "en": "Chum Churum Soju"
       },
@@ -3034,8 +3034,8 @@
       "sourceName": "새로/ Saero Soju Saero烧酒 Rượu soju Saero",
       "names": {
         "ko": "새로 소주",
-        "vi": "Rượu Soju Saero",
-        "zh": "Saero 烧酒",
+        "vi": "Rượu soju Saero",
+        "zh": "Saero烧酒",
         "en": "Saero Soju"
       },
       "price": 165000,
@@ -3054,7 +3054,7 @@
       "sourceName": "선양소주 | Sunyang Soju | 鲜洋烧酒 |",
       "names": {
         "ko": "선양 소주",
-        "vi": "Rượu Soju Sunyang",
+        "vi": "Rượu soju Sunyang",
         "zh": "鲜洋烧酒",
         "en": "Sunyang Soju"
       },
@@ -3094,7 +3094,7 @@
       "sourceName": "코로나 병맥주  Corona Beer (Bottle)科罗娜瓶装啤酒Bia chai Corona",
       "names": {
         "ko": "코로나 병맥주",
-        "vi": "Bia Chai Corona",
+        "vi": "Bia chai Corona",
         "zh": "科罗娜瓶装啤酒",
         "en": "Corona Beer (Bottle)"
       },
@@ -3114,7 +3114,7 @@
       "sourceName": "코로나 5병 세트  Corona 5-Bottle Set 科罗娜5瓶套餐  Set 5 chai bia Corona",
       "names": {
         "ko": "코로나 5병 세트",
-        "vi": "Combo 5 Chai Corona",
+        "vi": "Combo 5 chai Corona",
         "zh": "科罗娜5瓶套餐",
         "en": "Corona 5-Bottle Set"
       },
@@ -3134,7 +3134,7 @@
       "sourceName": "타이거 병맥주 Tiger Beer (Bottle) 虎牌瓶装啤酒 Bia chai Tiger",
       "names": {
         "ko": "타이거 병맥주",
-        "vi": "Bia Chai Tiger",
+        "vi": "Bia chai Tiger",
         "zh": "虎牌瓶装啤酒",
         "en": "Tiger Beer (Bottle)"
       },
@@ -3154,7 +3154,7 @@
       "sourceName": "타이거 크리스탈 병맥주 | Bia Tiger Crystal chai | 虎牌水晶啤酒（瓶装） | Tiger Crystal (Bottle)",
       "names": {
         "ko": "타이거 크리스탈 병맥주",
-        "vi": "Bia Chai Tiger Crystal",
+        "vi": "Bia chai Tiger Crystal",
         "zh": "虎牌水晶啤酒（瓶装）",
         "en": "Tiger Crystal Beer (Bottle)"
       },
@@ -3174,7 +3174,7 @@
       "sourceName": "사이공캔맥주|BialonSàiGòn|西贡罐装啤酒|Saigoncannedbeer",
       "names": {
         "ko": "사이공 캔맥주",
-        "vi": "Bia Lon Sài Gòn",
+        "vi": "Bia lon Sài Gòn",
         "zh": "西贡罐装啤酒",
         "en": "Saigon Beer (Can)"
       },
@@ -3194,7 +3194,7 @@
       "sourceName": "하노이 캔맥주 | Bia lon Hà Nội | 河内罐装啤酒 | Hanoi canned beer",
       "names": {
         "ko": "하노이 캔맥주",
-        "vi": "Bia Lon Hà Nội",
+        "vi": "Bia lon Hà Nội",
         "zh": "河内罐装啤酒",
         "en": "Hanoi Beer (Can)"
       },
@@ -11882,9 +11882,9 @@
     "model": "gpt-5.6-terra",
     "status": "ready",
     "entityCount": 620,
-    "cacheHits": 520,
-    "translated": 100,
+    "cacheHits": 567,
+    "translated": 53,
     "pendingCount": 0,
-    "updatedAt": "2026-12-23T12:47:04.169Z"
+    "updatedAt": "2026-12-23T15:19:12.573Z"
   }
 }

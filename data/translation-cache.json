@@ -142,10 +142,10 @@
         "zh": "炸鸡",
         "en": "Fried Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:84eca397-5e7f-4f5e-8e39-e62981936afe": {
-      "fingerprint": "1ff55657a889dc6d34bab3484d50e4ee7645a8188360d8beb9b765bbfb4331ef",
+      "fingerprint": "0f36ab6d8e80e285803aed2bfddcdc2413e5b846fe060d90b161a7e035f6e06c",
       "sourceName": "허니 윙봉 Honey Wings 蜜汁鸡翅 Cánh gà mật ong",
       "names": {
         "ko": "허니 윙봉",
@@ -153,7 +153,7 @@
         "zh": "蜜汁鸡翅翅根",
         "en": "Honey Wings & Drumettes"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:0cb6c0d0-0b9d-4813-96d5-606287423eb8": {
       "fingerprint": "a9827bb5ca2da0b164af7908174fa9629ff371630f04be05fb3482b5bd7008b7",
@@ -186,7 +186,7 @@
         "zh": "百事无糖（390ml）",
         "en": "Pepsi Zero (390ml)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:1034a04e-2d2b-41ae-897c-a8dbe9eaf21c": {
       "fingerprint": "cc9083145eeb0c209f7e417b46c73045a86ca07b5d2905ee45dc56c2b0df5a6b",
@@ -230,7 +230,7 @@
         "zh": "整只炸鸡辣炒年糕套餐",
         "en": "Whole Chicken Tteokbokki Set"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:69570173-d7e8-4f3b-81cc-bc498f66351a": {
       "fingerprint": "cd008f46639e1cdf082fde421531880f8a38b577859bc06fda5289f723946463",
@@ -244,7 +244,7 @@
       "updatedAt": "2026-12-23T12:46:49.910Z"
     },
     "menu:a0d375e8-a3f7-456d-8713-7b3c148e83fc": {
-      "fingerprint": "d168184ed0523afb2641e37b5314d2df98e9e1fb5b4ef32f73b16a4f3c82045f",
+      "fingerprint": "14f91038dd46ae67e09c7cba6a6e5cf742af88b716cf16e61ddfe760d8e79af0",
       "sourceName": "크리스피 윙봉Crispy Wings 炸鸡翅 Cánh chiên giòn",
       "names": {
         "ko": "크리스피 윙봉",
@@ -252,7 +252,7 @@
         "zh": "香脆鸡翅翅根",
         "en": "Crispy Wings & Drumettes"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:586cac45-0ec8-4fab-a5a6-393846ca53fd": {
       "fingerprint": "48e06cc9e0bf5bf2bf2a9683d6ce9d986f8d9ec8e3af8b801bd4f20eb1faa6da",
@@ -263,7 +263,7 @@
         "zh": "可口可乐（390ml）",
         "en": "Coca-Cola (390ml)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:e1cf1187-b643-4b90-9f6f-9a7458eaf037": {
       "fingerprint": "08e7d08efeb3622c83516e44a4cfb5e7e2d464efbbea22bb4472bfd07c8b70d1",
@@ -299,7 +299,7 @@
       "updatedAt": "2026-07-18T13:47:05.538Z"
     },
     "menu:433a6207-b8cf-4333-aa33-f344d6bfeb31": {
-      "fingerprint": "d67aa789cf33fcdcb12604eb69cc95aa309e02f7a544807471cdce86437397b1",
+      "fingerprint": "207fb018660898f7d11fb40fc90132c753e20c4ad7062111dd04df58768324c8",
       "sourceName": "치즈크러스트 반반피자 / Cheese Crust Half & Half Pizza / 芝士边半半披萨 / Pizza nửa nửa viền phô mai",
       "names": {
         "ko": "치즈크러스트 반반 피자",
@@ -307,7 +307,7 @@
         "zh": "芝士边双拼披萨",
         "en": "Cheese Crust Half-and-Half Pizza"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:89116940-5e7e-4e1e-b808-a0a2fdb5798e": {
       "fingerprint": "883c7c1ddc440bd1ef8922e691cf74c1d707fc3c72079888071dcb4aa9488d2b",
@@ -321,7 +321,7 @@
       "updatedAt": "2026-12-23T12:46:49.910Z"
     },
     "menu:a84fa28e-bac3-45c2-9e00-5138b660ecd7": {
-      "fingerprint": "b3ed8cf29a6cb6e456d20f2b9ae157f56839d35594ec1c1572a6d086a18e53b5",
+      "fingerprint": "b6d35bc69f51dd6e209b5bd010ae0b86bce71f4b111e8c8582d3038dd3789afd",
       "sourceName": "치즈바이트 반반피자 / Cheese Bite Half & Half Pizza / 芝士球边半半披萨 / Pizza nửa nửa viên phô mai",
       "names": {
         "ko": "치즈바이트 반반 피자",
@@ -329,10 +329,10 @@
         "zh": "芝士球边双拼披萨",
         "en": "Cheese Bite Crust Half-and-Half Pizza"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:718a9af3-056b-44ee-b833-04cab90d1e9f": {
-      "fingerprint": "97033e5b42cb2eef44062cb7bd0458884e298d6088578df9f8188122a20c7b0a",
+      "fingerprint": "db171e28b10b415eebd590bb43df8380cf8660991b5e122847d8fc9716f880de",
       "sourceName": "치밥키트(밥+실비김치) | Combo cơm + kim chi cay(250g)",
       "names": {
         "ko": "치밥 키트 (밥+실비김치)",
@@ -340,7 +340,7 @@
         "zh": "炸鸡拌饭套餐（米饭+辣泡菜）(250g)",
         "en": "Chicken Rice Kit (Rice + Spicy Kimchi) (250g)"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:57ef6bb8-37f3-4296-b1c5-3e24412c2af9": {
       "fingerprint": "df26cc8e31e23b09f2d284309b91bdd5088baa98668b77b82f0a2f130d1c0011",
@@ -351,7 +351,7 @@
         "zh": "无骨炸鸡辣炒年糕套餐",
         "en": "Chicken Tteokbokki Set"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:036876df-cb82-4686-8ace-3734480320cc": {
       "fingerprint": "ebb63f290abdd31609db7e544cbde9c43afb38ed7f268312482c6a82ad20ba1c",
@@ -365,7 +365,7 @@
       "updatedAt": "2026-12-23T12:46:49.910Z"
     },
     "menu:d902dc7b-b6b7-402d-aa90-4edb1e5cfbc2": {
-      "fingerprint": "85776e763588aa998fffaa966f9e830a91ce5ec0b9896e16620e707e37da27a5",
+      "fingerprint": "13f9f5c53b6c99cc17167207234965298a298228f4b5b3921cd868f06d384d35",
       "sourceName": "체다치즈 반반피자 / Cheddar Cheese Half & Half Pizza / 车打芝士半半披萨 / Pizza nửa nửa phô mai Cheddar",
       "names": {
         "ko": "체다치즈 반반 피자",
@@ -373,7 +373,7 @@
         "zh": "切达芝士双拼披萨",
         "en": "Cheddar Cheese Half-and-Half Pizza"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:aae21703-075e-4c63-8a75-925ae150ec78": {
       "fingerprint": "e03eb6e15eee9c631bcb1dfbbcc13acb076f95794a40911af4b297ddab497f60",
@@ -442,7 +442,7 @@
       "updatedAt": "2026-12-23T12:46:49.910Z"
     },
     "menu:c0f16b37-ff76-4d8e-a5a8-3ead5fd7b0a5": {
-      "fingerprint": "089f5c9a701056b6465f7e26ab0de42fed9701432fe37c3084054c25ea361669",
+      "fingerprint": "8c2c1b187e7c0ee0c65472b3c6ee586f621cc4b5ba18489262813face6bac592",
       "sourceName": "일반도우 반반피자 / Regular Dough Half & Half Pizza / 普通饼底半半披萨 / Pizza nửa nửa đế thường",
       "names": {
         "ko": "일반 도우 반반 피자",
@@ -450,7 +450,7 @@
         "zh": "普通饼底双拼披萨",
         "en": "Regular Crust Half-and-Half Pizza"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:d2dfd961-40ae-401b-8b3a-530963b32741": {
       "fingerprint": "b8ec3b7de5b7fadb994bd2da377bec0215383de81b451f34a5bd3e653d2412d3",
@@ -472,7 +472,7 @@
         "zh": "半份炸鸡翅",
         "en": "Half Portion of Fried Wings"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:88d856ff-e35d-4c21-893b-3f60e2fa71fa": {
       "fingerprint": "c413cac4b92e3f8c9451846a0637c880b98505df6406438f600fb8fe209d7de4",
@@ -483,7 +483,7 @@
         "zh": "四味鸡翅拼盘",
         "en": "Four-flavor Wing Platter"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:27ab97f7-0ddf-495a-b475-4533e945da85": {
       "fingerprint": "dd799f19ea94aa16db5f248d2d5081eee183c5a6630039f322c7b02099e73e57",
@@ -494,7 +494,7 @@
         "zh": "鸡翅辣炒年糕套餐",
         "en": "Wing Tteokbokki Set"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:4ab44b18-16b3-4deb-8dcc-a37cf505d041": {
       "fingerprint": "32bc2facae6e13f7ef2cbf1506ea6eb59ed492ae62dc0791a1db0986f233952b",
@@ -508,7 +508,7 @@
       "updatedAt": "2026-12-23T12:46:37.341Z"
     },
     "menu:22c91b97-70b4-4761-9f89-43fc0dbd97bb": {
-      "fingerprint": "7c946a2c73e94ce47bca9e494c882bf5aee2217d1dfaf614c7e445af6083852b",
+      "fingerprint": "1c53501beb5f77f9e88ca8a9763cea54b155838214fcee3786760cb0792bd769",
       "sourceName": "얼큰김치우동 Spicy Kimchi Udon 泡菜辣乌冬面 Udon kimchi cay",
       "names": {
         "ko": "얼큰 김치우동",
@@ -516,10 +516,10 @@
         "zh": "泡菜辣乌冬面",
         "en": "Spicy Kimchi Udon"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:2e30dd59-0f0e-471f-af86-5dff225f1c5e": {
-      "fingerprint": "3c1ea45c6ee34d83c0f1445c9b2ef04fead9c07fbe6b306a6b92414c8a6335da",
+      "fingerprint": "7a0ad360eadbd8882359bd14d5c4a255b6732f1d22f8c0fe9f08b45ca3ec4caf",
       "sourceName": "어묵탕 | Lẩu chả cá | 鱼饼汤 | Fish cake soup",
       "names": {
         "ko": "어묵탕",
@@ -527,10 +527,10 @@
         "zh": "鱼饼汤",
         "en": "Fish Cake Soup"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:5c59fa23-1c6d-40db-bc54-cd70fdabfaa7": {
-      "fingerprint": "663b7ffd3827db9f88fe8aef4d8d1c487b716c505d018c35821f62024cc2541c",
+      "fingerprint": "6209dbd6b07e8d14e627adb05d07e1c061ad266490314886d2e7db5b3eb0d7d3",
       "sourceName": "어묵꼬치우동 Udon with Fish Cake Skewers关东煮乌冬面 Udon xiên chả cá",
       "names": {
         "ko": "어묵꼬치 우동",
@@ -538,7 +538,7 @@
         "zh": "鱼饼串乌冬面",
         "en": "Udon with Fish Cake Skewers"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:d939174b-8266-4b40-ac1b-8314d3ea647b": {
       "fingerprint": "b65ce1e98d24c513fb1fe07cbad74ee0ebc94b9bc794a8aef47f9262d70da718",
@@ -549,7 +549,7 @@
         "zh": "韩式甜辣炸鸡",
         "en": "Sweet & Spicy Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:0738f65b-7561-4467-8ba9-a814587a9b59": {
       "fingerprint": "b33378ccc4dd2087571c0949d3eb2b1ff02707a07e5c8ee1de26443cb02d21f3",
@@ -593,7 +593,7 @@
         "zh": "是拉差洋葱奶油炸鸡",
         "en": "Sriracha Onion Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:7fc37f94-fa7a-4206-ac56-e46984856488": {
       "fingerprint": "6e2a0d2b8b35402fd55c779e57383d702c222181dd0e059be03072783984fa0b",
@@ -637,7 +637,7 @@
         "zh": "五味无骨炸鸡拼盘",
         "en": "Five-flavor Boneless Chicken Platter"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:1644c776-3499-42d0-a911-ab8152608195": {
       "fingerprint": "8f75ebd2503b81d31edd6059d3858fb74a2c2734960b4e37e99d758e5ef74653",
@@ -648,7 +648,7 @@
         "zh": "西瓜",
         "en": "Watermelon"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:26003bff-2c2b-4c10-9a3b-606f0af46041": {
       "fingerprint": "b39050b4737d154599477120a5bfa5ef7cf6d69b57fa6d6a803a27817b1bd05f",
@@ -695,7 +695,7 @@
       "updatedAt": "2026-07-18T13:47:13.845Z"
     },
     "menu:88cbf763-9271-490a-9b3c-4e43297bf1fa": {
-      "fingerprint": "b267dbc02d22544a560e2279ea9296d24c29db57a6b860801a1e632e31092357",
+      "fingerprint": "c0b6fc68b4753298707e6fe9f9ba3ea785c088505728aebfa20ba0650e46344c",
       "sourceName": "버터 먹태구이 Grilled Pollack with Butter 黄花鱼干奶油烤 Cá chỉ vàng lớn nướng bơ",
       "names": {
         "ko": "버터 먹태구이",
@@ -703,7 +703,7 @@
         "zh": "奶油烤黄花鱼干",
         "en": "Butter-Grilled Dried Pollack"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:c2beac10-4cdb-4d1b-b83b-ebac299eb44e": {
       "fingerprint": "993a2e175e6ac8865efc0ce09d3a5eb1ea3fcbf9a06eaecfed70e1d8e68c8ec7",
@@ -717,15 +717,15 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:2ce328a0-8d0c-481e-883f-2e35684b900d": {
-      "fingerprint": "76ec792f12e638a87ea37890147a12d0511f23c0369773985633fcea61ee8cb4",
+      "fingerprint": "61b01c6855812e18affcf0861b89f7cf8130a7143ef0a0ea79179b5bb3658dc5",
       "sourceName": "반반윙봉 | Gà cánh & đùi half-half | 半半鸡翅棒 | Half & half wing & drumstick",
       "names": {
         "ko": "반반 윙봉",
-        "vi": "Cánh và đùi gà half-half",
-        "zh": "半半鸡翅翅根",
-        "en": "Half & Half Wings & Drumettes"
+        "vi": "Cánh và đùi gà nửa nửa",
+        "zh": "双拼鸡翅翅根",
+        "en": "Half-and-Half Wings & Drumettes"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:f0e8b2b9-eaf9-4b48-b711-ccfd158e3d81": {
       "fingerprint": "a62137222f2acfee21afc6971f33b54c024f5696fd78430f97b70cdf0bfa5844",
@@ -736,10 +736,10 @@
         "zh": "半只炸鸡（有骨/无骨）",
         "en": "Half Chicken (Bone-in/Boneless)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:1df5eaef-5f0d-44dc-9536-2b6ce6e27381": {
-      "fingerprint": "9cb2833f9a085c664091eaf2dc0db2bdb91fecfa31e01aeda176426ab8d8175c",
+      "fingerprint": "9edec854771135c92799e5b1cc194aacff4796aa92ea640b2fa2d6d1ef9d1880",
       "sourceName": "반건조 노가리 半干黄花鱼仔 Cá pollack non khô (nửa khô)",
       "names": {
         "ko": "반건조 노가리",
@@ -747,7 +747,7 @@
         "zh": "半干明太鱼仔",
         "en": "Semi-Dried Young Pollack"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:19fcb4e2-19d3-42ec-aac8-13f6cdbb9c87": {
       "fingerprint": "7bf3b776fc9e40cbe048894a5aebf901eea692279ca5ae97214fa510c0384024",
@@ -761,7 +761,7 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:395e98e6-9062-40cc-872d-563ee5cf49ab": {
-      "fingerprint": "29112ad097f3e6488a6aa681927b2e2b65d9c333d2ed4812373b7a69c9b8b4e3",
+      "fingerprint": "bd488224b00e1e4df872430f5b5448a81da83691ee9cd07e676bf72cb799e460",
       "sourceName": "무뼈닭발|Chân gà rút xương|无骨鸡爪|Boneless Chicken Feet",
       "names": {
         "ko": "무뼈 닭발",
@@ -769,7 +769,7 @@
         "zh": "无骨鸡爪",
         "en": "Boneless Chicken Feet"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:b2c769d6-83b0-4c07-a942-ae7113fabd31": {
       "fingerprint": "154dfa9d6b28d94523da3e6332c6ed2259578c491fe24a6596cef310cea2cd32",
@@ -780,18 +780,18 @@
         "zh": "韩式辣酱炸鸡",
         "en": "Hot & Spicy Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:4283f6a7-e57f-42d5-b377-5ab73413146e": {
-      "fingerprint": "d33e8ffa9f8bdc1f812bd0557972821f67f873a2a3d499341e58127365f8e260",
+      "fingerprint": "bbfe16519e6f7cb09ec49c3e7614ad9cc988b4360eb8e0ecf194ed7c6665c9c7",
       "sourceName": "망고 에이드 | Nước xoài | 芒果汽水 | Mango Ade",
       "names": {
         "ko": "망고 에이드",
-        "vi": "Nước Xoài",
+        "vi": "Nước xoài",
         "zh": "芒果汽水",
         "en": "Mango Ade"
       },
-      "updatedAt": "2026-12-23T12:47:01.552Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:407d574c-2027-45eb-8a73-12677fae78ee": {
       "fingerprint": "a4a6e33e916662cdeeb85627cd5fa46a427f40e61ba15b5357236643f851eb91",
@@ -805,18 +805,18 @@
       "updatedAt": "2026-12-23T12:46:49.910Z"
     },
     "menu:646d2461-e692-4275-97a0-0ba277913e92": {
-      "fingerprint": "caba5d2424ae6c8a8af691bdb2de075673adb17f9d5fc7e932bb2683d5f6de63",
+      "fingerprint": "0dbc15668f63abef8da7fbebadc625d78a363e5b7e5e185b82d8dd8dcc3292c9",
       "sourceName": "리치골드 반반피자 / Rich Gold Half & Half Pizza / Rich Gold 边半半披萨 / Pizza nửa nửa viền Rich Gold",
       "names": {
         "ko": "리치골드 반반 피자",
         "vi": "Pizza nửa nửa viền Rich Gold",
-        "zh": "Rich Gold边双拼披萨",
+        "zh": "Rich Gold双拼披萨",
         "en": "Rich Gold Half-and-Half Pizza"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:7f78a64e-bba9-43fb-8c37-5f8413cf4644": {
-      "fingerprint": "fd0574e83e77d637748b7d7ef9c042bcca43af3208ba94016b557de5a20333e8",
+      "fingerprint": "0710c83977ced3a35ba83d326bfeb40f1abcc0f61bc218176ad07cdec0f19907",
       "sourceName": "로제짭코바|Rosé Spicy BBQ Chicken|罗西BBQ烤鸡|Gà nướng BBQ sốt rosé",
       "names": {
         "ko": "로제 짭코바",
@@ -824,32 +824,32 @@
         "zh": "罗西BBQ烤鸡",
         "en": "Rosé Spicy BBQ Chicken"
       },
-      "updatedAt": "2026-12-23T12:46:25.388Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:bcaaa810-6f02-41dc-ae7d-d1bcf7e1acad": {
-      "fingerprint": "75538622f0f1139f30d3c2eec8f7a164b5c78e4cff73ec642e352814f5c6046c",
+      "fingerprint": "d4da6c6ea0db94086743adc20e91519fd492fcd46f289e6f1283c18964651f0f",
       "sourceName": "로제떡볶이 Rosé Tteokbokki 奶油辣酱年糕（Rosé酱） Tokbokki sốt kem cay (Rosé)",
       "names": {
         "ko": "로제 떡볶이",
-        "vi": "Tokbokki sốt Rosé",
+        "vi": "Tokbokki sốt rosé",
         "zh": "奶油辣酱炒年糕",
         "en": "Rosé Tteokbokki"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:da30295f-f6b9-43d0-aa5f-db944140645e": {
-      "fingerprint": "6a8795cd640c27df9fef03a1503c0b4a1d7f5c9c60e6aef366fc74898c6d8c1e",
+      "fingerprint": "09bf1313d4920b9d67a2e29fec16495337af0b0893ec2a75b170770571caae73",
       "sourceName": "레드 윙봉 Spicy Red Wings 辣鸡翅Cánh gà cay",
       "names": {
         "ko": "레드 윙봉",
-        "vi": "Cánh và đùi gà cay Red",
+        "vi": "Cánh và đùi gà sốt cay Red",
         "zh": "香辣鸡翅翅根",
         "en": "Spicy Red Wings & Drumettes"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:5936b951-be35-4ac7-9b33-abf50c40f7d3": {
-      "fingerprint": "6d12c3686c1bb3e84288863d5ac566d7a98be4663abd999985d48c2bd969fe9b",
+      "fingerprint": "9a4d4a08615006fea593e2d6cbf95ba2084f08d9f7915779401f8976fd52af5c",
       "sourceName": "라볶이 Rabokki 炒年糕拉面 Mì Tokbokki",
       "names": {
         "ko": "라볶이",
@@ -857,21 +857,21 @@
         "zh": "炒年糕拉面",
         "en": "Rabokki"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:a1681f58-51f1-48eb-b38b-5d7189e4b236": {
-      "fingerprint": "d598568410d6703dd701152abc59530963c913c4ab56d53ca05a7fde77099529",
+      "fingerprint": "aefe32121475158f9c41f4f9e15d71960e77646d870188bcf51e25583b66f736",
       "sourceName": "딥치즈&나쵸칩Deep Cheese & Nacho Chips 芝士酱蘸玉米片Bánh nacho chấm phô mai đậm đà",
       "names": {
         "ko": "딥치즈 & 나초칩",
-        "vi": "Bánh nacho chấm phô mai",
-        "zh": "芝士酱蘸玉米片",
+        "vi": "Nacho chấm phô mai đậm đà",
+        "zh": "浓郁芝士酱蘸玉米片",
         "en": "Deep Cheese & Nacho Chips"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:7bd7dad2-ef46-4ca2-a260-1b786e4066be": {
-      "fingerprint": "05ce103cf6420b39722b849b4c8ef6ebc29467cb80df04963aeafd0c557c6a56",
+      "fingerprint": "b4253d46ade81f0045d2258378ef7f8924edcdc25fd8e114bae106ce40774a99",
       "sourceName": "디진다 돈까스 | Tonkatsu DJINDA | 地狱辣炸猪排",
       "names": {
         "ko": "디진다 돈까스",
@@ -879,7 +879,7 @@
         "zh": "DIZINDA地狱辣炸猪排",
         "en": "DIZINDA Tonkatsu"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:d301f64f-16fa-4c8f-86bb-62318205039a": {
       "fingerprint": "3da610708d0e3b85dc8ca4f9521d0945e3224d71ed9cfbd1bbf2d2083a9c0b2f",
@@ -890,7 +890,7 @@
         "zh": "炸猪排拼盘（不辣）",
         "en": "Tonkatsu Plate (Non-spicy)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:2e18bb28-3e48-4155-8802-b47876d60c89": {
       "fingerprint": "7c86101b05fab741ad75aa6d1787f01cc2b77784020c480d753f5e755262deb1",
@@ -904,7 +904,7 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:cf78e938-ff9f-441f-a3a3-c7375f393dfa": {
-      "fingerprint": "8d761aafa18f895458e99bfd5c1e0d5f1acbb192d20732c85f9626b829d7a60a",
+      "fingerprint": "bc3279596f94d1fb1f88294deb9f697bcf2d2f5c9dee055bf35b8d5d568aa749",
       "sourceName": "다방 떡볶이 Classic Tteokbokki韩式辣烧年糕（有点辣）Tokbokki cay nhẹ",
       "names": {
         "ko": "다방 떡볶이",
@@ -912,7 +912,7 @@
         "zh": "经典辣炒年糕（微辣）",
         "en": "Classic Tteokbokki"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:73cc6234-ebbd-444e-9802-8ce328ef1400": {
       "fingerprint": "baf057d85872e405be7fec0afce136e2e99dac42bb046598750c0f26f2efc617",
@@ -923,7 +923,7 @@
         "zh": "Narangd 零糖（500ml）",
         "en": "Narangd Zero (500ml)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:dfd26114-45e6-48f0-a0b3-4afc283eb847": {
       "fingerprint": "ec6228b0cd1f0544004e5692c159496c7d2e4e3bc29bca8de00d908c14761edd",
@@ -937,7 +937,7 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:64d34508-2c75-4242-b63e-f8a4a475968c": {
-      "fingerprint": "08d38b24f7f3e0c9488d01627b444cc169bb6ba638767f540ca242cd8a79658f",
+      "fingerprint": "92ad0f5f68faacd1d6ce03fa299cae198e89ff5d36ac7c075e4aa60d79200ce0",
       "sourceName": "국물닭발 Spicy Chicken Feet Stew 辣炖鸡爪 Chân gà hầm cay",
       "names": {
         "ko": "국물 닭발",
@@ -945,7 +945,7 @@
         "zh": "辣炖鸡爪",
         "en": "Spicy Chicken Feet Stew"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:316a67e3-b913-4b86-81fa-79c053604819": {
       "fingerprint": "ad8e5de2e726cb17ba1a870a8a6d6ca4dde8f252981c57789b63fd5de62ec0e0",
@@ -956,7 +956,7 @@
         "zh": "辣椒蒜香酱油鸡",
         "en": "Garlic Soy Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:5e53f8d3-3b1e-4c08-82d0-136726552c5b": {
       "fingerprint": "1331bd68610fa1f3862a9e968eeeae6eb699b014a039a521fc11b13b8e4a0db1",
@@ -1003,7 +1003,7 @@
       "updatedAt": "2026-12-23T12:46:37.341Z"
     },
     "menu:2e9b612e-df88-49f7-ab7d-7feb08e64bcc": {
-      "fingerprint": "8d11141a10ddd06f5dac5fdc2b0f979e60870c2ba246bb11cc3abf7713fb84ed",
+      "fingerprint": "e02cdc04bfbe50b5afbac6e551e2a5ec664ba3712eec178b4df67af9f8d6efdb",
       "sourceName": "건어물떠까 Mixed Dried Seafood Snacks 韩式什锦干货拼盘 Đồ khô tổng hợp kiểu Hàn",
       "names": {
         "ko": "건어물 떠까",
@@ -1011,10 +1011,10 @@
         "zh": "韩式什锦干货拼盘",
         "en": "Korean Mixed Dried Seafood Snacks"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:c7bb95c0-8e0f-4980-93ea-1714a997e669": {
-      "fingerprint": "cc7aeff19efbe71989d4b14b8aa4029a33dea56810a2a6abcdb12b2d5b6493b3",
+      "fingerprint": "fdd4bfb1e85f809d71f98d81816c0a66e052f9c59642580ad7af61ffd24b5684",
       "sourceName": "간장계란밥 | Cơm trứng xì dầu | 酱油鸡蛋饭 | Soy sauce egg rice",
       "names": {
         "ko": "간장 계란밥",
@@ -1022,10 +1022,10 @@
         "zh": "酱油鸡蛋饭",
         "en": "Soy Sauce Egg Rice"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:8ea56264-b4dd-46dd-a4f8-70329e31d2c7": {
-      "fingerprint": "08cca7a51bc5031ec7e026a43b68729922fd95b654e071203a26eafa035bccc3",
+      "fingerprint": "b5a28c6575f9be0030e5ad092406d53f850903259370ce4311d8f2c444829870",
       "sourceName": "간장 윙봉 Soy Sauce Wings 酱油鸡翅 Cánh gà xì dầu",
       "names": {
         "ko": "간장 윙봉",
@@ -1033,18 +1033,18 @@
         "zh": "酱油鸡翅翅根",
         "en": "Soy Sauce Wings & Drumettes"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:69b57fd4-2b15-4c79-80da-e7f3eba63b67": {
-      "fingerprint": "4d0d72deaabb93813409de032e50c80b35c60f34aaf29e9ccaf0bfd9774731c7",
+      "fingerprint": "e13c9208ab812e6dbf77a3ccec3f6ec1dd3c37aeda12c018b565eb0b5dcc1af4",
       "sourceName": "가래떡 떡볶이| Garaetteok Tteokbokki |粗年糕炒年糕 |Tokbokki bánh gạo to",
       "names": {
         "ko": "가래떡 떡볶이",
         "vi": "Tokbokki bánh gạo to",
-        "zh": "粗条年糕炒年糕",
+        "zh": "粗条炒年糕",
         "en": "Garaetteok Tteokbokki"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:c92bb30f-12ac-4c63-84cd-5040166c3833": {
       "fingerprint": "323d8ade7c30c26b2ee17d7566ff659920dc1c1cd609b990b5b4e265ad3b10f4",
@@ -1055,7 +1055,7 @@
         "zh": "半只原味烤鸡",
         "en": "Half Original Roast Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:b7a6075c-130d-42ea-a474-386dc480ae3a": {
       "fingerprint": "c4d74e951cc9becea0f83b68d91fa95f0f267c801f3d1c2095148d12d553cab0",
@@ -1066,7 +1066,7 @@
         "zh": "半只香辣脆皮烤鸡",
         "en": "Half Crispy Spicy Roast Chicken"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:1932a5e2-f7c9-4b04-bea8-b5508b6f66b2": {
       "fingerprint": "bf9209b9340905cbfc74e24732a20345156a5f2f1453672086e4bb5f28df33a4",
@@ -1080,15 +1080,15 @@
       "updatedAt": "2026-07-18T13:47:29.910Z"
     },
     "menu:d06cd3a9-3f5a-4c35-9b5e-1a034992a966": {
-      "fingerprint": "0e028d1433ee3aaa0a82b2729ef9a04d25ea10236f45853bb30626ce777039cd",
+      "fingerprint": "9e6af644d4ba89e4ecab95786697311bb12f4ea8661f497c7eb332122e33f396",
       "sourceName": "하노이 캔맥주 | Bia lon Hà Nội | 河内罐装啤酒 | Hanoi canned beer",
       "names": {
         "ko": "하노이 캔맥주",
-        "vi": "Bia Lon Hà Nội",
+        "vi": "Bia lon Hà Nội",
         "zh": "河内罐装啤酒",
         "en": "Hanoi Beer (Can)"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:12.571Z"
     },
     "menu:87b45d34-14f6-46d3-a272-493cbd4276c7": {
       "fingerprint": "16550e28a01648f9102abf10b0c68d97ab6636b4ff5967c353529ec70d0a8a30",
@@ -1099,7 +1099,7 @@
         "zh": "河内鲜啤 KEG（1L）",
         "en": "Hanoi Draft Beer KEG (1L)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:cf5bd09b-42ca-41c1-a7f9-87dcbaf49f69": {
       "fingerprint": "3e701222de075a9ca8dec776bb6ce0e2e20a5522d4a91ba05609d07e53c7db3c",
@@ -1124,59 +1124,59 @@
       "updatedAt": "2026-07-18T13:47:29.910Z"
     },
     "menu:9086861a-9c6c-48f1-a2bf-c20cc3c38a80": {
-      "fingerprint": "436aa344935903e24b902ad0be7cd957d62615e008a1553e57e50bdbf0a575eb",
+      "fingerprint": "98f9d0ee1626c87f4065a5405d66d01f868be9d3143f96434060ef568e42777f",
       "sourceName": "타이거 크리스탈 병맥주 | Bia Tiger Crystal chai | 虎牌水晶啤酒（瓶装） | Tiger Crystal (Bottle)",
       "names": {
         "ko": "타이거 크리스탈 병맥주",
-        "vi": "Bia Chai Tiger Crystal",
+        "vi": "Bia chai Tiger Crystal",
         "zh": "虎牌水晶啤酒（瓶装）",
         "en": "Tiger Crystal Beer (Bottle)"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:12.571Z"
     },
     "menu:addccbaa-223e-4456-a73a-98b2e0d7e9ae": {
-      "fingerprint": "040536a9790ad4b4e4971e3a4d1b8e46ac9abfc505a84f9109f87fe8280420ee",
+      "fingerprint": "b9055113dd664e8efe4be39b4241bc731a9e3d81fbf7f1d7c0bb35c38e32c536",
       "sourceName": "타이거 병맥주 Tiger Beer (Bottle) 虎牌瓶装啤酒 Bia chai Tiger",
       "names": {
         "ko": "타이거 병맥주",
-        "vi": "Bia Chai Tiger",
+        "vi": "Bia chai Tiger",
         "zh": "虎牌瓶装啤酒",
         "en": "Tiger Beer (Bottle)"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:12.571Z"
     },
     "menu:b3ff9a43-637b-436f-ab7e-d3e0b3f2826f": {
-      "fingerprint": "ca6af5b6dbc2b0c3e8480e91eea9ed1f766a6855bca5e738a8b9c729bc48df29",
+      "fingerprint": "e0bc159c2fddf622e67a688cb9ae038b978694341ed43fe8a80e4c539796494c",
       "sourceName": "코로나 병맥주 Corona Beer (Bottle)科罗娜瓶装啤酒Bia chai Corona",
       "names": {
         "ko": "코로나 병맥주",
-        "vi": "Bia Chai Corona",
+        "vi": "Bia chai Corona",
         "zh": "科罗娜瓶装啤酒",
         "en": "Corona Beer (Bottle)"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:5d41c81c-7a68-4726-a8df-1a6315788b1c": {
-      "fingerprint": "4ed1459cf00c411bc0bc79690e958820044b23199e23996b545016756c5a87eb",
+      "fingerprint": "0dca59772c93053c972c2999b5951de80ae6c2f068a06a21d10ea92c8d82cf41",
       "sourceName": "코로나 5병 세트 Corona 5-Bottle Set 科罗娜5瓶套餐 Set 5 chai bia Corona",
       "names": {
         "ko": "코로나 5병 세트",
-        "vi": "Combo 5 Chai Corona",
+        "vi": "Combo 5 chai Corona",
         "zh": "科罗娜5瓶套餐",
         "en": "Corona 5-Bottle Set"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:867b2e98-da89-4688-bcfa-0433c48ba7a8": {
-      "fingerprint": "dca4dad1f0bf84bcf0c1cf85aaf90985d4727794876d7489a97ef77e356716a6",
+      "fingerprint": "9b8c8c98ffdc7a9aee7dfbf437ca46a7a7f62619e6b892aab99f2497a10a46f6",
       "sourceName": "처음처럼 Chum Churum Soju 初饮初乐 Rượu soju Chum Churum",
       "names": {
         "ko": "처음처럼 소주",
-        "vi": "Rượu Soju Chum Churum",
+        "vi": "Rượu soju Chum Churum",
         "zh": "初饮初乐烧酒",
         "en": "Chum Churum Soju"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:5e9db310-b4ff-4c6a-8c9f-8706a78065f9": {
       "fingerprint": "f2a86e9cecb7f552faa26fb58c3ed5a272e7adb3d67b9207a650528068b98dcd",
@@ -1234,15 +1234,15 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:ebe0706f-a35f-4ec6-a7a3-dca6d4a47edf": {
-      "fingerprint": "f04b9edbf7e7cfc6f67ca6df0dcef8747334b66c32a3c5d4ee19957224709dd1",
+      "fingerprint": "ac0c53f4df50bb30e1328b96e42fcfd0f2fd2c0b7bd6e6ddf86fc5210560b6c8",
       "sourceName": "진로 Jinro Soju 真露（淡口） Rượu soju Jinro",
       "names": {
         "ko": "진로 소주",
-        "vi": "Rượu Soju Jinro",
+        "vi": "Rượu soju Jinro",
         "zh": "真露淡口烧酒",
         "en": "Jinro Soju"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:a0f42985-3dee-4257-9683-c70fef7992e6": {
       "fingerprint": "39c5eeb7bbb31e64f83207f8c218d373dcc316742b05d5a0ef636b6aaaae2549",
@@ -1264,29 +1264,29 @@
         "zh": "鲜洋橡木烧酒",
         "en": "Sunyang Soju Oak"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:2d93c37e-8f59-4f39-a06d-cbaa6dab47f6": {
-      "fingerprint": "7eeb5644ae2f3ae4d10c419a593763a1f7fbb2ed00c5f94cdf4672d511c677a0",
+      "fingerprint": "108cbf21f9359b03fa68b3c49b19821c89f5040f34633e7409d908f64620e712",
       "sourceName": "선양소주 | Sunyang Soju | 鲜洋烧酒 |",
       "names": {
         "ko": "선양 소주",
-        "vi": "Rượu Soju Sunyang",
+        "vi": "Rượu soju Sunyang",
         "zh": "鲜洋烧酒",
         "en": "Sunyang Soju"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:0f40c0ed-06d2-433b-a19d-6983b0c4e014": {
-      "fingerprint": "9124712628542ed72993fd1e135968888e2aa66cc65a24904d8e73c9a4525558",
+      "fingerprint": "b6f63980aab9228779aff326aa209c9fe9f14236563be04e43dce1c06acc5dcb",
       "sourceName": "새로/ Saero Soju Saero烧酒 Rượu soju Saero",
       "names": {
         "ko": "새로 소주",
-        "vi": "Rượu Soju Saero",
-        "zh": "Saero 烧酒",
+        "vi": "Rượu soju Saero",
+        "zh": "Saero烧酒",
         "en": "Saero Soju"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:db099bd8-4ac3-45cf-a4be-eb9de43aff68": {
       "fingerprint": "06af72e96f3eb425f6d37560564eb20a6269ed36cafdff4b6230c8509f9bb93a",
@@ -1300,26 +1300,26 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:57b1fe70-fe33-4654-9d58-575f277749be": {
-      "fingerprint": "bb63200ba388e2665eb846e8f248f57029375674878c78d2d88b051dbedaf481",
+      "fingerprint": "e60b7fab3dbd1a27ac6150007e5838b17f3db697984d53ce9f9afd6392516f27",
       "sourceName": "사포로 생맥주 Sapporo Draft Beer 三宝乐生啤酒 Bia tươi Sapporo",
       "names": {
         "ko": "사포로 생맥주",
-        "vi": "Bia Tươi Sapporo",
+        "vi": "Bia tươi Sapporo",
         "zh": "三宝乐生啤酒",
         "en": "Sapporo Draft Beer"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:4182ba40-0603-49ac-9b7a-e2438229f7b8": {
-      "fingerprint": "9c0ea20eee560a9efefa66e949dd3b39ab938c142c5bbc2596c0b896aa8f7fd1",
+      "fingerprint": "74405a3e5b63b2762dc3429e9dd464a8798a49fea74ceb7b26755b54a6a8b2c5",
       "sourceName": "사포로 블랙 생맥주/Sapporo Black Draft Beer 三宝乐黑啤 Bia đen tươi Sapporo",
       "names": {
         "ko": "사포로 블랙 생맥주",
-        "vi": "Bia Đen Tươi Sapporo",
+        "vi": "Bia đen tươi Sapporo",
         "zh": "三宝乐黑生啤酒",
         "en": "Sapporo Black Draft Beer"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:52c29562-ac31-42c7-9f24-956d348de02a": {
       "fingerprint": "0759ce4246a9fce5f13bf16c481e518636076b04460735cb3fc5a6767fa9508a",
@@ -1333,15 +1333,15 @@
       "updatedAt": "2026-07-18T13:47:38.335Z"
     },
     "menu:572fec3a-832d-474f-8232-0d441e08cade": {
-      "fingerprint": "7d33df3a46bc0292c9830b12237ecf62030d798e55d6c26363c21f190b81e5a5",
+      "fingerprint": "fb393348433ec2f4345c92b43003b740092fcc6667edcf36eec4a62f73923d48",
       "sourceName": "사이공캔맥주|BialonSàiGòn|西贡罐装啤酒|Saigoncannedbeer",
       "names": {
         "ko": "사이공 캔맥주",
-        "vi": "Bia Lon Sài Gòn",
+        "vi": "Bia lon Sài Gòn",
         "zh": "西贡罐装啤酒",
         "en": "Saigon Beer (Can)"
       },
-      "updatedAt": "2026-12-23T12:47:01.553Z"
+      "updatedAt": "2026-12-23T15:19:12.571Z"
     },
     "menu:9675de2a-b48c-486f-9e07-cf9c40004c8e": {
       "fingerprint": "3030884bd239b7092161ff2cf466f3fab780a507cdf300aa2e66f3a12e65d57b",
@@ -1443,7 +1443,7 @@
       "updatedAt": "2026-07-18T13:47:38.336Z"
     },
     "menu:225f2ecd-94d2-4970-bb7d-acb313837cb9": {
-      "fingerprint": "78bf92e8b227dc9991e7584f52207cf91670c31ec1ed3c2acd1ef1bff5cf5195",
+      "fingerprint": "2df19826e07128f834bf69eec1171554b84d77c6187d7a6da34840aba81c1f2f",
       "sourceName": "데킬라 골드&실버 | Tequila Gold & Silver",
       "names": {
         "ko": "데킬라 골드 & 실버",
@@ -1451,7 +1451,7 @@
         "zh": "金银龙舌兰酒",
         "en": "Tequila Gold & Silver"
       },
-      "updatedAt": "2026-12-23T12:47:04.167Z"
+      "updatedAt": "2026-12-23T15:19:12.571Z"
     },
     "menu:50f90120-5773-4bdf-b9bc-71a7e99c7a6f": {
       "fingerprint": "c8bf39535c4b39ac382782fb1c70e6720ed68a4034ec473451923173256eaaf3",
@@ -3082,7 +3082,7 @@
       "updatedAt": "2026-08-29T11:28:57.479Z"
     },
     "menu:9af79e36-a7aa-4c21-8349-1e61555866e4": {
-      "fingerprint": "cc42aa0a858b74288bb4c26057a22f4ff41516acae56a712fdc336731be15d5d",
+      "fingerprint": "34e675f52b27df12b5623d0a1708c22cbcfd256ca373e701c2f1546ca3b9cacc",
       "sourceName": "디진다 돈까스 챌린지 | Thử thách Tonkatsu DIZINDA",
       "names": {
         "ko": "디진다 돈까스 챌린지",
@@ -3090,7 +3090,7 @@
         "zh": "DIZINDA炸猪排挑战",
         "en": "DIZINDA Tonkatsu Challenge"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:3b52569c-47cc-4005-af74-87653bbbc4d9": {
       "fingerprint": "048b042ccee22542eacec1186aa32b6a5c70fc112dfc4f098d011ede1bd9a759",
@@ -3104,7 +3104,7 @@
       "updatedAt": "2026-12-23T12:46:25.388Z"
     },
     "menu:7724d42e-f568-4346-909a-848a1a1599e9": {
-      "fingerprint": "42326296a962f6c747611db2d0a5757e6e3fda795c556370a7ea70319896da75",
+      "fingerprint": "0986414ac5fdc08eaeb26ce3cd54b526feb58ecc515e2e89290fd22ba85af012",
       "sourceName": "화덕통닭 | 烤炉柴鸡 | Gà nướng lò củi | Oven Whole Chicken",
       "names": {
         "ko": "화덕 통닭",
@@ -3112,21 +3112,21 @@
         "zh": "柴火烤整鸡",
         "en": "Wood-Fired Whole Chicken"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:54d8170c-bdfc-4fdd-a502-e31e6a1e311d": {
-      "fingerprint": "7f01be61aee08e0cccd9c2df69b6ab7614ad6d781d471db0f8e1bc7b656c1dec",
+      "fingerprint": "855dbdc57f90e105e5825fb545b75fb5165cab707f29b213fadd007bbf37226b",
       "sourceName": "마니치 |Gà MANICHI|蒜香MANICHI炸鸡|MANICHI Garlic Chicken",
       "names": {
         "ko": "마니치",
-        "vi": "Gà MANICHI",
+        "vi": "Gà MANICHI sốt tỏi",
         "zh": "蒜香MANICHI炸鸡",
         "en": "MANICHI Garlic Chicken"
       },
-      "updatedAt": "2026-12-23T12:46:37.341Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:69959bf4-90dd-4517-bb41-e43eaaba0bd8": {
-      "fingerprint": "effc58bbf1de5a2f37afe5381a8f92fed1e9f89f0b7c5207ab26095f75e641f7",
+      "fingerprint": "473a0822d4b4f15435cf392531f33c4c9e2c267c2bf54c04d971a2aa7b621f07",
       "sourceName": "불쫄면 | Mì trộn cay siêu cay | Extra Spicy Chewy Noodles | 超辣劲道拌面",
       "names": {
         "ko": "불쫄면",
@@ -3134,7 +3134,7 @@
         "zh": "超辣劲道拌面",
         "en": "Extra Spicy Chewy Noodles"
       },
-      "updatedAt": "2026-12-23T12:46:37.342Z"
+      "updatedAt": "2026-12-23T15:18:55.885Z"
     },
     "menu:6a4fc8cd-4937-46f0-990c-536bdffb1de3": {
       "fingerprint": "fdee6963f9f2bc1fe98336391022c560229e866c766a7f2cb944973694d8c765",
@@ -3148,15 +3148,15 @@
       "updatedAt": "2026-12-23T12:46:37.341Z"
     },
     "menu:df258d2e-d7f9-4752-a4a0-f43578ecb965": {
-      "fingerprint": "1db84cb7bf56449a46aad5fc37634afe853e42c0d3703a206c2df1acf9c679f7",
+      "fingerprint": "958d17eac4f026926c2e0574bff3d87e7f9a7abdfa3a0fb3601cd5adb767d950",
       "sourceName": "폴드치킨 퀘사디아Folded Chicken Quesadilla 墨西哥鸡肉芝士饼 Bánh quesadilla nhân thịt gà",
       "names": {
         "ko": "폴드 치킨 퀘사디아",
         "vi": "Quesadilla gà gấp",
-        "zh": "墨西哥鸡肉芝士饼",
+        "zh": "折叠鸡肉墨西哥芝士饼",
         "en": "Folded Chicken Quesadilla"
       },
-      "updatedAt": "2026-12-23T12:46:49.910Z"
+      "updatedAt": "2026-12-23T15:19:08.966Z"
     },
     "menu:08b4aba2-4116-4148-b2a9-763c5d72d543": {
       "fingerprint": "3c0d770a06dea159fafa5fdcb657812107f2ac31c83b88109fc24cb3ed3e23d4",
@@ -3178,7 +3178,7 @@
         "zh": "百事无糖青柠味（1.5L）",
         "en": "Pepsi Zero Lime (1.5L)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "category:cukcuk-half-chicken": {
       "fingerprint": "a7291cba72d5fbf296d748ecbc0c4085d921368b7b87eefda5041fe6302593fa",
@@ -3871,7 +3871,7 @@
         "zh": "三宝乐1+1（640毫升）",
         "en": "Sapporo Buy 1 Get 1 (640ml)"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "option-group:cukcuk-detail:8c69d754-43fd-404a-a645-e4fe01b81a8b:0": {
       "fingerprint": "9929eae7559abdabe336eb9ee4e5c829c5e00bca6e039518aa2c7302472a005d",
@@ -3926,7 +3926,7 @@
         "zh": "半份孜然鸡翅",
         "en": "Half Portion Cumin Wings"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "option-group:cukcuk-detail:27ab97f7-0ddf-495a-b475-4533e945da85:0": {
       "fingerprint": "4b35239c9063b1193f3e14e92bef95310456b9f4b06c2560bb012734ca17ca78",
@@ -4410,7 +4410,7 @@
         "zh": "烤红薯 500–600克",
         "en": "Roasted Sweet Potato 500–600g"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:0d312c45-2769-4afa-8510-c3c941aab57d": {
       "fingerprint": "320db4c42f92ea8b4fae96cf2852be2cc91e367718215aa64d59a29b1aded12a",
@@ -4421,7 +4421,7 @@
         "zh": "鸡肉芝士玉米片",
         "en": "Chicken Nachos"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "option-group:cukcuk-detail:2ae7f6ee-1868-4a20-887f-57a762681b09:0": {
       "fingerprint": "f69f9e06eb49571195212a8f1aca24576a8e60a503271a79547b0c5247cc86fe",
@@ -4476,7 +4476,7 @@
         "zh": "家庭套餐",
         "en": "Family Combo"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "menu:147fbd38-5b27-409d-b2a1-9abee13015e3": {
       "fingerprint": "b1ff7c1e1d7a476cb505c7fddcb4417995400eb10c996b0eebcb145e53984b11",
@@ -4487,7 +4487,7 @@
         "zh": "双人套餐",
         "en": "Couple Combo"
       },
-      "updatedAt": "2026-12-23T12:47:04.168Z"
+      "updatedAt": "2026-12-23T15:19:12.572Z"
     },
     "option-group:cukcuk-detail:185b4e50-fb4e-477e-8793-caf45dc7024c:0": {
       "fingerprint": "6bcfff570664090a2f1742ea7608732e7731c927f4887c687f004e5afebce4cc",
