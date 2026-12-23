@@ -224,11 +224,15 @@ test('the checked-in menu data preserves the option order saved in CUKCUK admin'
 
   for (const rule of layout.optionOrdering.menus) {
     if (layout.detailOptionSources?.[rule.code]) continue;
-    assert.deepEqual(menusByCode.get(rule.code)?.optionTemplateIds, rule.templateIds, `option groups for ${rule.name}`);
+    const actualIds = menusByCode.get(rule.code)?.optionTemplateIds || [];
+    const actualGroups = actualIds.map(id => templatesById.get(id));
+    const retained = actualGroups.map(group => rule.templateIds.includes(group.id) ? group.id : group.sourceGroupId).filter(id => rule.templateIds.includes(id));
+    assert.deepEqual(retained, rule.templateIds.filter(id => retained.includes(id)), `retained option groups for ${rule.name}`);
   }
   for (const rule of layout.optionOrdering.templates) {
     if (!templatesById.has(rule.templateId)) continue;
-    assert.deepEqual(templatesById.get(rule.templateId)?.values.map(value => value.id), rule.valueIds, `option values for ${rule.name}`);
+    const actual = templatesById.get(rule.templateId).values.map(value => value.id);
+    assert.deepEqual(actual.filter(id => rule.valueIds.includes(id)), rule.valueIds.filter(id => actual.includes(id)), `retained options for ${rule.name}`);
   }
 });
 
@@ -469,10 +473,15 @@ test('the checked-in layout keeps three required Jjapkoba spice levels per menu 
       source: 'table-qr',
       areaId: '99f7a22b-b478-4f06-b1b4-3694d87840ba',
       expectedCategoryCount: 2,
-      expectedValueCount: 7,
-      expectedValueIds: [spiceValueIds, entry.extraValueIds],
+      expectedValueCount: 10,
+      expectedValueIds: [spiceValueIds, config.detailOptionSources[entry.code].expectedValueIds[1]],
       templateNames: config.detailOptionSources[entry.code].templateNames
     });
+    const expectedExtras = config.detailOptionSources[entry.code].expectedValueIds[1];
+    assert.equal(expectedExtras.length, 7);
+    assert.ok(entry.extraValueIds.every(id => expectedExtras.includes(id)));
+    assert.ok(expectedExtras.includes('24d048ab-f235-4825-9cc9-9b5a386d4254'));
+    assert.ok(expectedExtras.includes('752786d0-1a0f-43b2-b204-5bf8241e2712'));
     assert.deepEqual(config.menuOptionOverrides[entry.code].rules[spiceTemplateId], {
       required: true,
       minSelections: 1,

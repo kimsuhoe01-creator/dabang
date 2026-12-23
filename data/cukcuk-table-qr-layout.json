@@ -1691,6 +1691,42 @@
           "maxSelections": 2
         }
       }
+    },
+    "ᄆGMGC": {
+      "rules": {
+        "cukcuk-qr:54d8170c-bdfc-4fdd-a502-e31e6a1e311d:00000000-0000-0000-0000-000000000000": {
+          "required": false,
+          "minSelections": 0,
+          "maxSelections": 1
+        }
+      }
+    },
+    "ᄎ GNTC 炭 CSC": {
+      "rules": {
+        "cukcuk-qr:3b52569c-47cc-4005-af74-87653bbbc4d9:a18f98eb-3772-4af6-a8cc-4dee966884bc": {
+          "required": false,
+          "minSelections": 0,
+          "maxSelections": 1
+        }
+      }
+    },
+    "ᄃᄃᄎ TTTD": {
+      "rules": {
+        "cukcuk-qr:9af79e36-a7aa-4c21-8349-1e61555866e4:a18f98eb-3772-4af6-a8cc-4dee966884bc": {
+          "required": false,
+          "minSelections": 0,
+          "maxSelections": 1
+        }
+      }
+    },
+    "(T02) Gà nướng củi": {
+      "rules": {
+        "cukcuk-qr:7724d42e-f568-4346-909a-848a1a1599e9:4868b5ac-f7b2-4764-b277-60d57efb7749": {
+          "required": false,
+          "minSelections": 0,
+          "maxSelections": 1
+        }
+      }
     }
   },
   "menuSubtitleOverrides": {
@@ -1943,7 +1979,7 @@
       "source": "table-qr",
       "areaId": "99f7a22b-b478-4f06-b1b4-3694d87840ba",
       "expectedCategoryCount": 2,
-      "expectedValueCount": 7,
+      "expectedValueCount": 10,
       "expectedValueIds": [
         [
           "3b59138e-b848-41aa-a45d-9fa1b915fbcf",
@@ -1951,10 +1987,13 @@
           "90f5ee61-9405-4725-a244-24b23222ee4f"
         ],
         [
+          "6edb778c-e1bf-4bbd-ab5f-338b0b8bd41a",
+          "4a2a7a67-d229-4d97-b89b-40d5136a9b61",
+          "752786d0-1a0f-43b2-b204-5bf8241e2712",
+          "24d048ab-f235-4825-9cc9-9b5a386d4254",
           "1e883121-c3ea-478a-8c5d-c114ae89dfa1",
           "c790a8cf-a7e7-4b67-9c7b-f09ce819bcf5",
-          "6edb778c-e1bf-4bbd-ab5f-338b0b8bd41a",
-          "4a2a7a67-d229-4d97-b89b-40d5136a9b61"
+          "eb14789e-3dfe-40b9-bc3c-f58e897128f1"
         ]
       ],
       "templateNames": [
@@ -1976,7 +2015,7 @@
       "source": "table-qr",
       "areaId": "99f7a22b-b478-4f06-b1b4-3694d87840ba",
       "expectedCategoryCount": 2,
-      "expectedValueCount": 7,
+      "expectedValueCount": 10,
       "expectedValueIds": [
         [
           "3b59138e-b848-41aa-a45d-9fa1b915fbcf",
@@ -1984,10 +2023,13 @@
           "90f5ee61-9405-4725-a244-24b23222ee4f"
         ],
         [
-          "eb14789e-3dfe-40b9-bc3c-f58e897128f1",
-          "c790a8cf-a7e7-4b67-9c7b-f09ce819bcf5",
           "6edb778c-e1bf-4bbd-ab5f-338b0b8bd41a",
-          "4a2a7a67-d229-4d97-b89b-40d5136a9b61"
+          "4a2a7a67-d229-4d97-b89b-40d5136a9b61",
+          "752786d0-1a0f-43b2-b204-5bf8241e2712",
+          "24d048ab-f235-4825-9cc9-9b5a386d4254",
+          "1e883121-c3ea-478a-8c5d-c114ae89dfa1",
+          "c790a8cf-a7e7-4b67-9c7b-f09ce819bcf5",
+          "eb14789e-3dfe-40b9-bc3c-f58e897128f1"
         ]
       ],
       "templateNames": [
@@ -2233,6 +2275,29 @@
           "en": "Chicken type"
         }
       ]
+    }
+  },
+  "optionVisibilityExceptions": {
+    "(KX02)": {
+      "24d048ab-f235-4825-9cc9-9b5a386d4254": "0 VND BBQ half is ambiguous for a standalone product; preserve approved selling policy until confirmed."
+    },
+    "(KX14)": {
+      "24d048ab-f235-4825-9cc9-9b5a386d4254": "0 VND BBQ half is ambiguous for a standalone product; preserve approved selling policy until confirmed."
+    },
+    "Original Roast": {
+      "2e010d2c-3c48-443f-87c1-d17fa30c521a": "Existing approved tablet whole-roast policy orders two half portions; native 151200 VND add-on requires pricing confirmation."
+    },
+    "Crispy Spicy Roast": {
+      "2e010d2c-3c48-443f-87c1-d17fa30c521a": "Existing approved tablet whole-roast policy orders two half portions; native 151200 VND add-on requires pricing confirmation."
+    },
+    "(T06) Tokbokki cay nhẹ": {
+      "eb40b4b1-9059-4aea-af28-3b9232663586": "Duplicate egg at 10000 VND alongside approved 10800 VND option; retain existing price until confirmed."
+    },
+    "(T09) Tok banh gao to": {
+      "eb40b4b1-9059-4aea-af28-3b9232663586": "Duplicate egg at 10000 VND alongside approved 10800 VND option; retain existing price until confirmed."
+    },
+    "ᄆGMGC": {
+      "31da79cc-8224-40a1-80f0-8985ecc89e1b": "Duplicate bone-in choice; retain the explicit bone/boneless pair."
     }
   }
 }

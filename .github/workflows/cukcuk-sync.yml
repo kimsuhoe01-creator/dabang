@@ -10,6 +10,8 @@ on:
       - "data/cukcuk-table-qr-layout.json"
       - "scripts/apply-table-qr-layout.mjs"
       - "scripts/merge-cukcuk-detail-options.mjs"
+      - "scripts/reconcile-table-qr-options.mjs"
+      - "scripts/sync-table-qr-options.mjs"
       - "scripts/translate-menu-data.mjs"
   schedule:
     - cron: "*/5 * * * *"
@@ -63,18 +65,21 @@ jobs:
       - name: Publish latest menu data for GitHub Pages
         env:
           CUKCUK_SECRET_KEY: ${{ secrets.CUKCUK_SECRET_KEY }}
-          CUKCUK_DETAIL_OUTPUT: ${{ runner.temp }}/cukcuk-target-details.json
+          PREVIOUS_MENU: ${{ runner.temp }}/previous-cukcuk-menu.json
+          IMPORTED_MENU: ${{ runner.temp }}/imported-cukcuk-menu.json
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_TRANSLATION_MODEL: gpt-5.6-terra
         shell: bash
         run: |
           mkdir -p data
+          cp data/cukcuk-menu.json "$PREVIOUS_MENU"
           curl --silent --show-error --fail \
             --output data/cukcuk-menu.json \
             "https://dabang-tablet-admin.kimsuhoe.chatgpt.site/api/cukcuk/menu"
           jq -e '.ok == true and .synced == true' data/cukcuk-menu.json >/dev/null
+          cp data/cukcuk-menu.json "$IMPORTED_MENU"
 
-          node <<'NODE'
+          if node <<'NODE'
           const crypto = require('node:crypto');
           const fs = require('node:fs');
 
@@ -267,70 +272,28 @@ jobs:
             }
             published.inventoryCandidateCount = published.menus.length;
 
-            const detailConfig = JSON.parse(fs.readFileSync('data/cukcuk-table-qr-layout.json', 'utf8')).detailOptionSources || {};
-            const details = [];
-            let qrConfig = null;
-            for (const [code, source] of Object.entries(detailConfig)) {
-              const matches = (published.menus || []).filter(menu => String(menu.cukcukCode || '').trim() === code);
-              if (matches.length !== 1) throw new Error(`detail option source ${code} resolved to ${matches.length} menus`);
-              const menuId = String(matches[0].id || matches[0].cukcukId || '');
-              if (source?.source === 'table-qr') {
-                if (!qrConfig) {
-                  const configResponse = await fetchWithRetry(`https://${domain}.cukcuk.vn/order-online/Config/GetConfig`, {
-                    headers: { Accept: 'application/json', Authorization: crypto.randomUUID() }
-                  });
-                  const configResult = await configResponse.json().catch(() => null);
-                  qrConfig = configResult?.Data || configResult;
-                  if (!configResponse.ok || !qrConfig?.Token || !qrConfig?.CompanyCode) {
-                    throw new Error('CUKCUK table QR configuration unavailable');
-                  }
-                }
-                const areaId = String(source.areaId || '').trim();
-                if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(areaId)) {
-                  throw new Error(`detail option source ${code} has an invalid table QR areaId`);
-                }
-                const detailUrl = new URL(`https://${domain}.cukcuk.vn${qrConfig.ApiUrl || '/cukapiv2/orderonline'}/api/InventoryItem/GetInventoryItemDetailByID`);
-                for (const [key, value] of Object.entries({
-                  inventoryItemID: menuId,
-                  bookingType: '1',
-                  qrID: '',
-                  branchID: branchId,
-                  parentBuffetID: '',
-                  areaID: areaId,
-                  companycode: qrConfig.CompanyCode
-                })) detailUrl.searchParams.set(key, value);
-                const detailResponse = await fetchWithRetry(detailUrl, {
-                  headers: { Accept: 'application/json', 'Content-Type': 'application/json', AuthorizationKey: qrConfig.Token }
-                });
-                const detailResult = await detailResponse.json().catch(() => null);
-                if (!detailResponse.ok || !detailResult?.Success || !detailResult.Data) {
-                  throw new Error(`table QR inventory detail unavailable for ${code}`);
-                }
-                details.push(detailResult.Data);
-                continue;
-              }
-              if (source?.source && source.source !== 'graph') {
-                throw new Error(`detail option source ${code} has unsupported source ${source.source}`);
-              }
-              const response = await fetchWithRetry(`https://graphapi.cukcuk.vn/api/v1/inventoryitems/detail/${encodeURIComponent(menuId)}`, { headers });
-              const result = await response.json().catch(() => null);
-              if (!response.ok || !result?.Success || !result.Data) throw new Error(`inventory detail unavailable for ${code}`);
-              details.push(result.Data);
-            }
-            if (!process.env.CUKCUK_DETAIL_OUTPUT) throw new Error('CUKCUK_DETAIL_OUTPUT is not configured.');
-            fs.writeFileSync(process.env.CUKCUK_DETAIL_OUTPUT, JSON.stringify({ details }, null, 2) + '\n');
             fs.writeFileSync('data/cukcuk-menu.json', JSON.stringify(published, null, 2) + '\n');
-            console.log(`CUKCUK inventory candidates ready: ${inventory.length} active rows, ${annotated} matched customer rows, ${appended} appended candidates, ${details.length} option details.`);
+            console.log(`CUKCUK inventory candidates ready: ${inventory.length} active rows, ${annotated} matched customer rows, ${appended} appended candidates.`);
           }
 
           syncTables().catch(error => {
             console.error(`CUKCUK table/inventory sync failed: ${error.message}`);
-            process.exitCode = 1;
+            process.exitCode = /request to graphapi\.cukcuk\.vn failed after 4 attempts/.test(error.message) ? 75 : 1;
           });
           NODE
 
-          node scripts/merge-cukcuk-detail-options.mjs data/cukcuk-menu.json data/cukcuk-table-qr-layout.json "$CUKCUK_DETAIL_OUTPUT"
-          node scripts/apply-table-qr-layout.mjs
+          then
+            export CUKCUK_GRAPH_FALLBACK=0
+          else
+            status=$?
+            if [ "$status" -ne 75 ]; then exit "$status"; fi
+            echo "::warning::Graph inventory/table refresh failed; verifying every previous product ID against live table QR before publishing options. Keeping the last verified table list."
+            cp "$PREVIOUS_MENU" data/cukcuk-menu.json
+            git show HEAD:data/cukcuk-tables.json > data/cukcuk-tables.json
+            export CUKCUK_GRAPH_FALLBACK=1
+          fi
+
+          node scripts/sync-table-qr-options.mjs data/cukcuk-menu.json data/cukcuk-table-qr-layout.json "$PREVIOUS_MENU" "$IMPORTED_MENU"
           node scripts/translate-menu-data.mjs
 
           git config user.name "github-actions[bot]"
