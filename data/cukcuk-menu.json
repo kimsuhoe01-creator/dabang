@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-23 15:16:23",
-    "finished_at": "2026-12-23 15:16:33",
+    "started_at": "2026-12-23 20:43:39",
+    "finished_at": "2026-12-23 20:43:46",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -1439,8 +1439,8 @@
       "categoryName": "다방치킨",
       "sourceName": "마니치 |Gà MANICHI|蒜香MANICHI炸鸡|MANICHI Garlic Chicken",
       "names": {
-        "ko": "마니치",
-        "vi": "Gà MANICHI sốt tỏi",
+        "ko": "마니치 마늘치킨",
+        "vi": "Gà sốt tỏi MANICHI",
         "zh": "蒜香MANICHI炸鸡",
         "en": "MANICHI Garlic Chicken"
       },
@@ -1536,7 +1536,7 @@
       "sourceName": "반반윙봉 | Gà cánh & đùi half-half | 半半鸡翅棒 | Half & half wing & drumstick",
       "names": {
         "ko": "반반 윙봉",
-        "vi": "Cánh và đùi gà nửa nửa",
+        "vi": "Cánh và đùi gà nửa này nửa kia",
         "zh": "双拼鸡翅翅根",
         "en": "Half-and-Half Wings & Drumettes"
       },
@@ -1723,7 +1723,7 @@
       "sourceName": "로제떡볶이  Rosé Tteokbokki 奶油辣酱年糕（Rosé酱） Tokbokki sốt kem cay (Rosé)",
       "names": {
         "ko": "로제 떡볶이",
-        "vi": "Tokbokki sốt rosé",
+        "vi": "Tokbokki sốt Rosé",
         "zh": "奶油辣酱炒年糕",
         "en": "Rosé Tteokbokki"
       },
@@ -2235,7 +2235,7 @@
       "sourceName": "리치골드 반반피자 / Rich Gold Half & Half Pizza / Rich Gold 边半半披萨 / Pizza nửa nửa viền Rich Gold",
       "names": {
         "ko": "리치골드 반반 피자",
-        "vi": "Pizza nửa nửa viền Rich Gold",
+        "vi": "Pizza nửa này nửa kia viền Rich Gold",
         "zh": "Rich Gold双拼披萨",
         "en": "Rich Gold Half-and-Half Pizza"
       },
@@ -2934,7 +2934,7 @@
       "sourceName": "사포로 블랙 생맥주/Sapporo Black Draft Beer 三宝乐黑啤 Bia đen tươi Sapporo",
       "names": {
         "ko": "사포로 블랙 생맥주",
-        "vi": "Bia đen tươi Sapporo",
+        "vi": "Bia tươi đen Sapporo",
         "zh": "三宝乐黑生啤酒",
         "en": "Sapporo Black Draft Beer"
       },
@@ -11882,9 +11882,9 @@
     "model": "gpt-5.6-terra",
     "status": "ready",
     "entityCount": 620,
-    "cacheHits": 567,
-    "translated": 53,
+    "cacheHits": 592,
+    "translated": 28,
     "pendingCount": 0,
-    "updatedAt": "2026-12-23T15:19:12.573Z"
+    "updatedAt": "2026-12-23T20:45:39.011Z"
   }
 }
