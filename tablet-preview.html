@@ -927,21 +927,22 @@ async function loadPublishedMenu(){
   if(preserveStructure)categories.sort((left,right)=>(savedCategoryOrder.get(left.id)??9999)-(savedCategoryOrder.get(right.id)??9999));
   const categoryNames=new Map(categories.map(category=>[category.id,category.name])),savedMenus=new Map((storedState?.menus||[]).filter(Boolean).map(menu=>[menu.id,menu]));
   const storedRows=preserveStructure&&Array.isArray(storedState?.templates)?storedState.templates:[],savedOptionTemplates=preserveStructure?storedOptionTemplates():[],savedTemplatesById=new Map(savedOptionTemplates.map(template=>[String(template.id),template]));
+  const authoritativeOptions=result.optionAudit?.source==='table-qr';
   const optionTemplates=(result.optionTemplates||[]).map(template=>{
    const saved=savedTemplatesById.get(String(template.id));
    const savedValues=new Map((saved?.values||[]).map(value=>[String(value.id),value]));
    const publishedValues=new Map((template.values||[]).map(value=>[String(value.id),value]));
-   if(saved?.customized)return{...saved,names:completeOptionNames(mergeLocalizedNames(saved.names,template.names)),values:(saved.values||[]).map((value,index)=>{const published=publishedValues.get(String(value.id));return{...value,names:completeOptionNames(mergeLocalizedNames(value.names,published?.names)),sortOrder:Number(value.sortOrder??index)||0}})};
-   return{...template,names:completeOptionNames(mergeLocalizedNames(saved?.names,template.names)),required:Boolean(template.required),minSelections:Boolean(template.required)?Math.max(1,Number(template.minSelections)||1):0,maxSelections:Math.max(1,Number(template.maxSelections)||1),values:(Array.isArray(template.values)?template.values:[]).filter(Boolean).map((value,index)=>{const previous=savedValues.get(String(value.id));return{...value,names:completeOptionNames(mergeLocalizedNames(previous?.names,value.names)),additionalPrice:Number(value.additionalPrice)||0,visible:value.visible!==false,sortOrder:Number(value.sortOrder??index)||0}})};
+   if(!authoritativeOptions&&saved?.customized)return{...saved,names:completeOptionNames(mergeLocalizedNames(saved.names,template.names)),values:(saved.values||[]).map((value,index)=>{const published=publishedValues.get(String(value.id));return{...value,names:completeOptionNames(mergeLocalizedNames(value.names,published?.names)),sortOrder:Number(value.sortOrder??index)||0}})};
+   return{...template,names:completeOptionNames(mergeLocalizedNames(authoritativeOptions&&!saved?.customized?null:saved?.names,template.names)),required:Boolean(template.required),minSelections:Boolean(template.required)?Math.max(1,Number(template.minSelections)||1):0,maxSelections:authoritativeOptions?Math.max(0,Number(template.maxSelections)||0):Math.max(1,Number(template.maxSelections)||1),values:(Array.isArray(template.values)?template.values:[]).filter(Boolean).map((value,index)=>{const previous=savedValues.get(String(value.id));return{...value,names:completeOptionNames(mergeLocalizedNames(authoritativeOptions&&!saved?.customized?null:previous?.names,value.names)),additionalPrice:Number(value.additionalPrice)||0,visible:value.visible!==false,sortOrder:Number(value.sortOrder??index)||0}})};
   });
-  const publishedTemplateIds=new Set(optionTemplates.map(template=>String(template.id)));for(const saved of savedOptionTemplates){if(saved.customized&&!publishedTemplateIds.has(String(saved.id))){optionTemplates.push(saved);publishedTemplateIds.add(String(saved.id))}}
+  const publishedTemplateIds=new Set(optionTemplates.map(template=>String(template.id)));for(const saved of savedOptionTemplates){if(!authoritativeOptions&&saved.customized&&!publishedTemplateIds.has(String(saved.id))){optionTemplates.push(saved);publishedTemplateIds.add(String(saved.id))}}
   const availableTemplateIds=new Set(optionTemplates.map(template=>String(template.id)));
   const savedMenuOrder=new Map((preserveStructure?storedState?.menus||[]:[]).map((menu,index)=>[menu?.id,index]));
   const menus=result.menus.map((item,index)=>{
    const saved=savedMenus.get(item.id),savedCategory=preserveStructure&&saved?.categoryEdited&&categories.some(category=>category.name===saved.cat)?saved.cat:null;
    const publishedTemplateIds=(item.optionTemplateIds||[]).map(String);
    let optionTemplateIds=publishedTemplateIds;
-   if(preserveStructure&&saved?.optionsEdited&&Array.isArray(saved.templateIds)){
+   if(!authoritativeOptions&&preserveStructure&&saved?.optionsEdited&&Array.isArray(saved.templateIds)){
     if(!saved.templateIds.length)optionTemplateIds=[];
     else{const candidates=saved.templateIds.map(ref=>typeof ref==='number'?storedRows[ref]?.[6]:ref).filter(Boolean).map(String),resolved=candidates.filter(id=>availableTemplateIds.has(id));optionTemplateIds=resolved.length?resolved:publishedTemplateIds}
    }

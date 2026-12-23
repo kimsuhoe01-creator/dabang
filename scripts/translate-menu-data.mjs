@@ -52,6 +52,12 @@ let cacheHits = 0;
 for (const entity of entities) {
   entity.fingerprint = entityFingerprint(entity);
   const saved = cache.items[entity.key];
+  if (published.optionAudit?.source === 'table-qr' && entity.kind.startsWith('option ') &&
+      LANGUAGES.every(code => entity.currentNames[code]) && new Set(Object.values(entity.currentNames)).size > 1) {
+    cache.items[entity.key] = { fingerprint: entity.fingerprint, sourceName: entity.sourceName, names: entity.currentNames, updatedAt: saved?.updatedAt || new Date().toISOString() };
+    cacheHits++;
+    continue;
+  }
   if (saved?.fingerprint === entity.fingerprint && LANGUAGES.every(code => String(saved.names?.[code] || '').trim())) {
     entity.apply(cleanNames(saved.names));
     cacheHits++;

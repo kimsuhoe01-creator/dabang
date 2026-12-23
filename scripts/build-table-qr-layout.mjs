@@ -56,6 +56,7 @@ export function buildTableQrConfig(snapshot, existingConfig = {}) {
   const menuSubtitleOverrides = clone(existingConfig?.menuSubtitleOverrides);
   const menuOptionOverrides = clone(existingConfig?.menuOptionOverrides);
   const detailOptionSources = clone(existingConfig?.detailOptionSources);
+  const optionVisibilityExceptions = clone(existingConfig?.optionVisibilityExceptions);
   const activeCategories = (snapshot.categories || [])
     .filter(category => category.active && !category.hidden)
     .slice()
@@ -110,7 +111,8 @@ export function buildTableQrConfig(snapshot, existingConfig = {}) {
     menuNameOverrides: menuNameOverrides || null,
     menuSubtitleOverrides: menuSubtitleOverrides || null,
     menuOptionOverrides: menuOptionOverrides || null,
-    detailOptionSources: detailOptionSources || null
+    detailOptionSources: detailOptionSources || null,
+    optionVisibilityExceptions: optionVisibilityExceptions || null
   };
   const fingerprint = crypto.createHash('sha256').update(JSON.stringify(fingerprintSource)).digest('hex').slice(0, 12);
   const capturedDate = String(snapshot.extractedAt || '').slice(0, 10) || 'undated';
@@ -133,6 +135,7 @@ export function buildTableQrConfig(snapshot, existingConfig = {}) {
   if (menuSubtitleOverrides) config.menuSubtitleOverrides = menuSubtitleOverrides;
   if (menuOptionOverrides) config.menuOptionOverrides = menuOptionOverrides;
   if (detailOptionSources) config.detailOptionSources = detailOptionSources;
+  if (optionVisibilityExceptions) config.optionVisibilityExceptions = optionVisibilityExceptions;
   return config;
 }
 
