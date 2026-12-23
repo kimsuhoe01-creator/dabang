@@ -52,7 +52,8 @@ function selectPrior(group, previous, used) {
   return candidates.sort((a, b) => score(b) - score(a))[0];
 }
 
-function groupNames(group, prior, values) {
+function groupNames(group, prior, values, code) {
+  if (code === 'ᄎ CC KCC' && values.length === 1) return { ko: '밥 추가', vi: 'Thêm cơm', zh: '加米饭', en: 'Add rice' };
   if (prior) return prior.names;
   if (values.length === 1) return fullNames(values[0].names, group.sourceName);
   if (group.sourceName === '화덕통닭옵션') return { ko: '화덕통닭 맛 선택', vi: 'Chọn vị gà nướng lò củi', zh: '选择窑烤鸡口味', en: 'Wood-fired chicken flavor' };
@@ -159,7 +160,7 @@ export function reconcileTableQrOptions(candidateInput, config, detailInput, pre
       }
       const template = {
         id, sourceGroupId: group.sourceGroupId, sourceName: prior?.sourceName || group.sourceName,
-        names: groupNames(group, prior, values), required: group.required && visibleCount > 0,
+        names: groupNames(group, prior, values, code), required: group.required && visibleCount > 0,
         minSelections: group.required ? 1 : 0, maxSelections: sourceMax,
         revision: 1, values, menuIds: []
       };
