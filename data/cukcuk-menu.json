@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-23 20:43:39",
-    "finished_at": "2026-12-23 20:43:46",
+    "started_at": "2026-12-24 00:50:18",
+    "finished_at": "2026-12-24 00:50:28",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -1723,7 +1723,7 @@
       "sourceName": "로제떡볶이  Rosé Tteokbokki 奶油辣酱年糕（Rosé酱） Tokbokki sốt kem cay (Rosé)",
       "names": {
         "ko": "로제 떡볶이",
-        "vi": "Tokbokki sốt Rosé",
+        "vi": "Tokbokki sốt kem cay Rosé",
         "zh": "奶油辣酱炒年糕",
         "en": "Rosé Tteokbokki"
       },
@@ -11882,9 +11882,9 @@
     "model": "gpt-5.6-terra",
     "status": "ready",
     "entityCount": 620,
-    "cacheHits": 592,
-    "translated": 28,
+    "cacheHits": 608,
+    "translated": 12,
     "pendingCount": 0,
-    "updatedAt": "2026-12-23T20:45:39.011Z"
+    "updatedAt": "2026-12-24T00:53:10.894Z"
   }
 }
