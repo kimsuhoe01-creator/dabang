@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-26 19:45:50",
-    "finished_at": "2026-12-26 19:45:57",
+    "started_at": "2026-12-26 23:01:46",
+    "finished_at": "2026-12-26 23:01:52",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -3518,6 +3518,460 @@
       ]
     },
     {
+      "id": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
+      "sourceGroupId": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
+      "sourceName": "치킨선택",
+      "names": {
+        "ko": "치킨 선택",
+        "vi": "Chọn gà",
+        "zh": "选择炸鸡",
+        "en": "Choose Chicken"
+      },
+      "required": true,
+      "minSelections": 1,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "5da7b878-3bf7-4557-ba06-32020a39ffd1",
+          "sourceName": "마니치 치킨|Gà MANICHI|蒜香MANICHI炸鸡|MANICHI Garlic Chicken.",
+          "names": {
+            "ko": "마니치 치킨",
+            "vi": "Gà MANICHI",
+            "zh": "蒜香MANICHI炸鸡",
+            "en": "MANICHI Garlic Chicken"
+          },
+          "receiptNames": {
+            "ko": "마니치 치킨",
+            "vi": "Gà MANICHI"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "a4eb6972-30d0-4b33-bb74-34140ec3c70f",
+          "sourceName": "파닭/Green Onion Chicken /葱香炸鸡(芥末酱)/Gà hành lá (sốt mù tạt).",
+          "names": {
+            "ko": "파닭",
+            "vi": "Gà hành lá sốt mù tạt",
+            "zh": "葱香炸鸡(芥末酱)",
+            "en": "Green Onion Chicken"
+          },
+          "receiptNames": {
+            "ko": "파닭",
+            "vi": "Gà hành lá sốt mù tạt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "45fd300a-5e33-4808-b672-467a591fbd2c",
+          "sourceName": "스노윙치킨 / Gà phủ bột phô mai / 雪花芝士粉炸鸡 / Snowing Cheese Powder Chicken.",
+          "names": {
+            "ko": "스노윙치킨",
+            "vi": "Gà phủ bột phô mai",
+            "zh": "芝士粉炸鸡",
+            "en": "Cheese Powder Chicken"
+          },
+          "receiptNames": {
+            "ko": "스노윙치킨",
+            "vi": "Gà phủ bột phô mai"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "a1692666-805d-4b50-bc70-494e596d5079",
+          "sourceName": "슈프림/Supreme Sauce Chicken /至尊酱鸡 /Gà sốt supreme.",
+          "names": {
+            "ko": "슈프림 치킨",
+            "vi": "Gà sốt Supreme",
+            "zh": "至尊酱鸡",
+            "en": "Supreme Sauce Chicken"
+          },
+          "receiptNames": {
+            "ko": "슈프림 치킨",
+            "vi": "Gà sốt Supreme"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "9451c3d2-1ec7-4e62-8c6b-52684a5b205f",
+          "sourceName": "매운양념/Hot & Spicy Chicken/韩式辣酱炸鸡/Gà sốt cay HQ.",
+          "names": {
+            "ko": "매운 양념치킨",
+            "vi": "Gà sốt cay Hàn Quốc",
+            "zh": "韩式辣酱炸鸡",
+            "en": "Hot & Spicy Chicken"
+          },
+          "receiptNames": {
+            "ko": "매운 양념치킨",
+            "vi": "Gà sốt cay Hàn Quốc"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "364f50ef-8710-41ac-9e4c-73209d7a4c89",
+          "sourceName": "고추마늘간장./Garlic Soy Chicken/辣椒蒜酱鸡 /Gà sốt xì dầu tỏi ớt",
+          "names": {
+            "ko": "고추마늘간장치킨",
+            "vi": "Gà sốt xì dầu tỏi ớt",
+            "zh": "辣椒蒜酱鸡",
+            "en": "Garlic Soy Chicken"
+          },
+          "receiptNames": {
+            "ko": "고추마늘간장치킨",
+            "vi": "Gà sốt xì dầu tỏi ớt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "9b8f3856-60ff-4d08-b111-9e87ea20e22e",
+          "sourceName": "후라이드/Fried Chicken /无骨炸鸡腿 /không sốt",
+          "names": {
+            "ko": "후라이드 치킨",
+            "vi": "Gà rán không sốt",
+            "zh": "原味炸鸡",
+            "en": "Fried Chicken"
+          },
+          "receiptNames": {
+            "ko": "후라이드 치킨",
+            "vi": "Gà rán không sốt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 6
+        },
+        {
+          "id": "641303df-1c29-4e1d-bc2b-de7ce53a43db",
+          "sourceName": "스리라차 어니언/ Sriracha Onion Chicken/ 洋葱奶酱炸鸡 /Gà sốt kem hành",
+          "names": {
+            "ko": "스리라차 어니언 치킨",
+            "vi": "Gà sốt kem hành Sriracha",
+            "zh": "斯里拉差洋葱奶油炸鸡",
+            "en": "Sriracha Onion Chicken"
+          },
+          "receiptNames": {
+            "ko": "스리라차 어니언 치킨",
+            "vi": "Gà sốt kem hành Sriracha"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 7
+        },
+        {
+          "id": "2fa8c6f6-67da-4899-9c03-df65847fa67b",
+          "sourceName": "양념/Sweet & Spicy Chicken /韩式甜酱炸鸡 /Gà sốt ngọt HQ",
+          "names": {
+            "ko": "양념 치킨",
+            "vi": "Gà sốt ngọt kiểu Hàn",
+            "zh": "韩式甜酱炸鸡",
+            "en": "Sweet & Spicy Chicken"
+          },
+          "receiptNames": {
+            "ko": "양념 치킨",
+            "vi": "Gà sốt ngọt kiểu Hàn"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 8
+        },
+        {
+          "id": "a6629165-2c6e-4717-945f-efa07046c100",
+          "sourceName": "핫후라이드 | Gà rán cay | 辣味炸鸡 | Hot Fried Chicken.",
+          "names": {
+            "ko": "핫후라이드 치킨",
+            "vi": "Gà rán cay",
+            "zh": "辣味炸鸡",
+            "en": "Hot Fried Chicken"
+          },
+          "receiptNames": {
+            "ko": "핫후라이드 치킨",
+            "vi": "Gà rán cay"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 9
+        }
+      ],
+      "menuIds": [
+        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:4c90727b-0406-4177-a8c6-42394fa69f56",
+      "sourceGroupId": "4c90727b-0406-4177-a8c6-42394fa69f56",
+      "sourceName": "떡볶이 선택 | Chọn tokbokki | 选择炒年糕 | Choose tteokbokki",
+      "names": {
+        "ko": "떡볶이 선택",
+        "vi": "Chọn tokbokki",
+        "zh": "选择炒年糕",
+        "en": "Choose Tteokbokki"
+      },
+      "required": true,
+      "minSelections": 1,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "4ebaf633-328d-4d41-af17-da9d3db10800",
+          "sourceName": "달달떡볶이/Sweet Tteokbokki /甜味辣炒年糕 /Tokbokki vị ngọt",
+          "names": {
+            "ko": "달달한 떡볶이",
+            "vi": "Tokbokki vị ngọt",
+            "zh": "甜味炒年糕",
+            "en": "Sweet Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 떡볶이",
+            "vi": "Tokbokki vị ngọt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "7500e3bf-03c9-486c-b995-60375ac1b40e",
+          "sourceName": "매운떡볶이/Spicy Tteokbokki /辣味辣炒年糕 /Tokbokki vị cay",
+          "names": {
+            "ko": "매운 떡볶이",
+            "vi": "Tokbokki cay",
+            "zh": "辣味炒年糕",
+            "en": "Spicy Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "매운 떡볶이",
+            "vi": "Tokbokki cay"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "7f58814c-27d6-4462-92ee-5524ac83139f",
+          "sourceName": "라볶이(달달)/Sweet Rabokki /甜味辣炒年糕拉面 /Mì Tokbokki vị ngọt",
+          "names": {
+            "ko": "달달한 라볶이",
+            "vi": "Rabokki vị ngọt",
+            "zh": "甜味拉面炒年糕",
+            "en": "Sweet Rabokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 라볶이",
+            "vi": "Rabokki vị ngọt"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "9216a4e8-c9cc-4edd-a798-2d43ea86cfc9",
+          "sourceName": "라볶이(매운)/Spicy Rabokki /辣味辣炒年糕拉面 /Mì Tokbokki vị cay",
+          "names": {
+            "ko": "매운 라볶이",
+            "vi": "Rabokki cay",
+            "zh": "辣味拉面炒年糕",
+            "en": "Spicy Rabokki"
+          },
+          "receiptNames": {
+            "ko": "매운 라볶이",
+            "vi": "Rabokki cay"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "2c0c5c37-3b68-45ca-a389-85263b98b4a1",
+          "sourceName": "가래떡 떡볶이(달달) /Sweet Garaetteok Tteokbokki /甜味粗年糕炒年糕 /(T09KC)Tokbokki bánh gạo to vị ngọt",
+          "names": {
+            "ko": "달달한 가래떡 떡볶이",
+            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt",
+            "zh": "甜味条状年糕炒年糕",
+            "en": "Sweet Garaetteok Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 가래떡 떡볶이",
+            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "0000a2d5-0343-4560-b3c6-3c2cd356c326",
+          "sourceName": "가래떡 떡볶이(매운)./Spicy Garaetteok Tteokbokki/辣味粗年糕炒年糕 /Tokbokki bánh gạo to vị cay",
+          "names": {
+            "ko": "매운 가래떡 떡볶이",
+            "vi": "Tokbokki bánh gạo dài cay",
+            "zh": "辣味条状年糕炒年糕",
+            "en": "Spicy Garaetteok Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "매운 가래떡 떡볶이",
+            "vi": "Tokbokki bánh gạo dài cay"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "8a128245-102f-426d-8aed-47bf5684da06",
+          "sourceName": "로제Rosé Tteokbokki /奶油辣酱年糕(Rosé酱/Tokbokki sốt kem cay (sốt Rosé)",
+          "names": {
+            "ko": "로제 떡볶이",
+            "vi": "Tokbokki sốt Rosé",
+            "zh": "玫瑰奶油炒年糕",
+            "en": "Rosé Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "로제 떡볶이",
+            "vi": "Tokbokki sốt Rosé"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 6
+        }
+      ],
+      "menuIds": [
+        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:5197c337-535f-4e91-b7d1-26029a4b9222",
+      "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
+      "sourceName": "가래떡",
+      "names": {
+        "ko": "가래떡",
+        "vi": "Bánh gạo dài",
+        "zh": "条状年糕",
+        "en": "Garaetteok"
+      },
+      "required": true,
+      "minSelections": 1,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "46629e10-3368-48e5-b1b0-2322b55c73cc",
+          "sourceName": "안잘라 | Không cắt",
+          "names": {
+            "ko": "자르지 않음",
+            "vi": "Không cắt",
+            "zh": "不切",
+            "en": "Uncut"
+          },
+          "receiptNames": {
+            "ko": "자르지 않음",
+            "vi": "Không cắt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "dcbfb96c-d5bc-460d-9abc-7c07205d9828",
+          "sourceName": "잘라 | Cắt",
+          "names": {
+            "ko": "자르기",
+            "vi": "Cắt",
+            "zh": "切开",
+            "en": "Cut"
+          },
+          "receiptNames": {
+            "ko": "자르기",
+            "vi": "Cắt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 1
+        }
+      ],
+      "menuIds": [
+        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:d7fcbd85-9fb6-40db-872a-8275dce401ed",
+      "sourceGroupId": "d7fcbd85-9fb6-40db-872a-8275dce401ed",
+      "sourceName": "떡볶이토핑|Topping cho tokbokki|炒年糕配料|Tteokbokki Topping",
+      "names": {
+        "ko": "떡볶이 토핑",
+        "vi": "Topping tokbokki",
+        "zh": "炒年糕配料",
+        "en": "Tteokbokki Toppings"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 3,
+      "revision": 1,
+      "values": [
+        {
+          "id": "ea48c49b-bc23-4c78-a36c-253268eeca3c",
+          "sourceName": "삶은계란1개 추가 | Thêm (1) trứng luộc",
+          "names": {
+            "ko": "삶은 계란 1개 추가",
+            "vi": "Thêm 1 trứng luộc",
+            "zh": "加1个煮鸡蛋",
+            "en": "Add 1 Boiled Egg"
+          },
+          "receiptNames": {
+            "ko": "삶은 계란 1개 추가",
+            "vi": "Thêm 1 trứng luộc"
+          },
+          "additionalPrice": 10800,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "c9892d57-fe28-488e-8f58-9cfb0ddf046f",
+          "sourceName": "모짜렐라 치즈 | Phô mai Mozzarella | 马苏里拉奶酪 | Mozzarella cheese",
+          "names": {
+            "ko": "모짜렐라 치즈",
+            "vi": "Phô mai Mozzarella",
+            "zh": "马苏里拉奶酪",
+            "en": "Mozzarella Cheese"
+          },
+          "receiptNames": {
+            "ko": "모짜렐라 치즈",
+            "vi": "Phô mai Mozzarella"
+          },
+          "additionalPrice": 54000,
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "f93598c2-af74-45a7-9475-47d5fbec03f4",
+          "sourceName": "2 Cheddar | 체다치즈 2장",
+          "names": {
+            "ko": "체다치즈 2장",
+            "vi": "2 lát phô mai Cheddar",
+            "zh": "2片切达奶酪",
+            "en": "2 Cheddar Slices"
+          },
+          "receiptNames": {
+            "ko": "체다치즈 2장",
+            "vi": "2 Cheddar"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 2
+        }
+      ],
+      "menuIds": [
+        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
+      ]
+    },
+    {
       "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:4c90727b-0406-4177-a8c6-42394fa69f56",
       "sourceGroupId": "4c90727b-0406-4177-a8c6-42394fa69f56",
       "sourceName": "떡볶이 선택 | Chọn tokbokki | 选择炒年糕 | Choose tteokbokki",
@@ -5079,460 +5533,6 @@
       ],
       "menuIds": [
         "718a9af3-056b-44ee-b833-04cab90d1e9f"
-      ]
-    },
-    {
-      "id": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
-      "sourceGroupId": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
-      "sourceName": "치킨선택",
-      "names": {
-        "ko": "치킨 선택",
-        "vi": "Chọn gà",
-        "zh": "选择炸鸡",
-        "en": "Choose Chicken"
-      },
-      "required": true,
-      "minSelections": 1,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "5da7b878-3bf7-4557-ba06-32020a39ffd1",
-          "sourceName": "마니치 치킨|Gà MANICHI|蒜香MANICHI炸鸡|MANICHI Garlic Chicken.",
-          "names": {
-            "ko": "마니치 치킨",
-            "vi": "Gà MANICHI",
-            "zh": "蒜香MANICHI炸鸡",
-            "en": "MANICHI Garlic Chicken"
-          },
-          "receiptNames": {
-            "ko": "마니치 치킨",
-            "vi": "Gà MANICHI"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "a4eb6972-30d0-4b33-bb74-34140ec3c70f",
-          "sourceName": "파닭/Green Onion Chicken /葱香炸鸡(芥末酱)/Gà hành lá (sốt mù tạt).",
-          "names": {
-            "ko": "파닭",
-            "vi": "Gà hành lá sốt mù tạt",
-            "zh": "葱香炸鸡(芥末酱)",
-            "en": "Green Onion Chicken"
-          },
-          "receiptNames": {
-            "ko": "파닭",
-            "vi": "Gà hành lá sốt mù tạt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "45fd300a-5e33-4808-b672-467a591fbd2c",
-          "sourceName": "스노윙치킨 / Gà phủ bột phô mai / 雪花芝士粉炸鸡 / Snowing Cheese Powder Chicken.",
-          "names": {
-            "ko": "스노윙치킨",
-            "vi": "Gà phủ bột phô mai",
-            "zh": "芝士粉炸鸡",
-            "en": "Cheese Powder Chicken"
-          },
-          "receiptNames": {
-            "ko": "스노윙치킨",
-            "vi": "Gà phủ bột phô mai"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 2
-        },
-        {
-          "id": "a1692666-805d-4b50-bc70-494e596d5079",
-          "sourceName": "슈프림/Supreme Sauce Chicken /至尊酱鸡 /Gà sốt supreme.",
-          "names": {
-            "ko": "슈프림 치킨",
-            "vi": "Gà sốt Supreme",
-            "zh": "至尊酱鸡",
-            "en": "Supreme Sauce Chicken"
-          },
-          "receiptNames": {
-            "ko": "슈프림 치킨",
-            "vi": "Gà sốt Supreme"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 3
-        },
-        {
-          "id": "9451c3d2-1ec7-4e62-8c6b-52684a5b205f",
-          "sourceName": "매운양념/Hot & Spicy Chicken/韩式辣酱炸鸡/Gà sốt cay HQ.",
-          "names": {
-            "ko": "매운 양념치킨",
-            "vi": "Gà sốt cay Hàn Quốc",
-            "zh": "韩式辣酱炸鸡",
-            "en": "Hot & Spicy Chicken"
-          },
-          "receiptNames": {
-            "ko": "매운 양념치킨",
-            "vi": "Gà sốt cay Hàn Quốc"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 4
-        },
-        {
-          "id": "364f50ef-8710-41ac-9e4c-73209d7a4c89",
-          "sourceName": "고추마늘간장./Garlic Soy Chicken/辣椒蒜酱鸡 /Gà sốt xì dầu tỏi ớt",
-          "names": {
-            "ko": "고추마늘간장치킨",
-            "vi": "Gà sốt xì dầu tỏi ớt",
-            "zh": "辣椒蒜酱鸡",
-            "en": "Garlic Soy Chicken"
-          },
-          "receiptNames": {
-            "ko": "고추마늘간장치킨",
-            "vi": "Gà sốt xì dầu tỏi ớt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 5
-        },
-        {
-          "id": "9b8f3856-60ff-4d08-b111-9e87ea20e22e",
-          "sourceName": "후라이드/Fried Chicken /无骨炸鸡腿 /không sốt",
-          "names": {
-            "ko": "후라이드 치킨",
-            "vi": "Gà rán không sốt",
-            "zh": "原味炸鸡",
-            "en": "Fried Chicken"
-          },
-          "receiptNames": {
-            "ko": "후라이드 치킨",
-            "vi": "Gà rán không sốt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 6
-        },
-        {
-          "id": "641303df-1c29-4e1d-bc2b-de7ce53a43db",
-          "sourceName": "스리라차 어니언/ Sriracha Onion Chicken/ 洋葱奶酱炸鸡 /Gà sốt kem hành",
-          "names": {
-            "ko": "스리라차 어니언 치킨",
-            "vi": "Gà sốt kem hành Sriracha",
-            "zh": "斯里拉差洋葱奶油炸鸡",
-            "en": "Sriracha Onion Chicken"
-          },
-          "receiptNames": {
-            "ko": "스리라차 어니언 치킨",
-            "vi": "Gà sốt kem hành Sriracha"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 7
-        },
-        {
-          "id": "2fa8c6f6-67da-4899-9c03-df65847fa67b",
-          "sourceName": "양념/Sweet & Spicy Chicken /韩式甜酱炸鸡 /Gà sốt ngọt HQ",
-          "names": {
-            "ko": "양념 치킨",
-            "vi": "Gà sốt ngọt kiểu Hàn",
-            "zh": "韩式甜酱炸鸡",
-            "en": "Sweet & Spicy Chicken"
-          },
-          "receiptNames": {
-            "ko": "양념 치킨",
-            "vi": "Gà sốt ngọt kiểu Hàn"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 8
-        },
-        {
-          "id": "a6629165-2c6e-4717-945f-efa07046c100",
-          "sourceName": "핫후라이드 | Gà rán cay | 辣味炸鸡 | Hot Fried Chicken.",
-          "names": {
-            "ko": "핫후라이드 치킨",
-            "vi": "Gà rán cay",
-            "zh": "辣味炸鸡",
-            "en": "Hot Fried Chicken"
-          },
-          "receiptNames": {
-            "ko": "핫후라이드 치킨",
-            "vi": "Gà rán cay"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 9
-        }
-      ],
-      "menuIds": [
-        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:4c90727b-0406-4177-a8c6-42394fa69f56",
-      "sourceGroupId": "4c90727b-0406-4177-a8c6-42394fa69f56",
-      "sourceName": "떡볶이 선택 | Chọn tokbokki | 选择炒年糕 | Choose tteokbokki",
-      "names": {
-        "ko": "떡볶이 선택",
-        "vi": "Chọn tokbokki",
-        "zh": "选择炒年糕",
-        "en": "Choose Tteokbokki"
-      },
-      "required": true,
-      "minSelections": 1,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "4ebaf633-328d-4d41-af17-da9d3db10800",
-          "sourceName": "달달떡볶이/Sweet Tteokbokki /甜味辣炒年糕 /Tokbokki vị ngọt",
-          "names": {
-            "ko": "달달한 떡볶이",
-            "vi": "Tokbokki vị ngọt",
-            "zh": "甜味炒年糕",
-            "en": "Sweet Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 떡볶이",
-            "vi": "Tokbokki vị ngọt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "7500e3bf-03c9-486c-b995-60375ac1b40e",
-          "sourceName": "매운떡볶이/Spicy Tteokbokki /辣味辣炒年糕 /Tokbokki vị cay",
-          "names": {
-            "ko": "매운 떡볶이",
-            "vi": "Tokbokki cay",
-            "zh": "辣味炒年糕",
-            "en": "Spicy Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "매운 떡볶이",
-            "vi": "Tokbokki cay"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "7f58814c-27d6-4462-92ee-5524ac83139f",
-          "sourceName": "라볶이(달달)/Sweet Rabokki /甜味辣炒年糕拉面 /Mì Tokbokki vị ngọt",
-          "names": {
-            "ko": "달달한 라볶이",
-            "vi": "Rabokki vị ngọt",
-            "zh": "甜味拉面炒年糕",
-            "en": "Sweet Rabokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 라볶이",
-            "vi": "Rabokki vị ngọt"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 2
-        },
-        {
-          "id": "9216a4e8-c9cc-4edd-a798-2d43ea86cfc9",
-          "sourceName": "라볶이(매운)/Spicy Rabokki /辣味辣炒年糕拉面 /Mì Tokbokki vị cay",
-          "names": {
-            "ko": "매운 라볶이",
-            "vi": "Rabokki cay",
-            "zh": "辣味拉面炒年糕",
-            "en": "Spicy Rabokki"
-          },
-          "receiptNames": {
-            "ko": "매운 라볶이",
-            "vi": "Rabokki cay"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 3
-        },
-        {
-          "id": "2c0c5c37-3b68-45ca-a389-85263b98b4a1",
-          "sourceName": "가래떡 떡볶이(달달) /Sweet Garaetteok Tteokbokki /甜味粗年糕炒年糕 /(T09KC)Tokbokki bánh gạo to vị ngọt",
-          "names": {
-            "ko": "달달한 가래떡 떡볶이",
-            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt",
-            "zh": "甜味条状年糕炒年糕",
-            "en": "Sweet Garaetteok Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 가래떡 떡볶이",
-            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 4
-        },
-        {
-          "id": "0000a2d5-0343-4560-b3c6-3c2cd356c326",
-          "sourceName": "가래떡 떡볶이(매운)./Spicy Garaetteok Tteokbokki/辣味粗年糕炒年糕 /Tokbokki bánh gạo to vị cay",
-          "names": {
-            "ko": "매운 가래떡 떡볶이",
-            "vi": "Tokbokki bánh gạo dài cay",
-            "zh": "辣味条状年糕炒年糕",
-            "en": "Spicy Garaetteok Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "매운 가래떡 떡볶이",
-            "vi": "Tokbokki bánh gạo dài cay"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 5
-        },
-        {
-          "id": "8a128245-102f-426d-8aed-47bf5684da06",
-          "sourceName": "로제Rosé Tteokbokki /奶油辣酱年糕(Rosé酱/Tokbokki sốt kem cay (sốt Rosé)",
-          "names": {
-            "ko": "로제 떡볶이",
-            "vi": "Tokbokki sốt Rosé",
-            "zh": "玫瑰奶油炒年糕",
-            "en": "Rosé Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "로제 떡볶이",
-            "vi": "Tokbokki sốt Rosé"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 6
-        }
-      ],
-      "menuIds": [
-        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:5197c337-535f-4e91-b7d1-26029a4b9222",
-      "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
-      "sourceName": "가래떡",
-      "names": {
-        "ko": "가래떡",
-        "vi": "Bánh gạo dài",
-        "zh": "条状年糕",
-        "en": "Garaetteok"
-      },
-      "required": true,
-      "minSelections": 1,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "46629e10-3368-48e5-b1b0-2322b55c73cc",
-          "sourceName": "안잘라 | Không cắt",
-          "names": {
-            "ko": "자르지 않음",
-            "vi": "Không cắt",
-            "zh": "不切",
-            "en": "Uncut"
-          },
-          "receiptNames": {
-            "ko": "자르지 않음",
-            "vi": "Không cắt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "dcbfb96c-d5bc-460d-9abc-7c07205d9828",
-          "sourceName": "잘라 | Cắt",
-          "names": {
-            "ko": "자르기",
-            "vi": "Cắt",
-            "zh": "切开",
-            "en": "Cut"
-          },
-          "receiptNames": {
-            "ko": "자르기",
-            "vi": "Cắt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 1
-        }
-      ],
-      "menuIds": [
-        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:57ef6bb8-37f3-4296-b1c5-3e24412c2af9:d7fcbd85-9fb6-40db-872a-8275dce401ed",
-      "sourceGroupId": "d7fcbd85-9fb6-40db-872a-8275dce401ed",
-      "sourceName": "떡볶이토핑|Topping cho tokbokki|炒年糕配料|Tteokbokki Topping",
-      "names": {
-        "ko": "떡볶이 토핑",
-        "vi": "Topping tokbokki",
-        "zh": "炒年糕配料",
-        "en": "Tteokbokki Toppings"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 3,
-      "revision": 1,
-      "values": [
-        {
-          "id": "ea48c49b-bc23-4c78-a36c-253268eeca3c",
-          "sourceName": "삶은계란1개 추가 | Thêm (1) trứng luộc",
-          "names": {
-            "ko": "삶은 계란 1개 추가",
-            "vi": "Thêm 1 trứng luộc",
-            "zh": "加1个煮鸡蛋",
-            "en": "Add 1 Boiled Egg"
-          },
-          "receiptNames": {
-            "ko": "삶은 계란 1개 추가",
-            "vi": "Thêm 1 trứng luộc"
-          },
-          "additionalPrice": 10800,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "c9892d57-fe28-488e-8f58-9cfb0ddf046f",
-          "sourceName": "모짜렐라 치즈 | Phô mai Mozzarella | 马苏里拉奶酪 | Mozzarella cheese",
-          "names": {
-            "ko": "모짜렐라 치즈",
-            "vi": "Phô mai Mozzarella",
-            "zh": "马苏里拉奶酪",
-            "en": "Mozzarella Cheese"
-          },
-          "receiptNames": {
-            "ko": "모짜렐라 치즈",
-            "vi": "Phô mai Mozzarella"
-          },
-          "additionalPrice": 54000,
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "f93598c2-af74-45a7-9475-47d5fbec03f4",
-          "sourceName": "2 Cheddar | 체다치즈 2장",
-          "names": {
-            "ko": "체다치즈 2장",
-            "vi": "2 lát phô mai Cheddar",
-            "zh": "2片切达奶酪",
-            "en": "2 Cheddar Slices"
-          },
-          "receiptNames": {
-            "ko": "체다치즈 2장",
-            "vi": "2 Cheddar"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 2
-        }
-      ],
-      "menuIds": [
-        "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
       ]
     },
     {
@@ -9144,6 +9144,81 @@
       ]
     },
     {
+      "id": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
+      "sourceGroupId": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
+      "sourceName": "로스트순살옵션",
+      "names": {
+        "ko": "로스트 순살 옵션",
+        "vi": "Tùy chọn gà nướng không xương",
+        "zh": "烤鸡去骨选项",
+        "en": "Roasted Boneless Chicken Option"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "20ad5505-cce4-42d3-a086-7616f38f5b05",
+          "sourceName": "순살로 변경|Đổi sang gà không xương",
+          "names": {
+            "ko": "순살로 변경",
+            "vi": "Đổi sang gà không xương",
+            "zh": "换成无骨鸡",
+            "en": "Change to Boneless Chicken"
+          },
+          "receiptNames": {
+            "ko": "순살로 변경",
+            "vi": "Đổi sang gà không xương"
+          },
+          "additionalPrice": 43200,
+          "visible": true,
+          "sortOrder": 0
+        }
+      ],
+      "menuIds": [
+        "c92bb30f-12ac-4c63-84cd-5040166c3833",
+        "b7a6075c-130d-42ea-a474-386dc480ae3a"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:c92bb30f-12ac-4c63-84cd-5040166c3833:00000000-0000-0000-0000-000000000000",
+      "sourceGroupId": "00000000-0000-0000-0000-000000000000",
+      "sourceName": "Khác",
+      "names": {
+        "ko": "반마리추가",
+        "vi": "Thêm nửa con",
+        "zh": "半只鸡追加",
+        "en": "Half Chicken Add-on"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 0,
+      "revision": 1,
+      "values": [
+        {
+          "id": "2e010d2c-3c48-443f-87c1-d17fa30c521a",
+          "sourceName": "반마리추가 | Thêm nửa con | 半只鸡追加 | Half Chicken Add-on",
+          "names": {
+            "ko": "반마리추가",
+            "vi": "Thêm nửa con",
+            "zh": "半只鸡追加",
+            "en": "Half Chicken Add-on"
+          },
+          "receiptNames": {
+            "ko": "반마리추가",
+            "vi": "Thêm nửa con"
+          },
+          "additionalPrice": 151200,
+          "visible": false,
+          "sortOrder": 0
+        }
+      ],
+      "menuIds": [
+        "c92bb30f-12ac-4c63-84cd-5040166c3833"
+      ]
+    },
+    {
       "id": "cukcuk-qr:69b57fd4-2b15-4c79-80da-e7f3eba63b67:5197c337-535f-4e91-b7d1-26029a4b9222",
       "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
       "sourceName": "가래떡",
@@ -9357,81 +9432,6 @@
       ],
       "menuIds": [
         "69b57fd4-2b15-4c79-80da-e7f3eba63b67"
-      ]
-    },
-    {
-      "id": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
-      "sourceGroupId": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
-      "sourceName": "로스트순살옵션",
-      "names": {
-        "ko": "로스트 순살 옵션",
-        "vi": "Tùy chọn gà nướng không xương",
-        "zh": "烤鸡去骨选项",
-        "en": "Roasted Boneless Chicken Option"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "20ad5505-cce4-42d3-a086-7616f38f5b05",
-          "sourceName": "순살로 변경|Đổi sang gà không xương",
-          "names": {
-            "ko": "순살로 변경",
-            "vi": "Đổi sang gà không xương",
-            "zh": "换成无骨鸡",
-            "en": "Change to Boneless Chicken"
-          },
-          "receiptNames": {
-            "ko": "순살로 변경",
-            "vi": "Đổi sang gà không xương"
-          },
-          "additionalPrice": 43200,
-          "visible": true,
-          "sortOrder": 0
-        }
-      ],
-      "menuIds": [
-        "c92bb30f-12ac-4c63-84cd-5040166c3833",
-        "b7a6075c-130d-42ea-a474-386dc480ae3a"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:c92bb30f-12ac-4c63-84cd-5040166c3833:00000000-0000-0000-0000-000000000000",
-      "sourceGroupId": "00000000-0000-0000-0000-000000000000",
-      "sourceName": "Khác",
-      "names": {
-        "ko": "반마리추가",
-        "vi": "Thêm nửa con",
-        "zh": "半只鸡追加",
-        "en": "Half Chicken Add-on"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 0,
-      "revision": 1,
-      "values": [
-        {
-          "id": "2e010d2c-3c48-443f-87c1-d17fa30c521a",
-          "sourceName": "반마리추가 | Thêm nửa con | 半只鸡追加 | Half Chicken Add-on",
-          "names": {
-            "ko": "반마리추가",
-            "vi": "Thêm nửa con",
-            "zh": "半只鸡追加",
-            "en": "Half Chicken Add-on"
-          },
-          "receiptNames": {
-            "ko": "반마리추가",
-            "vi": "Thêm nửa con"
-          },
-          "additionalPrice": 151200,
-          "visible": false,
-          "sortOrder": 0
-        }
-      ],
-      "menuIds": [
-        "c92bb30f-12ac-4c63-84cd-5040166c3833"
       ]
     },
     {
@@ -11818,7 +11818,7 @@
       ]
     }
   ],
-  "inventoryCandidateCount": 258,
+  "inventoryCandidateCount": 259,
   "catalogRevision": "cukcuk-tablet-content-2026-11-26-year-end-combos",
   "tableQrLayout": {
     "revision": "cukcuk-tablet-content-2026-11-26-year-end-combos",
@@ -11829,7 +11829,7 @@
     "optionOrderingPolicy": "free-first-stable",
     "orderedMenuCount": 0,
     "orderedTemplateCount": 10,
-    "excludedCandidateCount": 140
+    "excludedCandidateCount": 141
   },
   "optionAudit": {
     "source": "table-qr",
@@ -11885,6 +11885,6 @@
     "cacheHits": 613,
     "translated": 7,
     "pendingCount": 0,
-    "updatedAt": "2026-12-26T19:46:16.555Z"
+    "updatedAt": "2026-12-26T23:02:10.503Z"
   }
 }
