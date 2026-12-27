@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-27 02:21:50",
-    "finished_at": "2026-12-27 02:21:59",
+    "started_at": "2026-12-27 08:59:54",
+    "finished_at": "2026-12-27 09:00:09",
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
@@ -9144,81 +9144,6 @@
       ]
     },
     {
-      "id": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
-      "sourceGroupId": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
-      "sourceName": "로스트순살옵션",
-      "names": {
-        "ko": "로스트 순살 옵션",
-        "vi": "Tùy chọn gà nướng không xương",
-        "zh": "烤鸡去骨选项",
-        "en": "Roasted Boneless Chicken Option"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "20ad5505-cce4-42d3-a086-7616f38f5b05",
-          "sourceName": "순살로 변경|Đổi sang gà không xương",
-          "names": {
-            "ko": "순살로 변경",
-            "vi": "Đổi sang gà không xương",
-            "zh": "换成无骨鸡",
-            "en": "Change to Boneless Chicken"
-          },
-          "receiptNames": {
-            "ko": "순살로 변경",
-            "vi": "Đổi sang gà không xương"
-          },
-          "additionalPrice": 43200,
-          "visible": true,
-          "sortOrder": 0
-        }
-      ],
-      "menuIds": [
-        "c92bb30f-12ac-4c63-84cd-5040166c3833",
-        "b7a6075c-130d-42ea-a474-386dc480ae3a"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:c92bb30f-12ac-4c63-84cd-5040166c3833:00000000-0000-0000-0000-000000000000",
-      "sourceGroupId": "00000000-0000-0000-0000-000000000000",
-      "sourceName": "Khác",
-      "names": {
-        "ko": "반마리추가",
-        "vi": "Thêm nửa con",
-        "zh": "半只鸡追加",
-        "en": "Half Chicken Add-on"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 0,
-      "revision": 1,
-      "values": [
-        {
-          "id": "2e010d2c-3c48-443f-87c1-d17fa30c521a",
-          "sourceName": "반마리추가 | Thêm nửa con | 半只鸡追加 | Half Chicken Add-on",
-          "names": {
-            "ko": "반마리추가",
-            "vi": "Thêm nửa con",
-            "zh": "半只鸡追加",
-            "en": "Half Chicken Add-on"
-          },
-          "receiptNames": {
-            "ko": "반마리추가",
-            "vi": "Thêm nửa con"
-          },
-          "additionalPrice": 151200,
-          "visible": false,
-          "sortOrder": 0
-        }
-      ],
-      "menuIds": [
-        "c92bb30f-12ac-4c63-84cd-5040166c3833"
-      ]
-    },
-    {
       "id": "cukcuk-qr:69b57fd4-2b15-4c79-80da-e7f3eba63b67:5197c337-535f-4e91-b7d1-26029a4b9222",
       "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
       "sourceName": "가래떡",
@@ -9432,6 +9357,81 @@
       ],
       "menuIds": [
         "69b57fd4-2b15-4c79-80da-e7f3eba63b67"
+      ]
+    },
+    {
+      "id": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
+      "sourceGroupId": "f035ccfc-db83-4ba0-ac18-bd38af8b0437",
+      "sourceName": "로스트순살옵션",
+      "names": {
+        "ko": "로스트 순살 옵션",
+        "vi": "Tùy chọn gà nướng không xương",
+        "zh": "烤鸡去骨选项",
+        "en": "Roasted Boneless Chicken Option"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "20ad5505-cce4-42d3-a086-7616f38f5b05",
+          "sourceName": "순살로 변경|Đổi sang gà không xương",
+          "names": {
+            "ko": "순살로 변경",
+            "vi": "Đổi sang gà không xương",
+            "zh": "换成无骨鸡",
+            "en": "Change to Boneless Chicken"
+          },
+          "receiptNames": {
+            "ko": "순살로 변경",
+            "vi": "Đổi sang gà không xương"
+          },
+          "additionalPrice": 43200,
+          "visible": true,
+          "sortOrder": 0
+        }
+      ],
+      "menuIds": [
+        "c92bb30f-12ac-4c63-84cd-5040166c3833",
+        "b7a6075c-130d-42ea-a474-386dc480ae3a"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:c92bb30f-12ac-4c63-84cd-5040166c3833:00000000-0000-0000-0000-000000000000",
+      "sourceGroupId": "00000000-0000-0000-0000-000000000000",
+      "sourceName": "Khác",
+      "names": {
+        "ko": "반마리추가",
+        "vi": "Thêm nửa con",
+        "zh": "半只鸡追加",
+        "en": "Half Chicken Add-on"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 0,
+      "revision": 1,
+      "values": [
+        {
+          "id": "2e010d2c-3c48-443f-87c1-d17fa30c521a",
+          "sourceName": "반마리추가 | Thêm nửa con | 半只鸡追加 | Half Chicken Add-on",
+          "names": {
+            "ko": "반마리추가",
+            "vi": "Thêm nửa con",
+            "zh": "半只鸡追加",
+            "en": "Half Chicken Add-on"
+          },
+          "receiptNames": {
+            "ko": "반마리추가",
+            "vi": "Thêm nửa con"
+          },
+          "additionalPrice": 151200,
+          "visible": false,
+          "sortOrder": 0
+        }
+      ],
+      "menuIds": [
+        "c92bb30f-12ac-4c63-84cd-5040166c3833"
       ]
     },
     {
@@ -11885,6 +11885,6 @@
     "cacheHits": 613,
     "translated": 7,
     "pendingCount": 0,
-    "updatedAt": "2026-12-27T02:22:18.046Z"
+    "updatedAt": "2026-12-27T09:00:29.523Z"
   }
 }
