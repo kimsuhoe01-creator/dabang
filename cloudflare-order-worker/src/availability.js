@@ -275,7 +275,15 @@ export function buildAvailabilitySnapshot(manualStateOrIds = [], now = new Date(
     ...(kitchenStaffShortage.active ? KITCHEN_STAFF_SHORTAGE_MENU_IDS : []),
   ];
   const storeDate = storeDateAt(now);
-  const categoryClosures = SPACE_PIZZA_DAY_OFF_DATES.has(storeDate) ? [{
+  const transition = storeDate >= "2026-12-28";
+  const categoryClosures = transition ? [{
+    key: "space-pizza-transition",
+    categoryName: SPACE_PIZZA_CATEGORY,
+    menuIds: [...SPACE_PIZZA_MENU_IDS, ...CHICKEN_PIZZA_SET_IDS],
+    hiddenMenuIds: [...SPACE_PIZZA_MENU_IDS, ...CHICKEN_PIZZA_SET_IDS],
+    title: {"ko": "곧 다방피자로 찾아뵙겠습니다", "vi": "Hẹn gặp lại quý khách với Dabang Pizza!", "en": "Dabang Pizza is coming soon", "zh": "Dabang Pizza 即将上线"},
+    message: {"ko": "스페이스피자와의 제휴가 종료되어 피자 판매를 잠시 쉬어갑니다.\n새로운 피자 메뉴로 곧 돌아오겠습니다.\n기다려 주셔서 감사합니다.", "vi": "Chúng tôi tạm ngừng bán pizza do đã kết thúc hợp tác với Space Pizza.\nDabang Pizza sẽ sớm ra mắt thực đơn mới.\nCảm ơn quý khách đã thông cảm và chờ đợi!", "en": "Our partnership with Space Pizza has ended, so pizza orders are on hold.\nWe’ll be back soon with a new menu from Dabang Pizza.\nThank you for your patience.", "zh": "我们与 Space Pizza 的合作已结束，披萨暂停售卖。\nDabang Pizza 将很快推出全新菜单。\n感谢您的理解与耐心等候！"},
+  }] : SPACE_PIZZA_DAY_OFF_DATES.has(storeDate) ? [{
     key: `space-pizza-day-off-${storeDate}`,
     categoryName: SPACE_PIZZA_CATEGORY,
     menuIds: [...SPACE_PIZZA_MENU_IDS, ...CHICKEN_PIZZA_SET_IDS],

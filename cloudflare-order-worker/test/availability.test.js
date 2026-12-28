@@ -42,6 +42,19 @@ test("Space Pizza and chicken-pizza sets close on configured store day-off dates
   assert.equal(afterClosure.unavailableMenuIds.includes(CHICKEN_PIZZA_SET_ID), false);
 });
 
+test("Space Pizza transition blocks the full category and both sets across midnight", () => {
+  for (const date of ["2026-12-27T17:00:00Z","2027-01-01T00:00:00Z"]) {
+    const snapshot = buildAvailabilitySnapshot([], new Date(date));
+    const [notice] = snapshot.categoryClosures;
+    assert.equal(notice.key, "space-pizza-transition");
+    assert.equal(new Set(notice.menuIds).size, 10);
+    for (const id of [PIZZA_ID, CHICKEN_PIZZA_SET_ID, CHICKEN_PIZZA_SET_L_ID, ...notice.menuIds]) {
+      assert.ok(snapshot.hiddenMenuIds.includes(id) && snapshot.unavailableMenuIds.includes(id));
+    }
+    for (const lang of ["ko","vi","en","zh"]) assert.ok(notice.title[lang] && notice.message[lang]);
+  }
+});
+
 test("Sapporo 1+1 closes at 19:00 Asia/Ho_Chi_Minh", () => {
   const before = buildAvailabilitySnapshot([], new Date("2026-09-03T11:59:59.000Z"));
   const after = buildAvailabilitySnapshot([], new Date("2026-09-03T12:00:00.000Z"));
