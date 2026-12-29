@@ -1,6 +1,6 @@
 export const MONDAY_POCHA_MENU_ID = "899a8524-b720-4828-b7fc-1f2472ce962a";
-export const MONDAY_POCHA_REGULAR_PRICE = 540000;
-export const MONDAY_POCHA_DISCOUNT_PRICE = 378000;
+
+const MONDAY_POCHA_RATE = 0.7;
 
 export function mondayPochaActiveAt(now = new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
@@ -20,8 +20,8 @@ export function mondayPochaActiveAt(now = new Date()) {
 
 export function mondayPochaDisplayPrice(menu, now = new Date()) {
   return String(menu?.id) === MONDAY_POCHA_MENU_ID
-    && Number(menu?.price) === MONDAY_POCHA_REGULAR_PRICE
+    && Number(menu?.price) > 0
     && mondayPochaActiveAt(now)
-    ? MONDAY_POCHA_DISCOUNT_PRICE
+    ? Math.round(Number(menu.price) * MONDAY_POCHA_RATE)
     : Number(menu?.price) || 0;
 }

@@ -75,6 +75,9 @@ html[lang="zh"] body,html[lang="zh"] button,html[lang="zh"] input{font-family:"M
  .dialog-head p{line-height:1.45;white-space:pre-line}
  .visual.crop-tight .menu-photo{transform:scale(1.28);transform-origin:center 62%}
  .monday-promo-banner{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#171717;box-shadow:0 12px 32px #60111633;text-align:left}
+ .monday-promo-banner.live-promo{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 14px;background:linear-gradient(115deg,#210b0c,#831b21);border:2px solid #ce9d4d;color:#fff6df;font-size:20px;text-align:center}
+ .live-promo strong,.live-promo b{color:#ffda70;font-size:clamp(26px,3vw,42px)}
+ .live-promo s{margin-right:12px;color:#ffe3d3}
  .monday-promo-banner img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:contain}
  .monday-promo-banner:focus-visible{outline:4px solid var(--ui-yellow);outline-offset:4px}
  .monday-promo-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#21191a;color:#fff;font-size:14px;font-weight:850}
@@ -421,7 +424,7 @@ function menuOptionGroups(menu){
 const DAKGALBI_CODE='DKG';
 const MONDAY_POCHA_ID='899a8524-b720-4828-b7fc-1f2472ce962a';
 const MONDAY_POCHA_REGULAR_PRICE=540000;
-const MONDAY_POCHA_PRICE=378000;
+const MONDAY_POCHA_RATE=0.7;
 const MONDAY_POCHA_START='2026-11-16';
 const MONDAY_POCHA_COPY={
  ko:{section:'월요일 30% 할인',action:'한신포차 세트 주문하기',changed:'행사 시간이 바뀌어 장바구니 가격을 다시 계산했습니다.'},
@@ -435,8 +438,8 @@ function mondayPochaActiveAt(now=new Date()){
  const day=`${parts.year}-${parts.month}-${parts.day}`,minutes=Number(parts.hour)*60+Number(parts.minute);
  return day>=MONDAY_POCHA_START&&parts.weekday==='Mon'&&minutes>=16*60&&minutes<23*60;
 }
-function mondayPochaApplies(menu,now=new Date()){return String(menu?.id)===MONDAY_POCHA_ID&&Number(menu?.price)===MONDAY_POCHA_REGULAR_PRICE&&mondayPochaActiveAt(now)}
-function displayMenuPrice(menu,now=new Date()){return mondayPochaApplies(menu,now)?MONDAY_POCHA_PRICE:Number(menu?.price)||0}
+function mondayPochaApplies(menu,now=new Date()){return String(menu?.id)===MONDAY_POCHA_ID&&Number(menu?.price)>0&&mondayPochaActiveAt(now)}
+function displayMenuPrice(menu,now=new Date()){return mondayPochaApplies(menu,now)?Math.round(Number(menu.price)*MONDAY_POCHA_RATE):Number(menu?.price)||0}
 const COMBO_ORIGINAL_PRICES={COMBOFAMILY599:790000,COMBOCOUPLE289:357200};
 function comboOriginalPrice(menu){const original=COMBO_ORIGINAL_PRICES[String(menu?.cukcukCode||'')];return original>Number(menu?.price)?original:0}
 function mondayPochaMenu(){return state.menus.find(menu=>mondayPochaApplies(menu)&&menuIsAvailable(menu)&&!menuIsHidden(menu)&&!hiddenByCategoryClosure(menu))||null}
@@ -526,7 +529,18 @@ function menuSections(){
   if(!state.featuredVisible)return prefix.concat(sections);
   return prefix.concat([{key:'featured',label:words[lang].section,closure:null,menus:state.menus.filter(menu=>menu.recommended&&menuAllowedForTable(menu)&&!hiddenByCategoryClosure(menu)&&!menuIsHidden(menu))}],sections);
 }
-function mondayPromoMarkup(menu){const copy=MONDAY_POCHA_COPY[lang],safeId=safeJsString(menu.id),label=`${copy.section} · ${copy.action} · ${money(MONDAY_POCHA_PRICE)}`;return `<section class="menu-category-section monday-promo-section" data-category="monday-promo"><button type="button" class="monday-promo-banner" aria-label="${escapeHtml(label)}" onclick="selectMenu('${safeId}',this)"><img src="${MONDAY_POCHA_POSTERS[lang]}" alt="${escapeHtml(copy.section)} · ${escapeHtml(menu.n?.[lang]||menu.n?.ko||'')} · ${money(MONDAY_POCHA_PRICE)}"><span class="monday-promo-caption"><span>${escapeHtml(copy.section)}</span><strong>${escapeHtml(copy.action)} ＋</strong></span></button></section>`}
+function mondayPromoMarkup(menu){
+ if(Number(menu.price)!==MONDAY_POCHA_REGULAR_PRICE){
+  const copy=MONDAY_POCHA_COPY[lang];
+  return `<section class="menu-category-section monday-promo-section" data-category="monday-promo">
+   <button type="button" class="monday-promo-banner live-promo" onclick="selectMenu('${safeJsString(menu.id)}',this)">
+    <strong>${escapeHtml(copy.section)}</strong>
+    <span>${escapeHtml(localizedNames(menu.n))}</span>
+    <span><s>${money(menu.price)}</s> <b>${money(displayMenuPrice(menu))}</b></span>
+    <span>${escapeHtml(copy.action)} ＋</span>
+   </button></section>`;
+ }
+ const copy=MONDAY_POCHA_COPY[lang],safeId=safeJsString(menu.id),label=`${copy.section} · ${copy.action} · ${money(displayMenuPrice(menu))}`;return `<section class="menu-category-section monday-promo-section" data-category="monday-promo"><button type="button" class="monday-promo-banner" aria-label="${escapeHtml(label)}" onclick="selectMenu('${safeId}',this)"><img src="${MONDAY_POCHA_POSTERS[lang]}" alt="${escapeHtml(copy.section)} · ${escapeHtml(menu.n?.[lang]||menu.n?.ko||'')} · ${money(displayMenuPrice(menu))}"><span class="monday-promo-caption"><span>${escapeHtml(copy.section)}</span><strong>${escapeHtml(copy.action)} ＋</strong></span></button></section>`}
 function renderCats(){
  const visible=visibleCategories();
  const seasonal=yearEndMenus().length?`<button type="button" data-category="year-end" class="cat year-end-nav ${active==='year-end'?'active':''}" aria-current="${active==='year-end'}" onclick="setCat('year-end')">${escapeHtml(window.DABANG_YEAR_END.copy[lang].nav)}</button>`:'';

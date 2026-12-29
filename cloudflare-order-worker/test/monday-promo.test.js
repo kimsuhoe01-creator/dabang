@@ -40,3 +40,9 @@ test("tablet Monday price is checked while CUKCUK order keeps its original item 
   assert.throws(() => validateAndBuildOrder(payload(378000), catalog, "branch-1", new Date("2026-11-16T23:00:00+07:00")), { code: "PROMO_PRICE_CHANGED" });
   assert.throws(() => validateAndBuildOrder(payload(540000), catalog, "branch-1", monday), { code: "PROMO_PRICE_CHANGED" });
 });
+
+test("Monday discount follows the updated VAT-inclusive regular price", () => {
+  const updated = { ...menu, price: 550000 };
+  assert.equal(mondayPochaDisplayPrice(updated, new Date("2027-01-04T16:00:00+07:00")), 385000);
+  assert.equal(mondayPochaDisplayPrice(updated, new Date("2027-01-04T23:00:00+07:00")), 550000);
+});
