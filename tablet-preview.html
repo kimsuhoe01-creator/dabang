@@ -29,6 +29,12 @@ body{min-width:960px}.app{min-height:100vh;display:flex;flex-direction:column}.h
  .pizza-transition .pizza-wordmark{color:#af1b20;font:bold italic 19px Georgia,serif;letter-spacing:2px}
  .category-closure.pizza-transition h2{color:#351810;font-size:clamp(24px,2.6vw,36px);margin:12px 0 16px}
  .category-closure.pizza-transition p{max-width:800px;white-space:pre-line;font-size:clamp(16px,1.5vw,20px);line-height:1.7;color:#5a392c}
+
+ .cheese-feature.goguma-spotlight{background:linear-gradient(115deg,#171312 35%,#48200e 100%);min-height:220px}
+ .cheese-feature .goguma-spotlight-photo{width:51%;object-position:50% 28%;mask-image:linear-gradient(90deg,#000 73%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 73%,transparent)}
+ .cheese-feature .goguma-spotlight-copy{margin-left:49%;padding:22px 4% 22px 1%;min-height:220px}
+ .cheese-feature .goguma-spotlight-copy h2{font-size:clamp(20px,2.5vw,38px);line-height:1.15;white-space:normal}
+ @media(max-width:620px){.cheese-feature .goguma-spotlight-photo{width:100%;height:175px;mask-image:linear-gradient(#000 78%,transparent);-webkit-mask-image:linear-gradient(#000 78%,transparent)}.cheese-feature .goguma-spotlight-copy{margin:0;padding:163px 18px 15px;min-height:0}}
 </style>
 <style id="tablet-ui-refresh">
 :root{--ui-red:#d91f2d;--ui-yellow:#ffd91a;--ui-ink:#171717;--ui-muted:#6f6b65;--ui-line:#e2ded7;--ui-bg:#f4f2ee;--ui-rail:208px}
@@ -156,7 +162,7 @@ html[lang="zh"] body,html[lang="zh"] button,html[lang="zh"] input{font-family:"M
 <div class="dialog-layer" id="successModal" aria-hidden="true">
  <section class="dialog-panel success-panel" role="dialog" aria-modal="true" aria-labelledby="successTitle"><div class="success-icon">✓</div><h2 id="successTitle">POS에 주문이 등록됐습니다</h2><p id="successMessage">직원이 CUKCUK에서 주문을 확인한 뒤 주방·바로 전송해야 영수증이 출력됩니다.</p><div class="order-receipt"><div class="receipt-box"><span id="successTableLabel">테이블</span><strong id="successTable">-</strong></div><div class="receipt-box"><span id="successTotalLabel">주문 금액</span><strong id="successTotal">0 ₫</strong></div></div><button class="success-done" id="successDone" type="button" onclick="finishOrder()">확인</button></section>
 </div>
-<script src="assets/menu-images.js?v=20261126-family-couple-combos"></script>
+<script src="assets/menu-images.js?v=20261229-cheese"></script>
 <script src="assets/table-layout.js?v=20261211-takeaway-layout"></script>
 <script src="assets/option-order.js"></script>
 <script src="assets/combo-options.js?v=20261126"></script>
@@ -436,6 +442,13 @@ function mondayPochaMenu(){return state.menus.find(menu=>mondayPochaApplies(menu
 const DAKGALBI_POSTER='assets/featured/dakgalbi-dkg-poster.jpg?v=20260916-original-photo';
 const DAKGALBI_VI_HERO='assets/featured/dakgalbi-tiktok-vietnam-hero.jpg?v=20261016-tiktok-photo-v1';
 const ZZIRAN_CODE='(W07) Cánh gà cumin';
+const CHEESE_ID='25b29a68-2bb3-496d-b4bd-8ef24777920b';
+const CHEESE_COPY={
+ ko:{kicker:'NEW · 3개',heading:'통통 치즈스틱',description:'바삭한 튀김옷 속, 쭉 늘어나는 치즈!'},
+ vi:{kicker:'MỚI · 3 QUE',heading:'Phô mai que ú nu',description:'Vỏ giòn rụm, phô mai kéo sợi dài!'},
+ zh:{kicker:'新品 · 3根',heading:'手工胖胖芝士棒',description:'外皮酥脆，芝士拉丝！'},
+ en:{kicker:'NEW · 3 PCS',heading:'Chunky Cheese Sticks',description:'Golden crunch with a stretchy cheese centre.'}
+};
 const GOGUMA_CODE='GOGUMA500600';
 const GOGUMA_SPOTLIGHT_COPY={
  ko:{kicker:'NEW · 호구마',heading:'호박고구마!!!',description:'군고구마 500–600g · 따끈한 신메뉴'},
@@ -459,10 +472,10 @@ function isZziranMenu(menu){return String(menu?.cukcukCode||'').trim()===ZZIRAN_
 function isGogumaMenu(menu){return String(menu?.cukcukCode||'').trim()===GOGUMA_CODE}
 function featuredHeroMenu(menus){return (lang==='ko'||lang==='zh'?menus.find(isZziranMenu):null)||menus.find(isDakgalbiMenu)}
 function gogumaSpotlightMarkup(menu){
- const copy=GOGUMA_SPOTLIGHT_COPY[lang]||GOGUMA_SPOTLIGHT_COPY.ko,safeId=safeJsString(menu.id),available=menuIsAvailable(menu);
+ const cheese=menu.id===CHEESE_ID,copies=cheese?CHEESE_COPY:GOGUMA_SPOTLIGHT_COPY,copy=copies[lang]||copies.ko,safeId=safeJsString(menu.id),available=menuIsAvailable(menu);
  const name=menu.n?.[lang]||menu.n?.ko||menu.sourceName||'',image=displayMenuImage(menu.id);
  const unavailableNotice=menuUnavailableNotice(menu),soldTitle=localizedNames(unavailableNotice?.title)||words[lang].sold,soldDetail=localizedNames(unavailableNotice?.message)||localizedNames(menu.statusMessages)||words[lang].soldDetail;
- return `<button type="button" class="goguma-spotlight" aria-label="${escapeHtml(name+' · '+money(menu.price))}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}><img class="goguma-spotlight-photo" src="${image}" alt="" aria-hidden="true">${available?'':`<span class="sold"><span><b>${escapeHtml(soldTitle)}</b><small>${escapeHtml(soldDetail)}</small></span></span>`}<span class="goguma-spotlight-copy"><span class="goguma-spotlight-kicker">${escapeHtml(copy.kicker)}</span><h2>${escapeHtml(copy.heading)}</h2><p>${escapeHtml(copy.description)}</p><span class="goguma-spotlight-foot"><strong>${money(menu.price)}</strong><span>＋ ${escapeHtml(words[lang].add)}</span></span></span><img class="goguma-sticker" src="assets/featured/goguma-cute-sticker-v2.webp" alt="" aria-hidden="true"></button>`;
+ return `<button type="button" class="goguma-spotlight${cheese?" cheese-feature":""}" aria-label="${escapeHtml(name+' · '+money(menu.price))}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}><img class="goguma-spotlight-photo" src="${image}" alt="" aria-hidden="true">${available?'':`<span class="sold"><span><b>${escapeHtml(soldTitle)}</b><small>${escapeHtml(soldDetail)}</small></span></span>`}<span class="goguma-spotlight-copy"><span class="goguma-spotlight-kicker">${escapeHtml(copy.kicker)}</span><h2>${escapeHtml(copy.heading)}</h2><p>${escapeHtml(copy.description)}</p><span class="goguma-spotlight-foot"><strong>${money(menu.price)}</strong><span>＋ ${escapeHtml(words[lang].add)}</span></span></span>${cheese?'':'<img class="goguma-sticker" src="assets/featured/goguma-cute-sticker-v2.webp" alt="" aria-hidden="true">'}</button>`;
 }
 function zziranHeroMarkup(menu){
  const copy=ZZIRAN_HERO_COPY[lang]||ZZIRAN_HERO_COPY.ko,name=menu.n?.[lang]||menu.n?.ko||menu.sourceName||'',safeId=safeJsString(menu.id),available=menuIsAvailable(menu);
@@ -504,6 +517,9 @@ function yearEndSectionMarkup(menus){
 function menuSections(){
   const seasonal=yearEndMenus(),seasonalIds=new Set(seasonal.map(menu=>String(menu.id)));
   const sections=visibleCategories().map(category=>{const closure=activeCategoryClosure(category.name);return{key:category.name,label:categoryLabel(category),closure,menus:state.menus.filter(menu=>menu.cat===category.name&&menuAllowedForTable(menu)&&!seasonalIds.has(String(menu.id))&&!hiddenByCategoryClosure(menu)&&!menuIsHidden(menu))}});
+  const snacks=sections.find(s=>s.key==='다방분식'),fresh=sections.find(s=>s.key==='신메뉴');
+  const cheese=snacks&&!snacks.closure&&snacks.menus.find(m=>m.id===CHEESE_ID);
+  if(cheese&&fresh&&!fresh.closure&&!fresh.menus.includes(cheese))fresh.menus.unshift(cheese);
   const promo=mondayPochaMenu(),prefix=promo?[{key:'monday-promo',label:MONDAY_POCHA_COPY[lang].section,closure:null,menus:[promo],promo:true}]:[];
   if(seasonal.length)prefix.unshift({key:'year-end',label:window.DABANG_YEAR_END.copy[lang].nav,closure:null,menus:seasonal,yearEnd:true});
   if(!state.featuredVisible)return prefix.concat(sections);
@@ -544,9 +560,10 @@ function render({preserveScroll=true}={}){
  document.getElementById('menuSections').innerHTML=sections.map(section=>{
    if(section.yearEnd)return yearEndSectionMarkup(section.menus);
    if(section.promo)return mondayPromoMarkup(section.menus[0]);
+   const cheeseMenu=section.key==='신메뉴'&&!section.closure?section.menus.find(m=>m.id===CHEESE_ID):null;
    const gogumaMenu=section.key==='신메뉴'&&!section.closure?section.menus.find(isGogumaMenu):null;
-   const heroMenu=section.closure?null:featuredHeroMenu(section.menus),gridMenus=section.menus.filter(menu=>menu!==heroMenu&&menu!==gogumaMenu);
-   const spotlight=gogumaMenu?gogumaSpotlightMarkup(gogumaMenu):'';
+   const heroMenu=section.closure?null:featuredHeroMenu(section.menus),gridMenus=section.menus.filter(menu=>menu!==heroMenu&&menu!==gogumaMenu&&menu!==cheeseMenu);
+   const spotlight=[cheeseMenu,gogumaMenu].filter(Boolean).map(menu=>gogumaSpotlightMarkup(menu)).join('');
    const hero=heroMenu?(isZziranMenu(heroMenu)?zziranHeroMarkup(heroMenu):dakgalbiHeroMarkup(heroMenu)):'';
    const cards=section.closure?categoryClosureMarkup(section.closure):gridMenus.length?gridMenus.map(menu=>menuCardMarkup(menu,cardIndex++)).join(''):`<div class="empty">${escapeHtml(words[lang].empty)}</div>`;
    const count=section.closure?closureStatusLabel():compactCount(section.menus.length,words[lang].menuSuffix);

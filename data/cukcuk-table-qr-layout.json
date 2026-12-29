@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "cukcuk-tablet-content-2026-11-26-year-end-combos",
+  "revision": "cukcuk-tablet-content-2026-12-29-t17",
   "capturedAt": "2026-11-26T11:54:19.866Z",
   "timezone": "Asia/Ho_Chi_Minh",
   "source": "CUKCUK 관리자 > Bán hàng Online > Gọi món tại bàn > Thực đơn",
@@ -238,7 +238,7 @@
     "withinGroup": "numeric-by-table-name"
   },
   "categoryCount": 16,
-  "menuCount": 118,
+  "menuCount": 119,
   "categories": [
     {
       "id": "cukcuk-qr-highball",
@@ -730,102 +730,109 @@
       "sortOrder": 8,
       "menus": [
         {
+          "code": "(T17) Phô mai que",
+          "displayName": "통통 치즈스틱 (3개) | Phô Mai Que Ú Nu (3 que) | 手工胖胖芝士棒（3根） | Chunky Cheese Sticks (3 pcs)",
+          "price": 64800,
+          "outOfStock": false,
+          "sortOrder": 0
+        },
+        {
           "code": "(T06) Tokbokki cay nhẹ",
           "displayName": "다방 떡볶이 Classic Tteokbokki韩式辣烧年糕（有点辣）Tokbokki cay nhẹ",
           "price": 129600,
           "outOfStock": false,
-          "sortOrder": 0
+          "sortOrder": 1
         },
         {
           "code": "(T09) Tok banh gao to",
           "displayName": "가래떡 떡볶이| Garaetteok Tteokbokki |粗年糕炒年糕 |Tokbokki bánh gạo to",
           "price": 172800,
           "outOfStock": false,
-          "sortOrder": 1
+          "sortOrder": 2
         },
         {
           "code": "(T07) Tok kem cay(rose)",
           "displayName": "로제떡볶이 Rosé Tteokbokki 奶油辣酱年糕（Rosé酱） Tokbokki sốt kem cay (Rosé)",
           "price": 172800,
           "outOfStock": false,
-          "sortOrder": 2
+          "sortOrder": 3
         },
         {
           "code": "(T08) Mì Tokbokki",
           "displayName": "라볶이 Rabokki 炒年糕拉面 Mì Tokbokki",
           "price": 151200,
           "outOfStock": false,
-          "sortOrder": 3
+          "sortOrder": 4
         },
         {
           "code": "(T10) Do chien/mon chien",
           "displayName": "튀김 Fried Snacks 油炸小吃 / 炸物 Đồ chiên/Món chiên",
           "price": 0,
           "outOfStock": false,
-          "sortOrder": 4
+          "sortOrder": 5
         },
         {
           "code": "ᄀ CTXD",
           "displayName": "간장계란밥 | Cơm trứng xì dầu | 酱油鸡蛋饭 | Soy sauce egg rice",
           "price": 54000,
           "outOfStock": false,
-          "sortOrder": 5
+          "sortOrder": 6
         },
         {
           "code": "(T16) Cơm nắm",
           "displayName": "주먹밥Rice Ball 饭团 Cơm nắm",
           "price": 54000,
           "outOfStock": false,
-          "sortOrder": 6
+          "sortOrder": 7
         },
         {
           "code": "ᄀ TH 蒸ZD SE",
           "displayName": "계란찜 | Trứng hấp | 蒸蛋 (Zhēng dàn) | Steamed egg",
           "price": 43200,
           "outOfStock": false,
-          "sortOrder": 7
+          "sortOrder": 8
         },
         {
           "code": "(T11) Ha cao chien cay",
           "displayName": "비빔만두 Spicy Mixed Dumplings 辣拌煎饺 / 拌饺子 Há cảo chiên trộn cay",
           "price": 216000,
           "outOfStock": false,
-          "sortOrder": 8
+          "sortOrder": 9
         },
         {
           "code": "(T12) Mì trộn cay dai",
           "displayName": "쫄면Spicy Chewy Noodles辣拌劲道面 Mì trộn cay dai",
           "price": 97200,
           "outOfStock": false,
-          "sortOrder": 9
+          "sortOrder": 10
         },
         {
           "code": "(T13) Udon xiên chả cá",
           "displayName": "어묵꼬치우동 Udon with Fish Cake Skewers关东煮乌冬面 Udon xiên chả cá",
           "price": 97200,
           "outOfStock": false,
-          "sortOrder": 10
+          "sortOrder": 11
         },
         {
           "code": "(T14) Udon kimchi cay",
           "displayName": "얼큰김치우동 Spicy Kimchi Udon 泡菜辣乌冬面 Udon kimchi cay",
           "price": 97200,
           "outOfStock": false,
-          "sortOrder": 11
+          "sortOrder": 12
         },
         {
           "code": "ᄎ CC KCC",
           "displayName": "치밥키트(밥+실비김치) | Combo cơm + kim chi cay(250g)",
           "price": 54000,
           "outOfStock": false,
-          "sortOrder": 12
+          "sortOrder": 13
         },
         {
           "code": "ᄇ MTCSC ESCN 超",
           "displayName": "불쫄면 | Mì trộn cay siêu cay | Extra Spicy Chewy Noodles | 超辣劲道拌面",
           "price": 97200,
           "outOfStock": false,
-          "sortOrder": 13
+          "sortOrder": 14
         }
       ]
     },
@@ -1447,6 +1454,12 @@
       "vi": "Combo cặp đôi",
       "zh": "双人套餐",
       "en": "Couple Combo"
+    },
+    "(T17) Phô mai que": {
+      "ko": "통통 치즈스틱 (3개)",
+      "vi": "Phô mai que ú nu (3 que)",
+      "zh": "手工胖胖芝士棒（3根）",
+      "en": "Chunky Cheese Sticks (3 pcs)"
     }
   },
   "menuOptionOverrides": {

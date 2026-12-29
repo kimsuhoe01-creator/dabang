@@ -7,10 +7,10 @@
     "status": "success",
     "menu_count": 85,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
-    "published_menu_count": 118
+    "published_menu_count": 119
   },
   "categoryCount": 16,
-  "menuCount": 118,
+  "menuCount": 119,
   "optionTemplateCount": 102,
   "categories": [
     {
@@ -1638,6 +1638,26 @@
       "categorySortOrder": 4
     },
     {
+      "id": "25b29a68-2bb3-496d-b4bd-8ef24777920b",
+      "cukcukId": "25b29a68-2bb3-496d-b4bd-8ef24777920b",
+      "cukcukCode": "(T17) Phô mai que",
+      "categoryId": "5181465e-2d7d-4f9f-bdc1-de466348cd7f",
+      "categoryName": "다방분식",
+      "sourceName": "통통 치즈스틱 (3개) | Phô Mai Que Ú Nu (3 que) | 手工胖胖芝士棒（3根） | Chunky Cheese Sticks (3 pcs)",
+      "names": {
+        "ko": "통통 치즈스틱 (3개)",
+        "vi": "Phô mai que ú nu (3 que)",
+        "zh": "手工胖胖芝士棒(3根)",
+        "en": "Chunky Cheese Sticks (3 pcs)"
+      },
+      "price": 64800,
+      "available": true,
+      "optionGroups": 0,
+      "optionTemplateIds": [],
+      "sortOrder": 51,
+      "categorySortOrder": 0
+    },
+    {
       "id": "cf78e938-ff9f-441f-a3a3-c7375f393dfa",
       "cukcukId": "cf78e938-ff9f-441f-a3a3-c7375f393dfa",
       "categoryId": "5181465e-2d7d-4f9f-bdc1-de466348cd7f",
@@ -1657,7 +1677,7 @@
         "cukcuk-qr:cf78e938-ff9f-441f-a3a3-c7375f393dfa:d7fcbd85-9fb6-40db-872a-8275dce401ed",
         "cukcuk-qr:cf78e938-ff9f-441f-a3a3-c7375f393dfa:00000000-0000-0000-0000-000000000000"
       ],
-      "sortOrder": 51,
+      "sortOrder": 52,
       "cukcukCode": "(T06) Tokbokki cay nhẹ",
       "optionRules": {
         "cukcuk-qr:cf78e938-ff9f-441f-a3a3-c7375f393dfa:21b53642-cba7-4ef9-b877-bab92f845c25": {
@@ -1671,7 +1691,7 @@
           "maxSelections": 3
         }
       },
-      "categorySortOrder": 0
+      "categorySortOrder": 1
     },
     {
       "id": "69b57fd4-2b15-4c79-80da-e7f3eba63b67",
@@ -1694,7 +1714,7 @@
         "cukcuk-qr:69b57fd4-2b15-4c79-80da-e7f3eba63b67:d7fcbd85-9fb6-40db-872a-8275dce401ed",
         "cukcuk-qr:69b57fd4-2b15-4c79-80da-e7f3eba63b67:00000000-0000-0000-0000-000000000000"
       ],
-      "sortOrder": 52,
+      "sortOrder": 53,
       "cukcukCode": "(T09) Tok banh gao to",
       "optionRules": {
         "cukcuk-qr:69b57fd4-2b15-4c79-80da-e7f3eba63b67:5197c337-535f-4e91-b7d1-26029a4b9222": {
@@ -1713,7 +1733,7 @@
           "maxSelections": 1
         }
       },
-      "categorySortOrder": 1
+      "categorySortOrder": 2
     },
     {
       "id": "bcaaa810-6f02-41dc-ae7d-d1bcf7e1acad",
@@ -1733,9 +1753,9 @@
       "optionTemplateIds": [
         "cukcuk-qr:bcaaa810-6f02-41dc-ae7d-d1bcf7e1acad:d7fcbd85-9fb6-40db-872a-8275dce401ed"
       ],
-      "sortOrder": 53,
+      "sortOrder": 54,
       "cukcukCode": "(T07) Tok kem cay(rose)",
-      "categorySortOrder": 2
+      "categorySortOrder": 3
     },
     {
       "id": "5936b951-be35-4ac7-9b33-abf50c40f7d3",
@@ -1757,7 +1777,7 @@
         "cukcuk-qr:5936b951-be35-4ac7-9b33-abf50c40f7d3:d7fcbd85-9fb6-40db-872a-8275dce401ed",
         "cukcuk-qr:5936b951-be35-4ac7-9b33-abf50c40f7d3:00000000-0000-0000-0000-000000000000"
       ],
-      "sortOrder": 54,
+      "sortOrder": 55,
       "cukcukCode": "(T08) Mì Tokbokki",
       "optionRules": {
         "cukcuk-qr:5936b951-be35-4ac7-9b33-abf50c40f7d3:21b53642-cba7-4ef9-b877-bab92f845c25": {
@@ -1766,7 +1786,7 @@
           "maxSelections": 1
         }
       },
-      "categorySortOrder": 3
+      "categorySortOrder": 4
     },
     {
       "id": "6a4fc8cd-4937-46f0-990c-536bdffb1de3",
@@ -1787,7 +1807,7 @@
       "optionTemplateIds": [
         "cukcuk-detail:6a4fc8cd-4937-46f0-990c-536bdffb1de3:0"
       ],
-      "sortOrder": 55,
+      "sortOrder": 56,
       "optionRules": {
         "cukcuk-detail:6a4fc8cd-4937-46f0-990c-536bdffb1de3:0": {
           "required": true,
@@ -1795,7 +1815,7 @@
           "maxSelections": 11
         }
       },
-      "categorySortOrder": 4
+      "categorySortOrder": 5
     },
     {
       "id": "c7bb95c0-8e0f-4980-93ea-1714a997e669",
@@ -1813,9 +1833,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 56,
+      "sortOrder": 57,
       "cukcukCode": "ᄀ CTXD",
-      "categorySortOrder": 5
+      "categorySortOrder": 6
     },
     {
       "id": "b482b42a-a6bc-4b48-bfd0-c1acaa9089b2",
@@ -1833,9 +1853,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 57,
+      "sortOrder": 58,
       "cukcukCode": "(T16) Cơm nắm",
-      "categorySortOrder": 6
+      "categorySortOrder": 7
     },
     {
       "id": "3f44985c-1595-4217-be83-50255d57e4de",
@@ -1853,9 +1873,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 58,
+      "sortOrder": 59,
       "cukcukCode": "ᄀ TH 蒸ZD SE",
-      "categorySortOrder": 7
+      "categorySortOrder": 8
     },
     {
       "id": "5d0d6320-e487-4049-baf7-60132ad6b50e",
@@ -1873,9 +1893,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 59,
+      "sortOrder": 60,
       "cukcukCode": "(T11) Ha cao chien cay",
-      "categorySortOrder": 8
+      "categorySortOrder": 9
     },
     {
       "id": "aae21703-075e-4c63-8a75-925ae150ec78",
@@ -1893,9 +1913,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 60,
+      "sortOrder": 61,
       "cukcukCode": "(T12) Mì trộn cay dai",
-      "categorySortOrder": 9
+      "categorySortOrder": 10
     },
     {
       "id": "5c59fa23-1c6d-40db-bc54-cd70fdabfaa7",
@@ -1913,9 +1933,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 61,
+      "sortOrder": 62,
       "cukcukCode": "(T13) Udon xiên chả cá",
-      "categorySortOrder": 10
+      "categorySortOrder": 11
     },
     {
       "id": "22c91b97-70b4-4761-9f89-43fc0dbd97bb",
@@ -1933,9 +1953,9 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 62,
+      "sortOrder": 63,
       "cukcukCode": "(T14) Udon kimchi cay",
-      "categorySortOrder": 11
+      "categorySortOrder": 12
     },
     {
       "id": "718a9af3-056b-44ee-b833-04cab90d1e9f",
@@ -1955,9 +1975,9 @@
       "optionTemplateIds": [
         "80ff7a38-11c2-4942-a403-b5e3921ef3e2"
       ],
-      "sortOrder": 63,
+      "sortOrder": 64,
       "cukcukCode": "ᄎ CC KCC",
-      "categorySortOrder": 12,
+      "categorySortOrder": 13,
       "subtitle": {
         "names": {
           "ko": "실비김치가 들어갑니다. 정말 많이 매워요!",
@@ -1985,8 +2005,8 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 64,
-      "categorySortOrder": 13,
+      "sortOrder": 65,
+      "categorySortOrder": 14,
       "subtitle": {
         "names": {
           "ko": "불냉면 양념으로 만들었습니다. 정말 많이 매워요!",
@@ -2016,7 +2036,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:9af79e36-a7aa-4c21-8349-1e61555866e4:a18f98eb-3772-4af6-a8cc-4dee966884bc"
       ],
-      "sortOrder": 65,
+      "sortOrder": 66,
       "optionRules": {
         "cukcuk-qr:9af79e36-a7aa-4c21-8349-1e61555866e4:a18f98eb-3772-4af6-a8cc-4dee966884bc": {
           "required": false,
@@ -2053,7 +2073,7 @@
       "optionTemplateIds": [
         "a18f98eb-3772-4af6-a8cc-4dee966884bc"
       ],
-      "sortOrder": 66,
+      "sortOrder": 67,
       "cukcukCode": "ᄃᄃ TD 地",
       "optionRules": {
         "a18f98eb-3772-4af6-a8cc-4dee966884bc": {
@@ -2091,7 +2111,7 @@
       "optionTemplateIds": [
         "cukcuk-detail:d301f64f-16fa-4c8f-86bb-62318205039a:0"
       ],
-      "sortOrder": 67,
+      "sortOrder": 68,
       "cukcukCode": "HCX",
       "optionRules": {
         "cukcuk-detail:d301f64f-16fa-4c8f-86bb-62318205039a:0": {
@@ -2129,7 +2149,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:c0f16b37-ff76-4d8e-a5a8-3ead5fd7b0a5:4a947b5f-0eb9-4c88-87b2-94debe05a41d"
       ],
-      "sortOrder": 68,
+      "sortOrder": 69,
       "cukcukCode": "SPACE111",
       "optionRules": {
         "cukcuk-qr:c0f16b37-ff76-4d8e-a5a8-3ead5fd7b0a5:4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
@@ -2158,7 +2178,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:d902dc7b-b6b7-402d-aa90-4edb1e5cfbc2:4a947b5f-0eb9-4c88-87b2-94debe05a41d"
       ],
-      "sortOrder": 69,
+      "sortOrder": 70,
       "cukcukCode": "SPACE112",
       "optionRules": {
         "cukcuk-qr:d902dc7b-b6b7-402d-aa90-4edb1e5cfbc2:4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
@@ -2187,7 +2207,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:433a6207-b8cf-4333-aa33-f344d6bfeb31:4a947b5f-0eb9-4c88-87b2-94debe05a41d"
       ],
-      "sortOrder": 70,
+      "sortOrder": 71,
       "cukcukCode": "SPACE113",
       "optionRules": {
         "cukcuk-qr:433a6207-b8cf-4333-aa33-f344d6bfeb31:4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
@@ -2216,7 +2236,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:a84fa28e-bac3-45c2-9e00-5138b660ecd7:4a947b5f-0eb9-4c88-87b2-94debe05a41d"
       ],
-      "sortOrder": 71,
+      "sortOrder": 72,
       "cukcukCode": "SPACE114",
       "optionRules": {
         "cukcuk-qr:a84fa28e-bac3-45c2-9e00-5138b660ecd7:4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
@@ -2245,7 +2265,7 @@
       "optionTemplateIds": [
         "cukcuk-qr:646d2461-e692-4275-97a0-0ba277913e92:4a947b5f-0eb9-4c88-87b2-94debe05a41d"
       ],
-      "sortOrder": 72,
+      "sortOrder": 73,
       "cukcukCode": "SPACE115",
       "optionRules": {
         "cukcuk-qr:646d2461-e692-4275-97a0-0ba277913e92:4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
@@ -2272,7 +2292,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 73,
+      "sortOrder": 74,
       "cukcukCode": "SPACE33",
       "categorySortOrder": 5
     },
@@ -2292,7 +2312,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 74,
+      "sortOrder": 75,
       "cukcukCode": "SPACE8",
       "categorySortOrder": 6
     },
@@ -2312,7 +2332,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 75,
+      "sortOrder": 76,
       "cukcukCode": "SPACE32",
       "categorySortOrder": 7
     },
@@ -2332,7 +2352,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 76,
+      "sortOrder": 77,
       "cukcukCode": "(M04) nacho cham phomai",
       "categorySortOrder": 0
     },
@@ -2352,7 +2372,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 77,
+      "sortOrder": 78,
       "cukcukCode": "BDH",
       "categorySortOrder": 1
     },
@@ -2373,7 +2393,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 78,
+      "sortOrder": 79,
       "categorySortOrder": 2
     },
     {
@@ -2396,7 +2416,7 @@
         "25d39e7d-a94b-40fb-b610-1db368947c95",
         "cukcuk-qr:64d34508-2c75-4242-b63e-f8a4a475968c:00000000-0000-0000-0000-000000000000"
       ],
-      "sortOrder": 79,
+      "sortOrder": 80,
       "cukcukCode": "(F01) Chan ga ham co nuoc",
       "categorySortOrder": 3
     },
@@ -2416,7 +2436,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 80,
+      "sortOrder": 81,
       "cukcukCode": "SMPW",
       "categorySortOrder": 4
     },
@@ -2438,7 +2458,7 @@
       "optionTemplateIds": [
         "2fb4a046-da1a-4e98-a7fa-40703f938de2"
       ],
-      "sortOrder": 81,
+      "sortOrder": 82,
       "cukcukCode": "ᄋ LCC 鱼 FCS",
       "categorySortOrder": 5
     },
@@ -2461,7 +2481,7 @@
       "optionTemplateIds": [
         "cukcuk-detail:08b4aba2-4116-4148-b2a9-763c5d72d543:0"
       ],
-      "sortOrder": 82,
+      "sortOrder": 83,
       "optionRules": {
         "cukcuk-detail:08b4aba2-4116-4148-b2a9-763c5d72d543:0": {
           "required": true,
@@ -2487,7 +2507,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 83,
+      "sortOrder": 84,
       "cukcukCode": "ᄋ GCSCNKH 油",
       "categorySortOrder": 7,
       "subtitle": {
@@ -2516,7 +2536,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 84,
+      "sortOrder": 85,
       "cukcukCode": "ᄆGRXCF",
       "categorySortOrder": 8,
       "subtitle": {
@@ -2545,7 +2565,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 85,
+      "sortOrder": 86,
       "cukcukCode": "(F09) Do kho tong hop",
       "categorySortOrder": 0
     },
@@ -2565,7 +2585,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 86,
+      "sortOrder": 87,
       "cukcukCode": "(F06) Cá pollack non khô",
       "categorySortOrder": 1
     },
@@ -2585,7 +2605,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 87,
+      "sortOrder": 88,
       "cukcukCode": "(F08) Ca chi vang nuong",
       "categorySortOrder": 2
     },
@@ -2605,7 +2625,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 88,
+      "sortOrder": 89,
       "cukcukCode": "(F07) Mực bán khô tẩm vị",
       "categorySortOrder": 3
     },
@@ -2625,7 +2645,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 89,
+      "sortOrder": 90,
       "cukcukCode": "(F04) Cá chỉ vàng nướng",
       "categorySortOrder": 4
     },
@@ -2645,7 +2665,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 90,
+      "sortOrder": 91,
       "cukcukCode": "Mực",
       "categorySortOrder": 5
     },
@@ -2665,7 +2685,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 91,
+      "sortOrder": 92,
       "cukcukCode": "수량확인13",
       "categorySortOrder": 0
     },
@@ -2685,7 +2705,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 92,
+      "sortOrder": 93,
       "cukcukCode": "수량확인16",
       "categorySortOrder": 1
     },
@@ -2705,7 +2725,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 93,
+      "sortOrder": 94,
       "cukcukCode": "수량확인14",
       "categorySortOrder": 2
     },
@@ -2725,7 +2745,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 94,
+      "sortOrder": 95,
       "cukcukCode": "ᄂᄌ NCZ5",
       "categorySortOrder": 3,
       "subtitle": {
@@ -2755,7 +2775,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 95,
+      "sortOrder": 96,
       "categorySortOrder": 4
     },
     {
@@ -2774,7 +2794,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 96,
+      "sortOrder": 97,
       "cukcukCode": "Nước ép xoài",
       "categorySortOrder": 5
     },
@@ -2796,7 +2816,7 @@
       "optionTemplateIds": [
         "7524baa2-2174-4d16-988e-8904ce1192db"
       ],
-      "sortOrder": 97,
+      "sortOrder": 98,
       "cukcukCode": "CC",
       "optionRules": {
         "7524baa2-2174-4d16-988e-8904ce1192db": {
@@ -2825,7 +2845,7 @@
       "optionTemplateIds": [
         "8491b574-2973-47f0-8d46-5c489fd9bba8"
       ],
-      "sortOrder": 98,
+      "sortOrder": 99,
       "cukcukCode": "ᄋ1 K1 冰1 IC1",
       "optionRules": {
         "8491b574-2973-47f0-8d46-5c489fd9bba8": {
@@ -2854,7 +2874,7 @@
       "optionTemplateIds": [
         "f7e12072-8edf-4485-b897-6a440704d521"
       ],
-      "sortOrder": 99,
+      "sortOrder": 100,
       "cukcukCode": "ᄋ5 K5 冰5 IC5",
       "optionRules": {
         "f7e12072-8edf-4485-b897-6a440704d521": {
@@ -2882,7 +2902,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 100,
+      "sortOrder": 101,
       "categorySortOrder": 0,
       "subtitle": {
         "names": {
@@ -2913,7 +2933,7 @@
       "optionTemplateIds": [
         "cukcuk-detail:57b1fe70-fe33-4654-9d58-575f277749be:0"
       ],
-      "sortOrder": 101,
+      "sortOrder": 102,
       "optionRules": {
         "cukcuk-detail:57b1fe70-fe33-4654-9d58-575f277749be:0": {
           "required": true,
@@ -2942,7 +2962,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 102,
+      "sortOrder": 103,
       "categorySortOrder": 2
     },
     {
@@ -2962,7 +2982,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 103,
+      "sortOrder": 104,
       "categorySortOrder": 3
     },
     {
@@ -2982,7 +3002,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 104,
+      "sortOrder": 105,
       "categorySortOrder": 4
     },
     {
@@ -3002,7 +3022,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 105,
+      "sortOrder": 106,
       "categorySortOrder": 5
     },
     {
@@ -3022,7 +3042,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 106,
+      "sortOrder": 107,
       "categorySortOrder": 6
     },
     {
@@ -3042,7 +3062,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 107,
+      "sortOrder": 108,
       "categorySortOrder": 7
     },
     {
@@ -3062,7 +3082,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 108,
+      "sortOrder": 109,
       "categorySortOrder": 8
     },
     {
@@ -3082,7 +3102,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 109,
+      "sortOrder": 110,
       "categorySortOrder": 9
     },
     {
@@ -3102,7 +3122,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 110,
+      "sortOrder": 111,
       "categorySortOrder": 10
     },
     {
@@ -3122,7 +3142,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 111,
+      "sortOrder": 112,
       "categorySortOrder": 11
     },
     {
@@ -3142,7 +3162,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 112,
+      "sortOrder": 113,
       "categorySortOrder": 12
     },
     {
@@ -3162,7 +3182,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 113,
+      "sortOrder": 114,
       "categorySortOrder": 13
     },
     {
@@ -3182,7 +3202,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 114,
+      "sortOrder": 115,
       "categorySortOrder": 14
     },
     {
@@ -3202,7 +3222,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 115,
+      "sortOrder": 116,
       "categorySortOrder": 15
     },
     {
@@ -3222,7 +3242,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 116,
+      "sortOrder": 117,
       "categorySortOrder": 16
     },
     {
@@ -3242,7 +3262,7 @@
       "available": true,
       "optionGroups": 0,
       "optionTemplateIds": [],
-      "sortOrder": 117,
+      "sortOrder": 118,
       "categorySortOrder": 17
     }
   ],
@@ -11819,9 +11839,9 @@
     }
   ],
   "inventoryCandidateCount": 259,
-  "catalogRevision": "cukcuk-tablet-content-2026-11-26-year-end-combos",
+  "catalogRevision": "cukcuk-tablet-content-2026-12-29-t17",
   "tableQrLayout": {
-    "revision": "cukcuk-tablet-content-2026-11-26-year-end-combos",
+    "revision": "cukcuk-tablet-content-2026-12-29-t17",
     "capturedAt": "2026-11-26T11:54:19.866Z",
     "source": "CUKCUK 관리자 > Bán hàng Online > Gọi món tại bàn > Thực đơn",
     "includeUnlisted": false,
@@ -11829,11 +11849,11 @@
     "optionOrderingPolicy": "free-first-stable",
     "orderedMenuCount": 0,
     "orderedTemplateCount": 10,
-    "excludedCandidateCount": 141
+    "excludedCandidateCount": 140
   },
   "optionAudit": {
     "source": "table-qr",
-    "menuCount": 118,
+    "menuCount": 119,
     "warnings": [
       "(KX04): retained selection policy for 85cead19-7d83-4c61-8199-b7fab35fb672",
       "hot: retained selection policy for 6274f44c-9256-418a-a59d-20e04e651fa1",
