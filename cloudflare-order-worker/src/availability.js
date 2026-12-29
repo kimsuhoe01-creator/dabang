@@ -210,6 +210,23 @@ export async function migrateStoreSnackMenuResumes(storage, now = new Date()) {
   await storage.put(marker, true);
 }
 
+// Apply this hold only once. Later manager actions must always take precedence.
+export async function applyT17Hold(storage, now = new Date()) {
+  const marker = "t17Hold20261229";
+  const menuId = "25b29a68-2bb3-496d-b4bd-8ef24777920b";
+  if (await storage.get(marker)) return;
+  const state = await readAvailabilityStorage(storage, now);
+  const newer = state.auditLog.some(e => e.menuId === menuId && e.operationType === "availability"
+    && Date.parse(e.changedAt) >= Date.parse("2026-12-29T20:17:00+07:00"));
+  if (!newer && now < new Date("2026-12-30T00:00:00+07:00")) {
+    await writeAvailabilityStorage(storage, menuId, false, {
+      menuName: "통통 치즈스틱 (3개)", actor: "migration", reason: "매장 요청 품절",
+      requestId: marker,
+    }, now);
+  }
+  await storage.put(marker, true);
+}
+
 export async function setManualAvailability(env, menuId, available, options = {}) {
   if (!env.TABLE_ORDERS?.getByName) throw new Error("availability storage unavailable");
   const coordinator = env.TABLE_ORDERS.getByName(AVAILABILITY_OBJECT_NAME);
