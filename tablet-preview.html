@@ -353,6 +353,7 @@ function menuUnavailableNotice(menu){return availabilityLoaded?tabletAvailabilit
 function closureStatusLabel(){return{ko:'판매 일시 중단',vi:'Tạm ngừng bán',zh:'暂停售卖',en:'Orders paused'}[lang]}
 function categoryClosureMarkup(closure){const title=localizedNames(closure.title),message=localizedNames(closure.message);if(closure.key==='space-pizza-transition')return`<article class="category-closure pizza-transition" role="status"><span class="pizza-wordmark">DABANG PIZZA</span><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p></article>`;return`<article class="category-closure" role="status"><span class="category-closure-mark">SPACE PIZZA</span><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p></article>`}
 async function refreshTabletAvailability(){
+ checkStorePrices();
  try{
   const response=await fetch(AVAILABILITY_ENDPOINT,{cache:'no-store'});if(!response.ok)throw new Error('availability unavailable');
   const result=await response.json();if(!result?.ok)throw new Error('availability invalid');tabletAvailability=normalizedTabletAvailability(result);availabilityLoaded=true;
@@ -760,6 +761,7 @@ function syncMondayPromoCart(){
 }
 function recalculateCart(){
  if(!orderSending)pendingOrderPayload=null;
+ if(!cartItems.length)priceReview=false;
  cart=cartItems.reduce((sum,line)=>sum+line.quantity,0);
  cartTotal=cartItems.reduce((sum,line)=>sum+line.unitPrice*line.quantity,0);
  updateCart();
@@ -918,6 +920,7 @@ async function submitOrder(){
  if(orderSending||orderVerificationRequired)return;
  if(!cartItems.length){showToast(words[lang].orderEmpty);return}
  if(!selectedTable){showToast(startCopy[lang]?.title||startCopy.ko.title);return}
+ if(priceReview){priceReview=false;renderCartItems();showToast(priceNotice());setOrderNotice(priceNotice(),'error');return}
  if(syncMondayPromoCart()){recalculateCart();render();showToast(MONDAY_POCHA_COPY[lang].changed);return}
  if(!PREVIEW_MODE&&!catalogReady){const message=catalogLoadFailed?words[lang].menuLoadFailed:words[lang].menuLoading;showToast(message);setOrderNotice(message,'error');return}
  orderVerificationRequired=false;setOrderNotice(PREVIEW_MODE?words[lang].previewNote:words[lang].orderNote);setOrderSending(true);
@@ -939,6 +942,10 @@ async function submitOrder(){
    const reconciled=await reconcileOrderStatus(payload);
    if(reconciled){pendingOrderPayload=null;showOrderSuccess(payload,reconciled,false);return}
   }
+  if(error?.code==='STORE_PRICE_CHANGED'&&error.definite){
+   pendingOrderPayload=null;setOrderNotice(priceNotice(),'error');showToast(priceNotice());
+   setTimeout(()=>checkStorePrices(true),0);return;
+  }
   orderVerificationRequired=error?.definite!==true;
   const message=orderFailureMessage(error);showToast(message);setOrderNotice(message,orderVerificationRequired?'uncertain':'error');
  }finally{if(timeoutId)clearTimeout(timeoutId);setOrderSending(false)}
@@ -946,6 +953,59 @@ async function submitOrder(){
 function showOrderSuccess(payload,receipt,preview){deactivateDialogLayer(document.getElementById('cartModal'),false);document.getElementById('successTitle').textContent=preview?words[lang].previewTitle:words[lang].orderSuccess;document.getElementById('successMessage').textContent=preview?words[lang].previewOrder:words[lang].orderSuccessMessage;document.getElementById('successTableLabel').textContent=words[lang].table;document.getElementById('successTable').textContent=selectedTable?.name||'-';document.getElementById('successTotalLabel').textContent=words[lang].orderTotal;document.getElementById('successTotal').textContent=money(payload.total);document.getElementById('successDone').textContent=words[lang].done;activateDialogLayer(document.getElementById('successModal'),document.querySelector('.cart'))}
 function finishOrder(){deactivateDialogLayer(document.getElementById('successModal'),false);cartItems=[];recalculateCart();restartForNextGuest(true)}
 
+// Vietnam midnight. All prices are final VND supplied by CUKCUK, never apply a VAT multiplier.
+const priceSwitchAt=Date.parse('2027-01-01T00:00:00+07:00');
+let priceCheckRunning=false,nextPriceCheck=priceSwitchAt,priceReview=false;
+function priceNotice(){
+ return {ko:'가격이 변경되었습니다. 장바구니 금액을 확인하고 다시 주문해 주세요.',vi:'Giá đã thay đổi. Vui lòng kiểm tra lại giỏ hàng trước khi đặt món.',zh:'价格已更新，请确认购物车金额后重新下单。',en:'Prices have changed. Please review your cart before ordering again.'}[lang];
+}
+function applyStorePrices(result){
+ if(!result?.ok||!result.synced||result.lastSync?.status!=='success'||!Array.isArray(result.menus)||!Array.isArray(result.optionTemplates))return;
+ if(String(result.catalogRevision||'')!==String(state.catalogRevision||'')){queueAppRefresh();return}
+ const bases=new Map(result.menus.map(m=>[m.id,m.price]));
+ const extras=new Map(result.optionTemplates.map(t=>[t.id,new Map(t.values.map(v=>[v.id,v.additionalPrice]))]));
+ const changes=[];
+ function stage(item,key,value){
+  if(!Number.isSafeInteger(value)||value<0)return false;
+  if(item[key]!==value)changes.push([item,key,value]);
+  return true;
+ }
+ for(const m of state.menus)if(!stage(m,'price',bases.get(m.id)))return;
+ for(const t of state.optionTemplates)for(const v of t.values)if(!stage(v,'additionalPrice',extras.get(t.id)?.get(v.id)))return;
+ if(!changes.length)return;
+ for(const line of cartItems){
+  if(!bases.has(line.menuId)||line.selections.some(s=>!s.virtual&&!extras.get(s.templateId)?.has(s.valueId)))return;
+ }
+ for(const [item,key,value] of changes)item[key]=value;
+ if(optionDraft){closeOptionModal();showToast(priceNotice())}
+ for(const line of cartItems){
+  const base=displayMenuPrice(state.menus.find(m=>m.id===line.menuId));
+  let unit=base;
+  for(const row of line.selections){
+   if(row.virtual)continue;
+   const fee=extras.get(row.templateId).get(row.valueId);
+   if(row.additionalPrice!==fee)priceReview=true;
+   row.additionalPrice=fee;unit+=fee;
+  }
+  if(line.roastFull){line.selections.find(s=>s.virtual).additionalPrice=unit;unit*=2}
+  if(line.basePrice!==base||line.unitPrice!==unit)priceReview=true;
+  line.basePrice=base;line.unitPrice=unit;
+ }
+ recalculateCart();render();
+ if(priceReview){showToast(priceNotice());setOrderNotice(priceNotice(),'error')}
+}
+async function checkStorePrices(force=false){
+ if(priceCheckRunning||!catalogReady||orderSending||orderVerificationRequired||pendingOrderPayload||document.querySelector('#successModal.open'))return;
+ if(!force&&(Date.now()<nextPriceCheck||document.hidden))return;
+ priceCheckRunning=true;
+ try{
+  const result=await fetchTabletJson('data/cukcuk-menu.json');
+  if(orderSending||orderVerificationRequired||pendingOrderPayload||document.querySelector('#successModal.open'))return;
+  applyStorePrices(result);
+  nextPriceCheck=Date.now()<priceSwitchAt?priceSwitchAt:Date.now()+(Date.now()<priceSwitchAt+48*3600000?60000:900000);
+ }catch{ /* Keep the last verified menu and retry on the next availability check. */ }
+ finally{priceCheckRunning=false}
+}
 async function loadPublishedMenu(){
  catalogLoadFailed=false;
  try{
@@ -1060,6 +1120,8 @@ if('serviceWorker'in navigator){
 document.documentElement.lang=lang;render();
 renderLanguageCards();
 loadPublishedMenu().then(refreshTabletAvailability);
+const untilPriceSwitch=priceSwitchAt-Date.now();
+if(untilPriceSwitch>0&&untilPriceSwitch<2147483647)setTimeout(()=>checkStorePrices(),untilPriceSwitch);
 startAvailabilityRefresh();
 loadCukcukTables();
 </script>

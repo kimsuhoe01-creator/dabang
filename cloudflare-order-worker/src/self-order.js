@@ -221,6 +221,10 @@ function buildCartItem(item, parent, additions) {
       addition.Selected = isSelected;
       addition.BuyQuantity = isSelected ? 1 : 0;
       if (isSelected) {
+        const expected = additions.find(row => cleanGuid(row.AdditionId) === id)?.Price;
+        if (expected != null && Number(expected) !== Number(addition.UnitPrice || 0)) {
+          throw new SelfOrderError("옵션 가격을 동기화 중입니다. 잠시 후 다시 확인해 주세요.", 409, "STORE_PRICE_CHANGED");
+        }
         matched.add(id);
         additionAmount += Number(addition.UnitPrice || 0);
       }
@@ -230,6 +234,9 @@ function buildCartItem(item, parent, additions) {
     throw new SelfOrderError("CUKCUK QR에서 선택한 메뉴 옵션을 찾지 못했습니다. 화면을 새로고침해 주세요.", 409, "SELF_ORDER_OPTION_NOT_FOUND");
   }
   const basePrice = Number(item.IsDiscount ? item.DiscountPrice : item.UnitPriceDelivery ?? item.UnitPrice ?? parent.Price ?? 0);
+  if (!item.IsDiscount && parent.Price != null && Number(parent.Price) !== basePrice) {
+    throw new SelfOrderError("판매가를 동기화 중입니다. 잠시 후 다시 확인해 주세요.", 409, "STORE_PRICE_CHANGED");
+  }
   item.UnitPriceAddtion = basePrice + additionAmount;
   return item;
 }

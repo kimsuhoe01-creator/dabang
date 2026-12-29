@@ -293,3 +293,15 @@ function loginResponse() {
 function response(body) {
   return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
 }
+
+test("reject stale tablet base and option prices without applying tax twice", () => {
+  const data = { synced:true, menus:[{ id:"t17",price:66000,optionTemplateIds:["g"] }],
+    optionTemplates:[{id:"g",values:[{id:"v",additionalPrice:22000}]}] };
+  const build = (basePrice,additionalPrice) => validateAndBuildOrder({clientOrderId:"order-1",
+    table:{id:"table-1",name:"A-1"}, items:[{menuId:"t17",quantity:1,basePrice,
+    options:[{templateId:"g",valueId:"v",additionalPrice}]}]},data,"branch-1");
+  for(const prices of [[64800,22000],[66000,21600]]) {
+    assert.throws(()=>build(...prices),{code:"STORE_PRICE_CHANGED",status:409});
+  }
+  assert.deepEqual(build(66000,22000).OrderDetails.map(d=>d.Price),[66000,22000]);
+});

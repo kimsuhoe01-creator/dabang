@@ -337,3 +337,23 @@ function sampleOrder() {
 function response(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
+
+test("QR price drift stops before either cart update or confirmation", async () => {
+  const order=sampleOrder();
+  const parent=order.OrderDetails[0];
+  const id="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  order.OrderDetails.push({ParentId:parent.Id,AdditionId:id,Price:10000,Quantity:1});
+  for (const [base,fee] of [[34000,10000],[33000,11000]]) {
+    const fetcher=async input=>{
+      const url=String(input);
+      if(url.endsWith("GetConfig"))return response({Success:true,Data:{Token:"token",CompanyCode:"dabang"}});
+      if(url.includes("GetOrderByTableID"))return response({Success:true,Data:{
+        OrderId:"11111111-1111-4111-8111-111111111111",TableRef:JSON.stringify({AreaID:"99f7a22b-b478-4f06-b1b4-3694d87840ba"}),ListInventoryItemTemp:[]}});
+      if(url.includes("GetInventoryItemDetailByID"))return response({Success:true,Data:{
+        InventoryItemID:parent.ItemId,UnitPriceDelivery:base,
+        InventoryItemAdditionsCategory:[{InventoryItemAdditions:[{InventoryItemAdditionID:id,UnitPrice:fee}]}]}});
+      assert.fail("Unexpected write");
+    };
+    await assert.rejects(submitCukCukSelfOrder(env,order,"A-1",null,fetcher),{code:"STORE_PRICE_CHANGED",status:409});
+  }
+});

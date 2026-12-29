@@ -79,6 +79,9 @@ export function validateAndBuildOrder(payload, menuData, branchId, now = new Dat
       throw new OrderError("월요일 행사 시간이 바뀌었습니다. 장바구니 가격을 확인한 뒤 다시 주문해 주세요.", 409, "PROMO_PRICE_CHANGED");
     }
 
+    if (line.basePrice != null && Number(line.basePrice) !== mondayPochaDisplayPrice(menu, now)) {
+      throw new OrderError("판매가가 변경되었습니다. 금액을 다시 확인해 주세요.", 409, "STORE_PRICE_CHANGED");
+    }
     const parentId = crypto.randomUUID();
     details.push({
       Id: parentId,
@@ -110,6 +113,9 @@ export function validateAndBuildOrder(payload, menuData, branchId, now = new Dat
       const template = templates.get(templateId);
       const matched = template?.values?.find((candidate) => String(candidate.id) === valueId && candidate.visible !== false);
       if (!matched) throw invalid("이 메뉴에서 선택할 수 없는 옵션입니다.");
+      if (selected.additionalPrice != null && Number(selected.additionalPrice) !== Number(matched.additionalPrice || 0)) {
+        throw new OrderError("옵션 가격이 변경되었습니다. 금액을 다시 확인해 주세요.", 409, "STORE_PRICE_CHANGED");
+      }
       groupCounts.set(templateId, (groupCounts.get(templateId) || 0) + 1);
       details.push({
         Id: crypto.randomUUID(),
