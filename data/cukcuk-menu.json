@@ -2,11 +2,11 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-30 10:13:17",
-    "finished_at": "2026-12-30 10:13:24",
+    "started_at": "2026-12-30 15:39:59",
+    "finished_at": "2026-12-30 15:40:07",
     "status": "success",
-    "menu_count": 85,
-    "summary": "DABANG CHICKEN에서 고객용 메뉴 85개를 가져왔습니다.",
+    "menu_count": 68,
+    "summary": "DABANG CHICKEN에서 고객용 메뉴 68개를 가져왔습니다.",
     "published_menu_count": 109
   },
   "categoryCount": 15,
@@ -3273,6 +3273,307 @@
       ]
     },
     {
+      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:4c90727b-0406-4177-a8c6-42394fa69f56",
+      "sourceGroupId": "4c90727b-0406-4177-a8c6-42394fa69f56",
+      "sourceName": "떡볶이 선택 | Chọn tokbokki | 选择炒年糕 | Choose tteokbokki",
+      "names": {
+        "ko": "떡볶이 선택",
+        "vi": "Chọn tokbokki",
+        "zh": "选择炒年糕",
+        "en": "Choose Tteokbokki"
+      },
+      "required": true,
+      "minSelections": 1,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "4ebaf633-328d-4d41-af17-da9d3db10800",
+          "sourceName": "달달떡볶이/Sweet Tteokbokki /甜味辣炒年糕 /Tokbokki vị ngọt",
+          "names": {
+            "ko": "달달한 떡볶이",
+            "vi": "Tokbokki vị ngọt",
+            "zh": "甜味炒年糕",
+            "en": "Sweet Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 떡볶이",
+            "vi": "Tokbokki vị ngọt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "7500e3bf-03c9-486c-b995-60375ac1b40e",
+          "sourceName": "매운떡볶이/Spicy Tteokbokki /辣味辣炒年糕 /Tokbokki vị cay",
+          "names": {
+            "ko": "매운 떡볶이",
+            "vi": "Tokbokki cay",
+            "zh": "辣味炒年糕",
+            "en": "Spicy Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "매운 떡볶이",
+            "vi": "Tokbokki cay"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "7f58814c-27d6-4462-92ee-5524ac83139f",
+          "sourceName": "라볶이(달달)/Sweet Rabokki /甜味辣炒年糕拉面 /Mì Tokbokki vị ngọt",
+          "names": {
+            "ko": "달달한 라볶이",
+            "vi": "Rabokki vị ngọt",
+            "zh": "甜味拉面炒年糕",
+            "en": "Sweet Rabokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 라볶이",
+            "vi": "Rabokki vị ngọt"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "9216a4e8-c9cc-4edd-a798-2d43ea86cfc9",
+          "sourceName": "라볶이(매운)/Spicy Rabokki /辣味辣炒年糕拉面 /Mì Tokbokki vị cay",
+          "names": {
+            "ko": "매운 라볶이",
+            "vi": "Rabokki cay",
+            "zh": "辣味拉面炒年糕",
+            "en": "Spicy Rabokki"
+          },
+          "receiptNames": {
+            "ko": "매운 라볶이",
+            "vi": "Rabokki cay"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "2c0c5c37-3b68-45ca-a389-85263b98b4a1",
+          "sourceName": "가래떡 떡볶이(달달) /Sweet Garaetteok Tteokbokki /甜味粗年糕炒年糕 /(T09KC)Tokbokki bánh gạo to vị ngọt",
+          "names": {
+            "ko": "달달한 가래떡 떡볶이",
+            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt",
+            "zh": "甜味条状年糕炒年糕",
+            "en": "Sweet Garaetteok Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "달달한 가래떡 떡볶이",
+            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "0000a2d5-0343-4560-b3c6-3c2cd356c326",
+          "sourceName": "가래떡 떡볶이(매운)./Spicy Garaetteok Tteokbokki/辣味粗年糕炒年糕 /Tokbokki bánh gạo to vị cay",
+          "names": {
+            "ko": "매운 가래떡 떡볶이",
+            "vi": "Tokbokki bánh gạo dài cay",
+            "zh": "辣味条状年糕炒年糕",
+            "en": "Spicy Garaetteok Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "매운 가래떡 떡볶이",
+            "vi": "Tokbokki bánh gạo dài cay"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "8a128245-102f-426d-8aed-47bf5684da06",
+          "sourceName": "로제Rosé Tteokbokki /奶油辣酱年糕(Rosé酱/Tokbokki sốt kem cay (sốt Rosé)",
+          "names": {
+            "ko": "로제 떡볶이",
+            "vi": "Tokbokki sốt Rosé",
+            "zh": "玫瑰奶油炒年糕",
+            "en": "Rosé Tteokbokki"
+          },
+          "receiptNames": {
+            "ko": "로제 떡볶이",
+            "vi": "Tokbokki sốt Rosé"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 6
+        }
+      ],
+      "menuIds": [
+        "930eadf4-1572-4fda-83c2-428092e0eb24"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:5197c337-535f-4e91-b7d1-26029a4b9222",
+      "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
+      "sourceName": "가래떡",
+      "names": {
+        "ko": "가래떡",
+        "vi": "Bánh gạo dài",
+        "zh": "条状年糕",
+        "en": "Garaetteok"
+      },
+      "required": true,
+      "minSelections": 1,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "46629e10-3368-48e5-b1b0-2322b55c73cc",
+          "sourceName": "안잘라 | Không cắt",
+          "names": {
+            "ko": "자르지 않음",
+            "vi": "Không cắt",
+            "zh": "不切",
+            "en": "Uncut"
+          },
+          "receiptNames": {
+            "ko": "자르지 않음",
+            "vi": "Không cắt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "dcbfb96c-d5bc-460d-9abc-7c07205d9828",
+          "sourceName": "잘라 | Cắt",
+          "names": {
+            "ko": "자르기",
+            "vi": "Cắt",
+            "zh": "切开",
+            "en": "Cut"
+          },
+          "receiptNames": {
+            "ko": "자르기",
+            "vi": "Cắt"
+          },
+          "additionalPrice": 0,
+          "visible": true,
+          "sortOrder": 1
+        }
+      ],
+      "menuIds": [
+        "930eadf4-1572-4fda-83c2-428092e0eb24"
+      ]
+    },
+    {
+      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:d7fcbd85-9fb6-40db-872a-8275dce401ed",
+      "sourceGroupId": "d7fcbd85-9fb6-40db-872a-8275dce401ed",
+      "sourceName": "떡볶이토핑|Topping cho tokbokki|炒年糕配料|Tteokbokki Topping",
+      "names": {
+        "ko": "떡볶이 토핑",
+        "vi": "Topping tokbokki",
+        "zh": "炒年糕配料",
+        "en": "Tteokbokki Toppings"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 3,
+      "revision": 1,
+      "values": [
+        {
+          "id": "ea48c49b-bc23-4c78-a36c-253268eeca3c",
+          "sourceName": "삶은계란1개 추가 | Thêm (1) trứng luộc",
+          "names": {
+            "ko": "삶은 계란 1개 추가",
+            "vi": "Thêm 1 trứng luộc",
+            "zh": "加1个煮鸡蛋",
+            "en": "Add 1 Boiled Egg"
+          },
+          "receiptNames": {
+            "ko": "삶은 계란 1개 추가",
+            "vi": "Thêm 1 trứng luộc"
+          },
+          "additionalPrice": 10800,
+          "visible": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "c9892d57-fe28-488e-8f58-9cfb0ddf046f",
+          "sourceName": "모짜렐라 치즈 | Phô mai Mozzarella | 马苏里拉奶酪 | Mozzarella cheese",
+          "names": {
+            "ko": "모짜렐라 치즈",
+            "vi": "Phô mai Mozzarella",
+            "zh": "马苏里拉奶酪",
+            "en": "Mozzarella Cheese"
+          },
+          "receiptNames": {
+            "ko": "모짜렐라 치즈",
+            "vi": "Phô mai Mozzarella"
+          },
+          "additionalPrice": 54000,
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "f93598c2-af74-45a7-9475-47d5fbec03f4",
+          "sourceName": "2 Cheddar | 체다치즈 2장",
+          "names": {
+            "ko": "체다치즈 2장",
+            "vi": "2 lát phô mai Cheddar",
+            "zh": "2片切达奶酪",
+            "en": "2 Cheddar Slices"
+          },
+          "receiptNames": {
+            "ko": "체다치즈 2장",
+            "vi": "2 Cheddar"
+          },
+          "additionalPrice": 32400,
+          "visible": true,
+          "sortOrder": 2
+        }
+      ],
+      "menuIds": [
+        "930eadf4-1572-4fda-83c2-428092e0eb24"
+      ]
+    },
+    {
+      "id": "80ff7a38-11c2-4942-a403-b5e3921ef3e2",
+      "sourceGroupId": "80ff7a38-11c2-4942-a403-b5e3921ef3e2",
+      "sourceName": "짭코바 옵션",
+      "names": {
+        "ko": "밥 추가",
+        "vi": "Thêm cơm",
+        "zh": "加米饭",
+        "en": "Add rice"
+      },
+      "required": false,
+      "minSelections": 0,
+      "maxSelections": 1,
+      "revision": 1,
+      "values": [
+        {
+          "id": "1e883121-c3ea-478a-8c5d-c114ae89dfa1",
+          "sourceName": "밥 Cơm",
+          "names": {
+            "ko": "밥",
+            "vi": "Cơm",
+            "zh": "米饭",
+            "en": "Rice"
+          },
+          "receiptNames": {
+            "ko": "밥",
+            "vi": "Cơm"
+          },
+          "additionalPrice": 21600,
+          "visible": true,
+          "sortOrder": 0
+        }
+      ],
+      "menuIds": [
+        "718a9af3-056b-44ee-b833-04cab90d1e9f"
+      ]
+    },
+    {
       "id": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
       "sourceGroupId": "9bba9fb9-e294-4a63-b9db-a5e43df5012f",
       "sourceName": "치킨선택",
@@ -3724,307 +4025,6 @@
       ],
       "menuIds": [
         "57ef6bb8-37f3-4296-b1c5-3e24412c2af9"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:4c90727b-0406-4177-a8c6-42394fa69f56",
-      "sourceGroupId": "4c90727b-0406-4177-a8c6-42394fa69f56",
-      "sourceName": "떡볶이 선택 | Chọn tokbokki | 选择炒年糕 | Choose tteokbokki",
-      "names": {
-        "ko": "떡볶이 선택",
-        "vi": "Chọn tokbokki",
-        "zh": "选择炒年糕",
-        "en": "Choose Tteokbokki"
-      },
-      "required": true,
-      "minSelections": 1,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "4ebaf633-328d-4d41-af17-da9d3db10800",
-          "sourceName": "달달떡볶이/Sweet Tteokbokki /甜味辣炒年糕 /Tokbokki vị ngọt",
-          "names": {
-            "ko": "달달한 떡볶이",
-            "vi": "Tokbokki vị ngọt",
-            "zh": "甜味炒年糕",
-            "en": "Sweet Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 떡볶이",
-            "vi": "Tokbokki vị ngọt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "7500e3bf-03c9-486c-b995-60375ac1b40e",
-          "sourceName": "매운떡볶이/Spicy Tteokbokki /辣味辣炒年糕 /Tokbokki vị cay",
-          "names": {
-            "ko": "매운 떡볶이",
-            "vi": "Tokbokki cay",
-            "zh": "辣味炒年糕",
-            "en": "Spicy Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "매운 떡볶이",
-            "vi": "Tokbokki cay"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "7f58814c-27d6-4462-92ee-5524ac83139f",
-          "sourceName": "라볶이(달달)/Sweet Rabokki /甜味辣炒年糕拉面 /Mì Tokbokki vị ngọt",
-          "names": {
-            "ko": "달달한 라볶이",
-            "vi": "Rabokki vị ngọt",
-            "zh": "甜味拉面炒年糕",
-            "en": "Sweet Rabokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 라볶이",
-            "vi": "Rabokki vị ngọt"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 2
-        },
-        {
-          "id": "9216a4e8-c9cc-4edd-a798-2d43ea86cfc9",
-          "sourceName": "라볶이(매운)/Spicy Rabokki /辣味辣炒年糕拉面 /Mì Tokbokki vị cay",
-          "names": {
-            "ko": "매운 라볶이",
-            "vi": "Rabokki cay",
-            "zh": "辣味拉面炒年糕",
-            "en": "Spicy Rabokki"
-          },
-          "receiptNames": {
-            "ko": "매운 라볶이",
-            "vi": "Rabokki cay"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 3
-        },
-        {
-          "id": "2c0c5c37-3b68-45ca-a389-85263b98b4a1",
-          "sourceName": "가래떡 떡볶이(달달) /Sweet Garaetteok Tteokbokki /甜味粗年糕炒年糕 /(T09KC)Tokbokki bánh gạo to vị ngọt",
-          "names": {
-            "ko": "달달한 가래떡 떡볶이",
-            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt",
-            "zh": "甜味条状年糕炒年糕",
-            "en": "Sweet Garaetteok Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "달달한 가래떡 떡볶이",
-            "vi": "(T09KC) Tokbokki bánh gạo dài vị ngọt"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 4
-        },
-        {
-          "id": "0000a2d5-0343-4560-b3c6-3c2cd356c326",
-          "sourceName": "가래떡 떡볶이(매운)./Spicy Garaetteok Tteokbokki/辣味粗年糕炒年糕 /Tokbokki bánh gạo to vị cay",
-          "names": {
-            "ko": "매운 가래떡 떡볶이",
-            "vi": "Tokbokki bánh gạo dài cay",
-            "zh": "辣味条状年糕炒年糕",
-            "en": "Spicy Garaetteok Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "매운 가래떡 떡볶이",
-            "vi": "Tokbokki bánh gạo dài cay"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 5
-        },
-        {
-          "id": "8a128245-102f-426d-8aed-47bf5684da06",
-          "sourceName": "로제Rosé Tteokbokki /奶油辣酱年糕(Rosé酱/Tokbokki sốt kem cay (sốt Rosé)",
-          "names": {
-            "ko": "로제 떡볶이",
-            "vi": "Tokbokki sốt Rosé",
-            "zh": "玫瑰奶油炒年糕",
-            "en": "Rosé Tteokbokki"
-          },
-          "receiptNames": {
-            "ko": "로제 떡볶이",
-            "vi": "Tokbokki sốt Rosé"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 6
-        }
-      ],
-      "menuIds": [
-        "930eadf4-1572-4fda-83c2-428092e0eb24"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:5197c337-535f-4e91-b7d1-26029a4b9222",
-      "sourceGroupId": "5197c337-535f-4e91-b7d1-26029a4b9222",
-      "sourceName": "가래떡",
-      "names": {
-        "ko": "가래떡",
-        "vi": "Bánh gạo dài",
-        "zh": "条状年糕",
-        "en": "Garaetteok"
-      },
-      "required": true,
-      "minSelections": 1,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "46629e10-3368-48e5-b1b0-2322b55c73cc",
-          "sourceName": "안잘라 | Không cắt",
-          "names": {
-            "ko": "자르지 않음",
-            "vi": "Không cắt",
-            "zh": "不切",
-            "en": "Uncut"
-          },
-          "receiptNames": {
-            "ko": "자르지 않음",
-            "vi": "Không cắt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "dcbfb96c-d5bc-460d-9abc-7c07205d9828",
-          "sourceName": "잘라 | Cắt",
-          "names": {
-            "ko": "자르기",
-            "vi": "Cắt",
-            "zh": "切开",
-            "en": "Cut"
-          },
-          "receiptNames": {
-            "ko": "자르기",
-            "vi": "Cắt"
-          },
-          "additionalPrice": 0,
-          "visible": true,
-          "sortOrder": 1
-        }
-      ],
-      "menuIds": [
-        "930eadf4-1572-4fda-83c2-428092e0eb24"
-      ]
-    },
-    {
-      "id": "cukcuk-qr:930eadf4-1572-4fda-83c2-428092e0eb24:d7fcbd85-9fb6-40db-872a-8275dce401ed",
-      "sourceGroupId": "d7fcbd85-9fb6-40db-872a-8275dce401ed",
-      "sourceName": "떡볶이토핑|Topping cho tokbokki|炒年糕配料|Tteokbokki Topping",
-      "names": {
-        "ko": "떡볶이 토핑",
-        "vi": "Topping tokbokki",
-        "zh": "炒年糕配料",
-        "en": "Tteokbokki Toppings"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 3,
-      "revision": 1,
-      "values": [
-        {
-          "id": "ea48c49b-bc23-4c78-a36c-253268eeca3c",
-          "sourceName": "삶은계란1개 추가 | Thêm (1) trứng luộc",
-          "names": {
-            "ko": "삶은 계란 1개 추가",
-            "vi": "Thêm 1 trứng luộc",
-            "zh": "加1个煮鸡蛋",
-            "en": "Add 1 Boiled Egg"
-          },
-          "receiptNames": {
-            "ko": "삶은 계란 1개 추가",
-            "vi": "Thêm 1 trứng luộc"
-          },
-          "additionalPrice": 10800,
-          "visible": true,
-          "sortOrder": 0
-        },
-        {
-          "id": "c9892d57-fe28-488e-8f58-9cfb0ddf046f",
-          "sourceName": "모짜렐라 치즈 | Phô mai Mozzarella | 马苏里拉奶酪 | Mozzarella cheese",
-          "names": {
-            "ko": "모짜렐라 치즈",
-            "vi": "Phô mai Mozzarella",
-            "zh": "马苏里拉奶酪",
-            "en": "Mozzarella Cheese"
-          },
-          "receiptNames": {
-            "ko": "모짜렐라 치즈",
-            "vi": "Phô mai Mozzarella"
-          },
-          "additionalPrice": 54000,
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "id": "f93598c2-af74-45a7-9475-47d5fbec03f4",
-          "sourceName": "2 Cheddar | 체다치즈 2장",
-          "names": {
-            "ko": "체다치즈 2장",
-            "vi": "2 lát phô mai Cheddar",
-            "zh": "2片切达奶酪",
-            "en": "2 Cheddar Slices"
-          },
-          "receiptNames": {
-            "ko": "체다치즈 2장",
-            "vi": "2 Cheddar"
-          },
-          "additionalPrice": 32400,
-          "visible": true,
-          "sortOrder": 2
-        }
-      ],
-      "menuIds": [
-        "930eadf4-1572-4fda-83c2-428092e0eb24"
-      ]
-    },
-    {
-      "id": "80ff7a38-11c2-4942-a403-b5e3921ef3e2",
-      "sourceGroupId": "80ff7a38-11c2-4942-a403-b5e3921ef3e2",
-      "sourceName": "짭코바 옵션",
-      "names": {
-        "ko": "밥 추가",
-        "vi": "Thêm cơm",
-        "zh": "加米饭",
-        "en": "Add rice"
-      },
-      "required": false,
-      "minSelections": 0,
-      "maxSelections": 1,
-      "revision": 1,
-      "values": [
-        {
-          "id": "1e883121-c3ea-478a-8c5d-c114ae89dfa1",
-          "sourceName": "밥 Cơm",
-          "names": {
-            "ko": "밥",
-            "vi": "Cơm",
-            "zh": "米饭",
-            "en": "Rice"
-          },
-          "receiptNames": {
-            "ko": "밥",
-            "vi": "Cơm"
-          },
-          "additionalPrice": 21600,
-          "visible": true,
-          "sortOrder": 0
-        }
-      ],
-      "menuIds": [
-        "718a9af3-056b-44ee-b833-04cab90d1e9f"
       ]
     },
     {
@@ -9791,7 +9791,7 @@
       ]
     }
   ],
-  "inventoryCandidateCount": 259,
+  "inventoryCandidateCount": 213,
   "catalogRevision": "cukcuk-tablet-content-2026-12-30-space-off",
   "tableQrLayout": {
     "revision": "cukcuk-tablet-content-2026-12-30-space-off",
@@ -9802,7 +9802,7 @@
     "optionOrderingPolicy": "free-first-stable",
     "orderedMenuCount": 0,
     "orderedTemplateCount": 9,
-    "excludedCandidateCount": 150
+    "excludedCandidateCount": 104
   },
   "optionAudit": {
     "source": "table-qr",
@@ -9853,6 +9853,6 @@
     "cacheHits": 499,
     "translated": 8,
     "pendingCount": 0,
-    "updatedAt": "2026-12-30T10:13:44.181Z"
+    "updatedAt": "2026-12-30T15:40:57.005Z"
   }
 }
