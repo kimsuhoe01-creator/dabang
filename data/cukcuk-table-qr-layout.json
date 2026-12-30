@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "cukcuk-tablet-content-2026-12-29-t17",
+  "revision": "cukcuk-tablet-content-2026-12-30-space-off",
   "capturedAt": "2026-11-26T11:54:19.866Z",
   "timezone": "Asia/Ho_Chi_Minh",
   "source": "CUKCUK 관리자 > Bán hàng Online > Gọi món tại bàn > Thực đơn",
@@ -95,24 +95,6 @@
           "4c90727b-0406-4177-a8c6-42394fa69f56",
           "5197c337-535f-4e91-b7d1-26029a4b9222",
           "d7fcbd85-9fb6-40db-872a-8275dce401ed"
-        ]
-      },
-      {
-        "code": "SPACE35",
-        "name": "치피 세트 (M)",
-        "templateIds": [
-          "b69b854b-5607-4f8c-a795-c775e55bacb7",
-          "bd5ba827-b64d-4910-a24a-86fa7a8e29cd",
-          "4fdd345d-483e-4f95-a0c4-73faf37ffd0c"
-        ]
-      },
-      {
-        "code": "SPACE36",
-        "name": "치피 세트 (L)",
-        "templateIds": [
-          "b69b854b-5607-4f8c-a795-c775e55bacb7",
-          "bd5ba827-b64d-4910-a24a-86fa7a8e29cd",
-          "4fdd345d-483e-4f95-a0c4-73faf37ffd0c"
         ]
       }
     ],
@@ -210,16 +192,6 @@
         ]
       },
       {
-        "templateId": "4fdd345d-483e-4f95-a0c4-73faf37ffd0c",
-        "name": "피자 엣지 변경",
-        "valueIds": [
-          "7b862bfc-fac4-4195-a9cd-c3959fa71f82",
-          "3378efb5-2f7f-4bb2-887b-2db3a76ef0a6",
-          "6487fbeb-3650-488a-b13c-14c4f64d7d41",
-          "fcb6956f-c11e-4e08-83fb-9249b9e938b4"
-        ]
-      },
-      {
         "templateId": "cukcuk-detail:57b1fe70-fe33-4654-9d58-575f277749be:0",
         "valueIds": [
           "dc46801f-c5c7-4b94-82f0-014b2c1aad69",
@@ -237,8 +209,8 @@
     ],
     "withinGroup": "numeric-by-table-name"
   },
-  "categoryCount": 16,
-  "menuCount": 119,
+  "categoryCount": 15,
+  "menuCount": 109,
   "categories": [
     {
       "id": "cukcuk-qr-highball",
@@ -452,25 +424,11 @@
           "sortOrder": 9
         },
         {
-          "code": "SPACE35",
-          "displayName": "치피 SET (M) Chicken Pizza Set (M)",
-          "price": 518400,
-          "outOfStock": false,
-          "sortOrder": 10
-        },
-        {
-          "code": "SPACE36",
-          "displayName": "치피 SET (L) | Chicken Pizza Set (L)",
-          "price": 734400,
-          "outOfStock": false,
-          "sortOrder": 11
-        },
-        {
           "code": "ᄃ DC 达",
           "displayName": "다방콤보 | DABANG COMBO | 达邦组合",
           "price": 421200,
           "outOfStock": false,
-          "sortOrder": 12
+          "sortOrder": 10
         }
       ]
     },
@@ -873,77 +831,6 @@
       ]
     },
     {
-      "id": "0ac81743-8d00-47bd-af8c-e102b44f4247",
-      "code": "스페이스 피자 | Space Pizza",
-      "sourceName": "스페이스 피자|Bánhpizza|披萨|Pizza",
-      "names": {
-        "ko": "스페이스 피자",
-        "vi": "Pizza Space",
-        "zh": "Space 披萨",
-        "en": "Space Pizza"
-      },
-      "visible": true,
-      "sortOrder": 10,
-      "menus": [
-        {
-          "code": "SPACE111",
-          "displayName": "일반도우 반반피자 / Regular Dough Half & Half Pizza / 普通饼底半半披萨 / Pizza nửa nửa đế thường",
-          "price": 324000,
-          "outOfStock": false,
-          "sortOrder": 0
-        },
-        {
-          "code": "SPACE112",
-          "displayName": "체다치즈 반반피자 / Cheddar Cheese Half & Half Pizza / 车打芝士半半披萨 / Pizza nửa nửa phô mai Cheddar",
-          "price": 367200,
-          "outOfStock": false,
-          "sortOrder": 1
-        },
-        {
-          "code": "SPACE113",
-          "displayName": "치즈크러스트 반반피자 / Cheese Crust Half & Half Pizza / 芝士边半半披萨 / Pizza nửa nửa viền phô mai",
-          "price": 432000,
-          "outOfStock": false,
-          "sortOrder": 2
-        },
-        {
-          "code": "SPACE114",
-          "displayName": "치즈바이트 반반피자 / Cheese Bite Half & Half Pizza / 芝士球边半半披萨 / Pizza nửa nửa viên phô mai",
-          "price": 453600,
-          "outOfStock": false,
-          "sortOrder": 3
-        },
-        {
-          "code": "SPACE115",
-          "displayName": "리치골드 반반피자 / Rich Gold Half & Half Pizza / Rich Gold 边半半披萨 / Pizza nửa nửa viền Rich Gold",
-          "price": 475200,
-          "outOfStock": false,
-          "sortOrder": 4
-        },
-        {
-          "code": "SPACE33",
-          "displayName": "고르곤졸라피자|Gorgonzola Pizza| Pizza phô mai Gorgonzola| 戈贡佐拉奶酪披萨",
-          "price": 237600,
-          "outOfStock": false,
-          "sortOrder": 5
-        },
-        {
-          "code": "SPACE8",
-          "displayName": "치즈오븐스파게티 Cheese Oven-Baked Spaghetti 芝士焗意大利面Mì Ý đút lò phô mai",
-          "price": 172800,
-          "outOfStock": false,
-          "sortOrder": 6
-        },
-        {
-          "code": "SPACE32",
-          "displayName": "파마산 치즈가루 | Phô mai bột Parmesan",
-          "price": 5400,
-          "outOfStock": false,
-          "sortOrder": 7
-        }
-      ]
-    },
-    {
       "id": "601b353e-0f17-46db-bd64-d64140a70d27",
       "code": "안주 |Món nhắm",
       "sourceName": "안주|Mónnhậu|下酒菜|SideDish/BarSnacks",
@@ -954,7 +841,7 @@
         "en": "Bar Snacks"
       },
       "visible": true,
-      "sortOrder": 11,
+      "sortOrder": 10,
       "menus": [
         {
           "code": "(M04) nacho cham phomai",
@@ -1032,7 +919,7 @@
         "en": "Dried Snacks"
       },
       "visible": true,
-      "sortOrder": 12,
+      "sortOrder": 11,
       "menus": [
         {
           "code": "(F09) Do kho tong hop",
@@ -1089,7 +976,7 @@
         "en": "Beverages"
       },
       "visible": true,
-      "sortOrder": 13,
+      "sortOrder": 12,
       "menus": [
         {
           "code": "수량확인13",
@@ -1153,7 +1040,7 @@
         "en": "Dessert"
       },
       "visible": true,
-      "sortOrder": 14,
+      "sortOrder": 13,
       "menus": [
         {
           "code": "ᄋ1 K1 冰1 IC1",
@@ -1182,7 +1069,7 @@
         "en": "Alcohol"
       },
       "visible": true,
-      "sortOrder": 15,
+      "sortOrder": 14,
       "menus": [
         {
           "code": "SAPPORO11640ML三宝乐11640毫升",
@@ -1642,66 +1529,6 @@
           "required": true,
           "minSelections": 1,
           "maxSelections": 5
-        }
-      }
-    },
-    "SPACE111": {
-      "templateIds": [
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d"
-      ],
-      "rules": {
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
-          "required": true,
-          "minSelections": 2,
-          "maxSelections": 2
-        }
-      }
-    },
-    "SPACE112": {
-      "templateIds": [
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d"
-      ],
-      "rules": {
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
-          "required": true,
-          "minSelections": 2,
-          "maxSelections": 2
-        }
-      }
-    },
-    "SPACE113": {
-      "templateIds": [
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d"
-      ],
-      "rules": {
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
-          "required": true,
-          "minSelections": 2,
-          "maxSelections": 2
-        }
-      }
-    },
-    "SPACE114": {
-      "templateIds": [
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d"
-      ],
-      "rules": {
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
-          "required": true,
-          "minSelections": 2,
-          "maxSelections": 2
-        }
-      }
-    },
-    "SPACE115": {
-      "templateIds": [
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d"
-      ],
-      "rules": {
-        "4a947b5f-0eb9-4c88-87b2-94debe05a41d": {
-          "required": true,
-          "minSelections": 2,
-          "maxSelections": 2
         }
       }
     },
