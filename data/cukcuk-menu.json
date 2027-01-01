@@ -2,8 +2,8 @@
   "ok": true,
   "synced": true,
   "lastSync": {
-    "started_at": "2026-12-31 22:15:24",
-    "finished_at": "2026-12-31 22:15:31",
+    "started_at": "2027-01-01 02:44:52",
+    "finished_at": "2027-01-01 02:44:59",
     "status": "success",
     "menu_count": 68,
     "summary": "DABANG CHICKEN에서 고객용 메뉴 68개를 가져왔습니다.",
@@ -9853,6 +9853,6 @@
     "cacheHits": 499,
     "translated": 8,
     "pendingCount": 0,
-    "updatedAt": "2026-12-31T22:15:51.400Z"
+    "updatedAt": "2027-01-01T02:45:22.222Z"
   }
 }
