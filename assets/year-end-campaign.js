@@ -1,15 +1,11 @@
 (function(root){
   const codes=['COMBOFAMILY599','COMBOCOUPLE289'];
   const copy={
-    ko:{nav:'🎄 연말 할인',kicker:'DABANG HOLIDAY SPECIAL',title:'올해의 마지막, 같이 먹을수록 더 즐겁게',description:'12월 31일까지 · 패밀리 & 커플 콤보 연말 특가',tag:'연말 한정 혜택',saving:'할인',action:'세트 담기'},
-    vi:{nav:'🎄 Ưu đãi cuối năm',kicker:'DABANG HOLIDAY SPECIAL',title:'Cuối năm sum vầy, cùng nhau ăn ngon',description:'Đến hết 31/12 · Ưu đãi combo gia đình & cặp đôi',tag:'Ưu đãi cuối năm',saving:'Giảm',action:'Chọn combo'},
-    zh:{nav:'🎄 年末优惠',kicker:'DABANG HOLIDAY SPECIAL',title:'年末相聚，美味一起分享',description:'截至12月31日 · 家庭与双人套餐年末特惠',tag:'年末限定优惠',saving:'优惠',action:'选择套餐'},
-    en:{nav:'🎄 Year-end deals',kicker:'DABANG HOLIDAY SPECIAL',title:'Celebrate together over good food',description:'Through Dec 31 · Family & couple combo specials',tag:'Year-end special',saving:'Save',action:'Choose combo'}
+    ko:{nav:'스페셜 콤보',kicker:'DABANG SPECIAL',title:'다방 스페셜 콤보',description:'둘이서 즐기는 커플 콤보 · 넷이서 나누는 패밀리 콤보',tag:'매장 전용',saving:'할인',action:'세트 담기'},
+    vi:{nav:'Combo ưu đãi',kicker:'DABANG SPECIAL',title:'Combo ưu đãi đặc biệt',description:'Combo cặp đôi cho 2 người · Combo gia đình cho 4 người',tag:'Dùng tại quán',saving:'Giảm',action:'Chọn combo'},
+    zh:{nav:'超值套餐',kicker:'DABANG SPECIAL',title:'多邦超值套餐',description:'双人套餐 · 四人家庭套餐',tag:'仅限堂食',saving:'优惠',action:'选择套餐'},
+    en:{nav:'Special combos',kicker:'DABANG SPECIAL',title:'Dabang Special Combos',description:'Couple Combo for two · Family Combo for four',tag:'Dine in only',saving:'Save',action:'Choose combo'}
   };
-  function activeAt(now=new Date()){
-    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(part=>[part.type,part.value]));
-    const day=`${parts.year}-${parts.month}-${parts.day}`;
-    return day>='2026-11-26'&&day<='2026-12-31';
-  }
+  function activeAt(now=new Date()){return now>=new Date('2026-11-26T00:00:00+07:00')}
   root.DABANG_YEAR_END={codes,copy,activeAt};
 })(typeof window==='undefined'?globalThis:window);

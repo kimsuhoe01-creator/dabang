@@ -9,11 +9,11 @@ const context={Intl,Date};
 vm.runInNewContext(source,context);
 const campaign=context.DABANG_YEAR_END;
 
-test('year-end promotion follows Vietnam dates and stops after December',()=>{
+test('dine-in specials continue after December',()=>{
   assert.equal(campaign.activeAt(new Date('2026-11-25T16:59:59Z')),false);
   assert.equal(campaign.activeAt(new Date('2026-11-25T17:00:00Z')),true);
   assert.equal(campaign.activeAt(new Date('2026-12-31T16:59:59Z')),true);
-  assert.equal(campaign.activeAt(new Date('2026-12-31T17:00:00Z')),false);
+  assert.equal(campaign.activeAt(new Date('2026-12-31T17:00:00Z')),true);
 });
 
 test('all four languages promote the two live combo codes',()=>{

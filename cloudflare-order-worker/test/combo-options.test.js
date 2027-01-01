@@ -39,8 +39,8 @@ const spiceLevel2 = 'b4ff5c57-e25c-4275-a6a9-4a25ba70e497';
 
 test('family and couple combo catalog points to live QR products and poster images', () => {
   for (const [code, id, price] of [
-    ['COMBOFAMILY599', '185b4e50-fb4e-477e-8793-caf45dc7024c', 599000],
-    ['COMBOCOUPLE289', '147fbd38-5b27-409d-b2a1-9abee13015e3', 289000]
+    ['COMBOFAMILY599', '185b4e50-fb4e-477e-8793-caf45dc7024c', 590000],
+    ['COMBOCOUPLE289', '147fbd38-5b27-409d-b2a1-9abee13015e3', 290000]
   ]) {
     const item = menu(code);
     assert.equal(item.id, id);
@@ -76,7 +76,7 @@ test('tablet combo choices show only the matching flavor group', () => {
 
 test('family combo sends one type, two matching flavors, and optional spicy soup', () => {
   const regular = order('COMBOFAMILY599', [bone, ...normal]);
-  assert.equal(regular.OrderDetails[0].Price, 599000);
+  assert.equal(regular.OrderDetails[0].Price, 590000);
   assert.equal(regular.OrderDetails.length, 4);
   assert.equal(order('COMBOFAMILY599', [wings, ...wingFlavors, spicySoup]).OrderDetails.length, 5);
   assert.throws(() => order('COMBOFAMILY599', [bone, normal[0]]), /맛/);
@@ -86,7 +86,7 @@ test('family combo sends one type, two matching flavors, and optional spicy soup
 
 test('couple combo accepts half chicken or jjapkoba, one udon flavor, and rejects mixed choices', () => {
   const standard = order('COMBOCOUPLE289', [boneless, normal[0], regularUdon]);
-  assert.equal(standard.OrderDetails[0].Price, 289000);
+  assert.equal(standard.OrderDetails[0].Price, 290000);
   assert.equal(standard.OrderDetails.length, 4);
   assert.equal(order('COMBOCOUPLE289', [wings, wingFlavors[0], spicyUdon]).OrderDetails.length, 4);
   assert.equal(order('COMBOCOUPLE289', [jjapkoba, regularUdon, spiceLevel2]).OrderDetails.length, 4);

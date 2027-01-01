@@ -104,3 +104,6 @@ html.year-end .year-end-card:nth-child(2){background:linear-gradient(145deg,#302
 html.year-end .year-end-card:nth-child(2) .year-end-art:before{background:linear-gradient(90deg,#211719 0,transparent 23%)}
 html.year-end .year-end-card-sold{background:#171315d9}
 .roast-full-hint{margin:10px 2px 0;color:#756c68;font-size:12px;font-weight:700;line-height:1.4}
+
+.year-end-art svg{position:absolute;inset:0}
+html.year-end .header:after,html.year-end .start-panel:before,html.year-end .year-end-intro:after{display:none}

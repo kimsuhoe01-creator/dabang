@@ -42,16 +42,16 @@ test("takeaway tables cannot submit either dine-in year-end combo", () => {
   }
 });
 
-test("a whole roast order reaches CUKCUK as two half-roast portions with matching boneless additions", () => {
+test("two independent half-roasts keep independent boneless additions", () => {
   const catalog = JSON.parse(fs.readFileSync(new URL('../../data/cukcuk-menu.json', import.meta.url), 'utf8'));
   const bonelessTemplateId = 'f035ccfc-db83-4ba0-ac18-bd38af8b0437';
   const bonelessValueId = '20ad5505-cce4-42d3-a086-7616f38f5b05';
-  for (const [code, price] of [['Original Roast', 183600], ['Crispy Spicy Roast', 237600]]) {
+  for (const [code, price] of [['Original Roast', 190000], ['Crispy Spicy Roast', 240000]]) {
     const menu = catalog.menus.find(item => item.cukcukCode === code);
     const order = validateAndBuildOrder({
       clientOrderId: `roast-full-${code.replaceAll(' ', '-')}`,
       table: { id: 'table-1', name: 'A-1' },
-      items: [{ menuId: menu.id, quantity: 2, basePrice: price, unitPrice: price + 43200,
+      items: [{ menuId: menu.id, quantity: 2, basePrice: price, unitPrice: price + 40000,
         options: [{ templateId: bonelessTemplateId, valueId: bonelessValueId }] }]
     }, catalog, 'branch-1');
     assert.equal(order.OrderDetails[0].ItemId, menu.id);
@@ -59,7 +59,20 @@ test("a whole roast order reaches CUKCUK as two half-roast portions with matchin
     assert.equal(order.OrderDetails[0].Price, price);
     assert.equal(order.OrderDetails[1].AdditionId, bonelessValueId);
     assert.equal(order.OrderDetails[1].Quantity, 2);
-    assert.equal(order.OrderDetails[1].Price, 43200);
+    assert.equal(order.OrderDetails[1].Price, 40000);
+    const extraId = '2e010d2c-3c48-443f-87c1-d17fa30c521a';
+    const extra = catalog.optionTemplates.find(t => menu.optionTemplateIds.includes(t.id) && t.values.some(v => v.id === extraId && v.visible));
+    for (const boneless of [true,false]) {
+      const options = [{templateId: extra.id, valueId: extraId}];
+      if(boneless) options.push({templateId:bonelessTemplateId,valueId:bonelessValueId});
+      const whole = validateAndBuildOrder({
+        clientOrderId: 'roast-one-full-'+menu.id,
+        table: { id: 'table-1', name: 'A-1' },
+        items: [{menuId:menu.id,quantity:1,basePrice:price,unitPrice:price+150000+(boneless?40000:0),options}]
+      },catalog,'branch-1');
+      assert.equal(whole.OrderDetails.find(row=>row.AdditionId===extraId).Price,150000);
+      assert.equal(whole.OrderDetails.reduce((sum,row)=>sum+row.Price*row.Quantity,0),price+150000+(boneless?40000:0));
+    }
   }
 });
 

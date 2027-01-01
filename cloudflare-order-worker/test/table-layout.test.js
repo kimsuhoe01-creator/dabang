@@ -336,7 +336,7 @@ test('table QR layout rejects invalid prices and inconsistent declared sort orde
   assert.throws(() => applyTableQrLayout({ categories: [], menus: [], optionTemplates: [] }, invalidSort), /sortOrder must be 0/i);
 });
 
-test('the checked-in CUKCUK table QR snapshot publishes the 16 categories including the standalone T17', () => {
+test('the checked-in CUKCUK table QR snapshot publishes the 15 categories including the standalone T17', () => {
   const config = JSON.parse(fs.readFileSync(new URL('../../data/cukcuk-table-qr-layout.json', import.meta.url), 'utf8'));
   const rules = config.categories.flatMap(category => category.menus);
   const menus = rules.map((rule, index) => ({
@@ -369,14 +369,14 @@ test('the checked-in CUKCUK table QR snapshot publishes the 16 categories includ
 
   const result = applyTableQrLayout({ categories: [], menus, optionTemplates }, config);
 
-  assert.equal(result.categoryCount, 16);
+  assert.equal(result.categoryCount, 15);
   assert.equal(result.menuCount, rules.length);
   const sticks = result.menus.filter(m => m.cukcukCode === '(T17) Phô mai que');
   assert.equal(sticks.length, 1);
   assert.equal(sticks[0].categoryName, '다방분식');
   assert.deepEqual(sticks[0].optionTemplateIds, []);
   assert.equal(result.tableQrLayout.excludedCandidateCount, 1);
-  assert.deepEqual(result.categories.map(category => category.names.ko), ['하이볼', '신메뉴', '요일별 할인', '세트', '반마리 치킨', '다방치킨', '통닭', '날개치킨', '다방분식', '돈까스', '스페이스 피자', '안주', '건어물', '음료', '디저트', '주류']);
+  assert.deepEqual(result.categories.map(category => category.names.ko), ['하이볼', '신메뉴', '요일별 할인', '세트', '반마리 치킨', '다방치킨', '통닭', '날개치킨', '다방분식', '돈까스', '안주', '건어물', '음료', '디저트', '주류']);
   const menusByCategory = new Map(result.categories.map(category => [category.names.ko, result.menus.filter(menu => menu.categoryId === category.id)]));
   assert.deepEqual(menusByCategory.get('반마리 치킨').map(menu => menu.cukcukCode), ['(KX13)', '(KX14)', 'Original Roast', 'Crispy Spicy Roast', '(W06) Nửa con gà']);
   assert.deepEqual(menusByCategory.get('건어물').map(menu => menu.cukcukCode), ['(F09) Do kho tong hop', '(F06) Cá pollack non khô', '(F08) Ca chi vang nuong', '(F07) Mực bán khô tẩm vị', '(F04) Cá chỉ vàng nướng', 'Mực']);
@@ -395,9 +395,9 @@ test('the checked-in CUKCUK table QR snapshot publishes the 16 categories includ
     'Crispy Spicy Roast': '고추바사삭 로스트 반 마리', 'ᄉ SSO 鲜': '선양 오크'
   })) assert.equal(result.menus.find(menu => menu.cukcukCode === code).names.ko, name);
   assert.equal(result.menus.find(menu => menu.cukcukCode === 'LOADEDNACHOS').names.vi, 'Nachos gà phô mai');
-  assert.equal(result.menus.find(menu => menu.cukcukCode === 'GOGUMA500600').price, 54000);
-  assert.equal(result.menus.find(menu => menu.cukcukCode === 'LOADEDNACHOS').price, 248400);
-  assert.equal(result.menus.find(menu => menu.cukcukCode === 'DKG').price, 378000);
+  assert.equal(result.menus.find(menu => menu.cukcukCode === 'GOGUMA500600').price, 60000);
+  assert.equal(result.menus.find(menu => menu.cukcukCode === 'LOADEDNACHOS').price, 250000);
+  assert.equal(result.menus.find(menu => menu.cukcukCode === 'DKG').price, 390000);
   assert.equal(result.menus.find(menu => menu.cukcukCode === '(KX04)').names.ko, '후라이드 치킨');
   assert.equal(result.menus.find(menu => menu.cukcukCode === '(KX05)').names.ko, '양념 치킨');
   assert.deepEqual(result.menus.find(menu => menu.cukcukCode === 'BDH').names, { ko: '수박', vi: 'Dưa hấu', zh: '西瓜', en: 'Watermelon' });
@@ -419,12 +419,7 @@ test('the checked-in CUKCUK table QR snapshot publishes the 16 categories includ
     assert.equal(menu.optionTemplateIds.length, 1, `${code} should expose one option group`);
     assert.deepEqual(menu.optionRules[menu.optionTemplateIds[0]], expectedRule);
   }
-  const halfPizzaTemplateId = '4a947b5f-0eb9-4c88-87b2-94debe05a41d';
-  for (const code of ['SPACE111', 'SPACE112', 'SPACE113', 'SPACE114', 'SPACE115']) {
-    const menu = result.menus.find(item => item.cukcukCode === code);
-    assert.deepEqual(menu.optionTemplateIds, [halfPizzaTemplateId], `${code} should expose the shared pizza-choice group`);
-    assert.deepEqual(menu.optionRules[halfPizzaTemplateId], { required: true, minSelections: 2, maxSelections: 2 });
-  }
+  assert.equal(result.menus.some(item => item.cukcukCode.startsWith('SPACE')), false, 'retired Space Pizza menu must stay out');
   assert.deepEqual(result.menus.find(menu => menu.cukcukCode === 'SAPPORO11640ML三宝乐11640毫升').subtitle, {
     names: {
       ko: '해피아워 이벤트 · 매일 19:00까지 1+1',
