@@ -35,6 +35,21 @@ body{min-width:960px}.app{min-height:100vh;display:flex;flex-direction:column}.h
  .cheese-feature .goguma-spotlight-copy{margin-left:49%;padding:22px 4% 22px 1%;min-height:220px}
  .cheese-feature .goguma-spotlight-copy h2{font-size:clamp(20px,2.5vw,38px);line-height:1.15;white-space:normal}
  @media(max-width:620px){.cheese-feature .goguma-spotlight-photo{width:100%;height:175px;mask-image:linear-gradient(#000 78%,transparent);-webkit-mask-image:linear-gradient(#000 78%,transparent)}.cheese-feature .goguma-spotlight-copy{margin:0;padding:163px 18px 15px;min-height:0}}
+
+ .snack-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.25vw,16px);margin-bottom:22px}
+ .snack-pair .goguma-spotlight{aspect-ratio:1;min-height:0;min-width:0;margin:0;container-type:inline-size}
+ .snack-pair .goguma-spotlight-photo{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;mask-image:none;-webkit-mask-image:none}
+ .snack-pair .goguma-sticker{display:block;top:3%;right:2%;width:23%;height:24%}
+ .snack-pair .goguma-spotlight-copy{position:absolute;inset:0;margin:0;padding:4.5%;min-height:0;justify-content:flex-end;gap:1.45cqw;background:linear-gradient(transparent 48%,rgba(25,9,4,.9) 78%,#170805)}
+ .snack-pair .goguma-spotlight-kicker{position:absolute;top:4%;left:4%;font-size:clamp(10px,3cqw,15px)}
+ .snack-pair h2{font-size:6.4cqw;line-height:1.12;text-wrap:balance}
+ .snack-pair p{font-size:3.65cqw;line-height:1.25;text-wrap:balance}
+ .snack-pair .goguma-spotlight-foot{width:100%;justify-content:space-between;margin-top:1cqw;gap:1cqw}
+ .snack-pair .goguma-spotlight-foot strong{font-size:5.7cqw;color:#ffe087}
+ .snack-pair .goguma-spotlight-foot span{font-size:3.6cqw;padding:1.8cqw 3cqw}
+ @media(max-width:560px){.snack-pair{grid-template-columns:1fr}}
+
+ .grill-label{position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;border-radius:7px;background:#301a12eb;color:#ffcd8b;font-weight:800;font-size:12px}
 </style>
 <style id="tablet-ui-refresh">
 :root{--ui-red:#d91f2d;--ui-yellow:#ffd91a;--ui-ink:#171717;--ui-muted:#6f6b65;--ui-line:#e2ded7;--ui-bg:#f4f2ee;--ui-rail:208px}
@@ -115,7 +130,7 @@ html[lang="zh"] body,html[lang="zh"] button,html[lang="zh"] input{font-family:"M
  }
 .option-dialog .option-group[hidden]{display:none}
 </style>
-<link rel="stylesheet" href="assets/year-end-campaign.css?v=20270101">
+<link rel="stylesheet" href="assets/year-end-campaign.css?v=20270102-photo">
 </head>
 <body>
 <div class="preview-mode-badge" id="previewModeBadge" role="status" hidden>미리보기 · POS 전송 안 됨</div>
@@ -205,9 +220,9 @@ const words={
  en:{featured:'Featured',section:'Featured menu',reset:'Select table again',table:'Current table',cart:'Cart',itemSuffix:'items',menuSuffix:'items',add:'Add',sold:'Sold out',soldDetail:'Temporarily sold out due to high demand. We will bring it back as soon as possible.',photoSoon:'Photo coming soon',empty:'There are no items in this category.',added:' was added to the cart.',cartEmpty:'Your cart is empty.',resetConfirm:'Clear the cart and return to table selection?',hiddenRemoved:'A menu item hidden by the store was removed from your cart.'}
 };
 // Only show the food area of the original posters. Prices are live text.
-function comboPhoto(src){
+function comboPhoto(src,fullWidth=false){
  if(!/185b4e50-fb4e-477e-8793-caf45dc7024c|147fbd38-5b27-409d-b2a1-9abee13015e3/.test(src||''))return '';
- return `<svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:hidden" viewBox="0 408 1200 810" preserveAspectRatio="xMidYMid slice"><image href="${escapeHtml(src)}" x="0" y="0" width="1200" height="1500"/></svg>`;
+ return `<svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:hidden" viewBox="0 408 1200 ${fullWidth?830:810}" preserveAspectRatio="xMidYMid ${fullWidth?'meet':'slice'}"><image href="${escapeHtml(src)}" x="0" y="0" width="1200" height="1500"/></svg>`;
 }
 function displayMenuImage(id){
   const url=menuImage(id);
@@ -499,7 +514,8 @@ function dakgalbiHeroMarkup(menu){
  const vietnameseHero=lang==='vi',heroImage=vietnameseHero?DAKGALBI_VI_HERO:DAKGALBI_POSTER,heroClass=vietnameseHero?' dakgalbi-tiktok-hero':'';
  return `<button type="button" class="dakgalbi-hero${heroClass}" aria-label="${escapeHtml(actionLabel)}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}><img src="${heroImage}" alt="" aria-hidden="true">${available?'':`<span class="sold"><span><b>${escapeHtml(soldTitle)}</b><small>${escapeHtml(soldDetail)}</small></span></span>`}<span class="dakgalbi-hero-copy"><span class="dakgalbi-hero-kicker">${escapeHtml(copy.kicker)}</span><h2>${escapeHtml(name)}</h2><p>${escapeHtml(copy.description)}</p><span class="dakgalbi-hero-foot"><strong class="dakgalbi-hero-price">${money(menu.price)}</strong><span class="dakgalbi-hero-add">＋ ${escapeHtml(words[lang].add)}</span></span></span></button>`;
 }
-function menuCardMarkup(menu,index){
+function menuCardMarkup(menu,index,grilled=false){
+ const grillLabel=grilled?'<span class="grill-label">'+({ko:'숯불구이',vi:'Nướng than',en:'Charcoal grill',zh:'炭烤'}[lang]||'숯불구이')+'</span>':'';
   const image=displayMenuImage(menu.id),name=menu.n?.[lang]||menu.n?.ko||menu.sourceName||'',safeName=escapeHtml(name),safeId=safeJsString(menu.id),loading=index<6?'eager':'lazy',hasOptions=menuOptionGroups(menu).length>0,shownPrice=displayMenuPrice(menu);
   const available=menuIsAvailable(menu);
  const subtitle=localizedNames(menu.subtitles),subtitleMarkup=subtitle?`<span class="menu-subtitle ${['warning','danger'].includes(menu.subtitleTone)?'warning':''}">${escapeHtml(subtitle)}</span>`:'';
@@ -509,7 +525,7 @@ function menuCardMarkup(menu,index){
  const actionLabel=(hasOptions?words[lang].options:words[lang].add)+' '+name+', '+money(shownPrice);
  const comboOriginal=comboOriginalPrice(menu),comboRate=comboOriginal?Math.round((1-shownPrice/comboOriginal)*100):0;
  const priceMarkup=comboOriginal?`<span class="combo-price"><span class="combo-price-top"><del>${money(comboOriginal)}</del><span class="combo-discount">-${comboRate}%</span></span><strong class="price">${money(shownPrice)}</strong></span>`:mondayPochaApplies(menu)?`<span class="promo-price"><del>${money(menu.price)}</del><strong class="price">${money(shownPrice)}</strong></span>`:`<strong class="price">${money(shownPrice)}</strong>`;
-  return `<button type="button" class="card" aria-label="${escapeHtml(actionLabel)}" title="${safeName}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}>${available?'':`<span class="sold"><span><b>${escapeHtml(soldTitle)}</b><small>${escapeHtml(soldDetail)}</small></span></span>`}<span class="visual" data-menu-id="${escapeHtml(menu.id)}">${photo}${optionChip}</span><span class="info"><span class="name">${safeName}</span>${subtitleMarkup}<span class="foot">${priceMarkup}<span class="add" aria-hidden="true"><span>＋</span>${escapeHtml(words[lang].add)}</span></span></span></button>`;
+  return `<button type="button" class="card" aria-label="${escapeHtml(actionLabel)}" title="${safeName}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}>${available?'':`<span class="sold"><span><b>${escapeHtml(soldTitle)}</b><small>${escapeHtml(soldDetail)}</small></span></span>`}<span class="visual" data-menu-id="${escapeHtml(menu.id)}">${photo}${grillLabel}${optionChip}</span><span class="info"><span class="name">${safeName}</span>${subtitleMarkup}<span class="foot">${priceMarkup}<span class="add" aria-hidden="true"><span>＋</span>${escapeHtml(words[lang].add)}</span></span></span></button>`;
 }
 function yearEndMenus(){
  if(!window.DABANG_YEAR_END?.activeAt())return[];
@@ -517,7 +533,7 @@ function yearEndMenus(){
 }
 function yearEndComboMarkup(menu){
  const copy=window.DABANG_YEAR_END.copy[lang],name=menu.n?.[lang]||menu.n?.ko||menu.sourceName||'',subtitle=localizedNames(menu.subtitles),price=displayMenuPrice(menu),original=comboOriginalPrice(menu),rate=original?Math.round((1-price/original)*100):0,image=displayMenuImage(menu.id),available=menuIsAvailable(menu),safeId=safeJsString(menu.id);
- return `<button type="button" class="year-end-card" aria-label="${escapeHtml(name+' · '+money(price))}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}><span class="year-end-card-copy"><span class="year-end-tag">${escapeHtml(copy.tag)}</span><strong class="year-end-card-name">${escapeHtml(name)}</strong><span class="year-end-card-desc">${escapeHtml(subtitle)}</span><span class="year-end-save">${escapeHtml(copy.saving)} ${rate}%</span><span class="year-end-prices"><del>${money(original)}</del><strong>${money(price)}</strong></span><span class="year-end-action">${escapeHtml(copy.action)} →</span></span><span class="year-end-art">${comboPhoto(image)}</span>${available?'':`<span class="year-end-card-sold">${escapeHtml(words[lang].sold)}</span>`}</button>`;
+ return `<button type="button" class="year-end-card" aria-label="${escapeHtml(name+' · '+money(price))}" onclick="selectMenu('${safeId}',this)" ${available?'':'disabled'}><span class="year-end-heading"><strong class="year-end-card-name">${escapeHtml(name)}</strong><span class="year-end-tag">${escapeHtml(copy.tag)}</span><span class="year-end-card-desc">${escapeHtml(subtitle)}</span></span><span class="year-end-buy"><span class="year-end-save">${escapeHtml(copy.saving)} ${rate}%</span><span class="year-end-prices"><del>${money(original)}</del><strong>${money(price)}</strong></span><span class="year-end-action">${escapeHtml(copy.action)} →</span></span><span class="year-end-art">${comboPhoto(image,true)}</span>${available?'':`<span class="year-end-card-sold">${escapeHtml(words[lang].sold)}</span>`}</button>`;
 }
 function yearEndSectionMarkup(menus){
  const copy=window.DABANG_YEAR_END.copy[lang];
@@ -582,12 +598,14 @@ function render({preserveScroll=true}={}){
    if(section.promo)return mondayPromoMarkup(section.menus[0]);
    const cheeseMenu=section.key==='신메뉴'&&!section.closure?section.menus.find(m=>m.id===CHEESE_ID):null;
    const gogumaMenu=section.key==='신메뉴'&&!section.closure?section.menus.find(isGogumaMenu):null;
-   const heroMenu=section.closure?null:featuredHeroMenu(section.menus),gridMenus=section.menus.filter(menu=>menu!==heroMenu&&menu!==gogumaMenu&&menu!==cheeseMenu);
+   const charcoal=section.key==='다방치킨'&&!section.closure?section.menus.find(m=>m.id==='3b52569c-47cc-4005-af74-87653bbbc4d9'):null;
+   const heroMenu=section.closure?null:featuredHeroMenu(section.menus),gridMenus=section.menus.filter(menu=>menu!==charcoal&&menu!==heroMenu&&menu!==gogumaMenu&&menu!==cheeseMenu);
    const spotlight=[cheeseMenu,gogumaMenu].filter(Boolean).map(menu=>gogumaSpotlightMarkup(menu)).join('');
    const hero=heroMenu?(isZziranMenu(heroMenu)?zziranHeroMarkup(heroMenu):dakgalbiHeroMarkup(heroMenu)):'';
-   const cards=section.closure?categoryClosureMarkup(section.closure):gridMenus.length?gridMenus.map(menu=>menuCardMarkup(menu,cardIndex++)).join(''):`<div class="empty">${escapeHtml(words[lang].empty)}</div>`;
+   if(charcoal)gridMenus.unshift(charcoal);
+   const cards=section.closure?categoryClosureMarkup(section.closure):gridMenus.length?gridMenus.map(menu=>menuCardMarkup(menu,cardIndex++,menu===charcoal)).join(''):`<div class="empty">${escapeHtml(words[lang].empty)}</div>`;
    const count=section.closure?closureStatusLabel():compactCount(section.menus.length,words[lang].menuSuffix);
-   return `<section class="menu-category-section" data-category="${escapeHtml(section.key)}"><div class="section-head"><div><span class="section-kicker">MENU</span><h1>${escapeHtml(section.label)}</h1></div><span class="count">${escapeHtml(count)}</span></div>${spotlight}${hero}<div class="grid">${cards}</div></section>`;
+   return `<section class="menu-category-section" data-category="${escapeHtml(section.key)}"><div class="section-head"><div><span class="section-kicker">MENU</span><h1>${escapeHtml(section.label)}</h1></div><span class="count">${escapeHtml(count)}</span></div>${cheeseMenu&&gogumaMenu?`<div class="snack-pair">${spotlight}</div>`:spotlight}${hero}<div class="grid">${cards}</div></section>`;
  }).join('');
  updateCart();
  if(document.getElementById('cartModal').classList.contains('open'))renderCartItems();

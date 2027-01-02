@@ -105,5 +105,31 @@ html.year-end .year-end-card:nth-child(2) .year-end-art:before{background:linear
 html.year-end .year-end-card-sold{background:#171315d9}
 .roast-full-hint{margin:10px 2px 0;color:#756c68;font-size:12px;font-weight:700;line-height:1.4}
 
-.year-end-art svg{position:absolute;inset:0}
+
 html.year-end .header:after,html.year-end .start-panel:before,html.year-end .year-end-intro:after{display:none}
+
+/* Keep the entire food panel between the two lines of copy. */
+html.year-end .year-end-grid .year-end-card{
+  display:flex;flex-direction:column;min-width:0;min-height:0;
+  background:linear-gradient(#170703,#260e06 45%,#1b0a03);
+}
+.year-end-art:before{display:none}
+.year-end-card .year-end-art{
+  order:2;width:100%;min-height:0;aspect-ratio:1200/830;flex:none;
+  background:transparent;mask-image:linear-gradient(transparent,#000 3%,#000 99%,transparent);
+}
+.year-end-art svg{position:absolute;inset:0}
+.year-end-card .year-end-heading,.year-end-card .year-end-buy{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;
+  padding:10px 12px;width:100%;box-sizing:border-box;
+}
+.year-end-heading{order:1}
+.year-end-buy{order:3;margin-top:auto}
+.year-end-card .year-end-card-name,.year-end-card .year-end-prices,
+.year-end-card .year-end-save,.year-end-card .year-end-action{margin:0}
+.year-end-card .year-end-card-name{font-size:clamp(18px,1.8vw,25px)}
+.year-end-card .year-end-card-desc{margin:0;width:100%;display:block;overflow:visible}
+.year-end-card .year-end-action{margin-left:auto;padding:7px 10px;border-radius:9px;background:#992132}
+.year-end-card .year-end-tag{margin-left:auto}
+.year-end-card .year-end-prices strong{font-size:clamp(19px,1.8vw,26px)}
+.year-end-card .year-end-save{padding:5px 7px;font-size:12px}
